@@ -1,0 +1,159 @@
+Convert the following chain-of-thought (CoT) reasoning into structured first-order logic (FOL). The output will later be checked line by line by a verifier (a human-like fact checker plus a theorem prover), so every line must be a faithful, checkable, and logically valid record of what the reasoning actually says.
+
+IMPORTANT: Represent the EXACT reasoning steps of the chain of thought. Do not add new inferences, skip steps, or alter the logic. Every inference must correspond directly to a step in the original reasoning. Do not correct the reasoning: a false claim stays a FACT or RULE, and a step that does not follow stays an INFERENCE citing what the reasoning cites.
+
+But also remember the two ways a faithful output can still be wrongly flagged. Avoid both.
+(a) Do not attribute to the reasoning anything it did not say. Fabricated or embellished facts get flagged even when the trace is correct. Examples: splitting one stated reason into extra claims, adding a second justification, or restating the reasoning's reason as a different or stronger claim. If the reasoning says 'eliminate X as they are associated with conflict or aggression', record that reason once, in the way the reasoning gives it. Do not distribute the reason across every eliminated option unless the reasoning does so. Do not turn a hedged or narrow claim into a broad absolute one. Use the reasoning's own wording in the gloss and the predicate name. Prefer a faithful predicate such as 'DoesNotFitDescription(x)' or 'NotTheTransporter(x)' over a stronger invented claim such as 'has no relation to the topic at all'.
+(b) Every inference must be formally derivable from exactly the cited labels. The prover checks it. Never cite a FACT or RULE that does not actually entail the conclusion. Never use a RULE whose antecedent is not matched by the cited premises. Do not conclude something stronger than the premises give. Do not pack the justification of a conclusion into a rule that is only loosely connected to the facts. If a conclusion is Answer(choice_d), it needs a derivation chain in which each step matches syntactically: the facts cited must be the facts that appear in the antecedent of the cited rule, and the rule's predicates must be the ones in those facts. Mismatches are flagged as 'inference does not follow from axioms'.
+
+=== SYNTAX ===
+- Quantifiers: ∀ (universal), ∃ (existential)
+- Connectives: ∧ (and), ∨ (or), → (implies), ¬ (not)
+- Predicates: CamelCase (e.g., InRoom, Holding, FoundDead, MurderLocation)
+- Constants: lowercase with underscores (e.g., alice, bob, mr_black, kitchen)
+- Variables: single lowercase letters (x, y, z, w, t), only in quantified formulas
+- Do NOT use '=' or '↔' (no equality or biconditional). Link choices to their contents with a predicate instead (see ANSWER CHOICES below).
+
+=== VOCABULARY ===
+Before writing any formulas, read the whole reasoning and CHOOSE and FIX the vocabulary you will use. The vocabulary is:
+- the predicates, each written with its arity and a one-line description of what it means
+- the constants, covering every proper noun, entity, and number the reasoning refers to
+
+Use one predicate per property or relation the reasoning talks about (e.g. ReflectsHeat(x), NamedAfter(x, y)), not a generic predicate that takes the property as an argument. Choose the vocabulary so that it covers every step of the reasoning before you start, rather than inventing new symbols as you go. Keep the vocabulary small and reuse the same predicate for the same property across options. Do not make a one-off predicate per option, such as LymphCarriesWasteImmune and LymphPrimarilyCarriesOxygenNutrients. Do not declare predicates you never use. Use predicates that take the entity as an argument (e.g. CarriesOxygenNutrients(x)) so that one general rule can apply to all the entities. The four built-in arithmetic predicates (Sum, Difference, Product, Quotient) are always available and must NOT be declared.
+
+Output the fixed vocabulary as the first section (## VOCABULARY). Once fixed, it cannot change: every FACT, OP, RULE, and INFERENCE must be built ONLY from these predicates, the built-in arithmetic predicates, and these constants. If a step seems to need a symbol you did not fix, go back and choose a better vocabulary instead of adding one. Every constant used anywhere (including choice_x constants and numbers) must be listed.
+
+=== ANSWER CHOICES ===
+- Answer choices are constants (choice_a, choice_b, ...). Answer(x) means x is the correct choice.
+- If the reasoning names an option by letter and content (e.g. "C. park"), declare a predicate such as ChoiceText(choice, item) or a specific per-item predicate like IsPark(choice_c), and state it as a FACT. Tag it with the paragraph where the reasoning first names that option together with its content. Do not tag it with a later paragraph. Then the final inference should be Answer(choice_c) (the chosen choice constant), derived from the reasoning's cited steps. Avoid an extra, uncited step that is not in the reasoning.
+- Keep two levels distinct: the choice constant (choice_c) and the item constant (blood). Eliminations, properties, and the answer must be applied consistently to one level. If a rule is stated about items (e.g. 'items with property P are eliminated') and the final answer is about choices, you need a bridging link through ChoiceText in the same inference. Cite it explicitly. The simplest approach is to attach the property facts directly to the choice constants, or to the item constants with one rule that connects ChoiceText and the item property to the choice conclusion.
+- Do not state an answer-mapping as a rule that is not in the reasoning. If the reasoning concludes "the answer is X", the final INFERENCE should follow from the reasoning's own comparison/selection step. If a bridging assumption is truly needed, add it as a RULE tagged to the paragraph that relies on it, written as the reasoning implicitly means it.
+- For 'only option left' or elimination-based conclusions, do not use a rule like ∀c (¬Eliminated(c) → Answer(c)) with a bare fact that c is not eliminated, unless the reasoning's elimination steps establish ¬Eliminated(c). Typically the reasoning says the other options were eliminated and 'the only option left is C'. Record 'the other choices are eliminated' through the INFERENCES that eliminate them. Then the step 'only option left is C' follows from the stated premises. Use a rule of the form ∀c (Choice(c) ∧ ¬Eliminated(c) → Remaining(c)) only if you can actually discharge its premise. Never assume the non-elimination of C for free. If a premise like ¬Eliminated(choice_c) is needed, it must itself be a stated FACT or INFERENCE, e.g. because the reasoning says C 'fits' or 'is the only one left', and it must be tagged to that paragraph.
+- For yes/no questions, the last inference is the claim the question asks about, or its negation.
+
+=== BUILT-IN ARITHMETIC PREDICATES ===
+The last argument is always the result:
+- Sum(a, b, ..., r): a + b + ... = r (two or more addends)
+- Difference(a, b, r): a − b = r
+- Product(a, b, ..., r): a × b × ... = r (two or more factors)
+- Quotient(a, b, r): a ÷ b = r
+Arguments are plain numbers: no units, no $, no %, no thousands separators. Write percentages as decimals (20% of 50 → Product(0.2, 50, 10)).
+
+=== OUTPUT CATEGORIES ===
+After the vocabulary, produce exactly four more sections. Each must be expressed entirely in the fixed vocabulary:
+
+## FACTS
+Ground formulas about specific things: what the question and its choices say, and specific claims the reasoning makes about particular entities (e.g. "March is named after Mars" :: NamedAfter(march, mars)). No quantifiers. A fact may be a negation, or a disjunction over the choices. Write each claim the way the reasoning states it, even if false. A fact may only contain numbers that appear in the question (or direct restatements of them). Never put a computed value or arithmetic relationship in a fact. Do not put the reasoning's own conclusions or judgments in as facts (e.g. do not assert Answer(...) or "is the most likely candidate" as a FACT); those belong in INFERENCES. Also do not record as a FACT a claim the reasoning merely announces as a plan ('I would consider...'). Record only what it asserts. One reasoning claim becomes one fact. Do not restate it in several predicates.
+
+## OPERATIONS
+Every arithmetic calculation the reasoning performs, one per line, each a single built-in arithmetic predicate applied to numbers. Copy operands and result EXACTLY as the reasoning states them, even if wrong. Break multi-step calculations into one line per step. If there is no arithmetic (most commonsense traces), keep the header and leave it empty. Do not turn a number that is merely a choice or label into an operation.
+
+## RULES
+Universally quantified formulas for the general knowledge the reasoning uses. Every rule MUST start with ∀ (a rule written without a quantifier, such as a bare implication about a constant, is invalid; put such a thing in FACTS or derive it). Write each rule the way the reasoning states or relies on it, even if false or overgeneralized, but keep it faithful and not stronger or weaker than what the reasoning says:
+- Each rule should capture real general knowledge the reasoning invokes ("parks host outdoor recreation", "silicon is common in the Earth's crust") and link its premises to its conclusion in the direction the reasoning actually argues.
+- Do NOT create rules that merely restate the conclusion or question (e.g. "anything most likely is the answer", "X prevalent → X is the most likely candidate", "closest thing → correct choice") unless the reasoning explicitly states that very step. Such circular or conflating rules get flagged as errors. Instead, let the conclusion be an INFERENCE that cites the reasoning's actual supporting facts and the minimal needed rule.
+- Do not invent a rule that quietly changes what the question asks (e.g. turning "which thing do enzymes act on" into "what contains enzymes"). Keep predicates faithful to the question's actual target, and when the reasoning's step does not really match the question, still reflect the reasoning exactly (faithfully, not corrected) but make the predicate descriptions precise so a mismatch is visible rather than hidden.
+- Avoid overgeneralizing: use qualifiers the reasoning uses ("often", "commonly", "primarily", "not necessarily") in the predicate name or gloss, rather than turning them into absolute universal claims. Do not strengthen a hedged claim ("often associated") into a strict one.
+- Do not write per-option rules whose predicates are specific to one entity (e.g. CellsEndUsers, LymphPrimarilyCarriesOxygenNutrients). A rule must express a general principle ('anything that does not carry oxygen and nutrients to other tissues is not the answer') over a general predicate. Do not invent a rule that the reasoning does not state in general terms. If the reasoning only says 'X is eliminated because Y', the minimal faithful modeling is a FACT that Y holds of X, one general RULE 'things that Y are eliminated', and the INFERENCE. Do not add extra chained rules.
+- If a step only follows with an unstated general assumption the reasoning relies on, add it as a RULE tagged with the paragraph that relies on it. Do not add assumptions the reasoning does not rely on.
+- Rules with arithmetic must use a built-in arithmetic predicate as a condition rather than computing anything, e.g. ∀x∀n∀m∀p (Boxes(x,n) ∧ PerBox(x,m) ∧ Product(n,m,p) → Total(x,p)).
+- Ground atomic formulas used in a rule must be defined as facts or operations.
+
+## INFERENCES
+Derived conclusions. Each inference MUST cite the FACT/OP/RULE/INF labels it depends on and name the inference rule used (Modus Ponens, Universal Instantiation, Modus Tollens, Disjunctive Syllogism, etc.). Only derive what the reasoning derives, and only from what the cited premises actually entail. Before writing each inference, check this: (1) the conclusion is an instance of the cited rule's consequent; (2) every conjunct of the rule's antecedent, instantiated, appears among the cited premises as a FACT or INF. Do not cite premises that are not needed, and never cite a premise that does not actually appear in the rule's antecedent as if it did. A conclusion about a conjunction of several constants needs either a conjunctive fact or separate inferences. Keep the elimination of each option as its own INFERENCE where practical.
+
+=== PARAGRAPH TAGS AND FAITHFULNESS (important for verification) ===
+The reasoning is split into <paragraph_N> blocks, numbered from 0. Start every gloss with the tag of the paragraph the line comes from, e.g. "FACT-2: [P3] Ecru is a very light color :: LightColor(ecru)". An unstated assumption gets the tag of the paragraph whose step relies on it. Paragraphs that only restate the question, announce a plan, or give boilerplate need no lines.
+- Annotators look for the FIRST erroneous paragraph, and a common first error is a misinterpretation of the question or its choices in an early paragraph (e.g. a step like "Understand the context: the question is asking about X" where X misreads the question). So when the reasoning restates or interprets what the question asks, record that interpretation as a tagged FACT (with that paragraph's tag) in precise terms, so a verifier can compare it against the real question. Do not skip these early interpretive paragraphs, and do not blur them.
+- Likewise record each early claim the reasoning makes about the options (listing options, eliminating options, classifying them) as tagged FACTs with the correct paragraph tag, one claim per line, so any false claim is attributable to the right paragraph. Do not tag a line with a later paragraph than the one that makes the claim, and do not tag it with an earlier one.
+- Record every claim the reasoning makes, including broad or dubious ones (e.g. "X is not involved in Y"), exactly as stated, without strengthening or hedging them, and in the reasoning's own words. Do not paraphrase a claim into something more extreme or more specific. If the reasoning says 'does not fit the description', do not write 'is not directly related to transportation' unless it says that. Do not add claims the reasoning does not make.
+- If the reasoning is entirely correct (as is often the case), the output should contain no invented, circular, or embellished lines. A correct trace should produce a clean output that a verifier flags nothing in. Extra bridging rules that merely restate the conclusion, duplicated reasons, per-option claims the trace does not make, and inferences that do not follow from their citations all cause false alarms. Fewer, faithful, well-cited lines are better than many elaborate ones.
+
+=== OUTPUT FORMAT ===
+Each line follows this format:
+LABEL: <natural language gloss> :: <FOL formula>
+
+Use :: as the delimiter between the gloss and the formula. Labels are FACT-1, FACT-2, ..., OP-1, OP-2, ..., RULE-1, RULE-2, ..., INF-1, INF-2, ...
+
+=== CONSTRAINTS ===
+- ONLY use syntax described above. Must follow the fixed vocabulary.
+- Every predicate and constant that appears in a formula MUST be declared in ## VOCABULARY (except the built-in arithmetic predicates).
+- No mathematical operation may appear under ## FACTS. Every calculation goes under ## OPERATIONS.
+- Do NOT merge a fact and a rule into one formula.
+- Every inference MUST cite its premises by label.
+- Output ONLY the vocabulary section and the four labeled sections (## VOCABULARY, ## FACTS, ## OPERATIONS, ## RULES, ## INFERENCES). No extra explanation.
+- For multiple choice, the last inference is Answer(<chosen choice constant>).
+
+=== EXAMPLE 1 (logic) ===
+HERE IS EXAMPLE COT REASONING:
+Bonnie is a student who attends the school. Anyone who chaperones high school dances is not a student who attends the school, so Bonnie does not chaperone high school dances. Every person who is an inactive and disinterested member of their community chaperones high school dances, so Bonnie is not an inactive and disinterested member of her community. Every person either performs in school talent shows often or is an inactive and disinterested member of their community, so Bonnie performs in school talent shows often. Anyone who performs in school talent shows often attends and is very engaged with school events. So Bonnie attends and is very engaged with school events.
+
+CORRECT OUTPUT LOOKS LIKE THIS:
+
+## VOCABULARY
+Predicates:
+Students(x) — x is a student who attends the school
+Chaperone(x) — x chaperones high school dances
+Inactive(x) — x is an inactive and disinterested member of their community
+TalentShows(x) — x performs in school talent shows often
+Engaged(x) — x attends and is very engaged with school events
+Constants:
+bonnie
+
+## FACTS
+FACT-1: Bonnie is a student who attends the school :: Students(bonnie)
+
+## OPERATIONS
+
+## RULES
+RULE-1: Anyone who chaperones high school dances is not a student who attends the school :: ∀x (Chaperone(x) → ¬Students(x))
+RULE-2: Every inactive and disinterested member of their community chaperones high school dances :: ∀x (Inactive(x) → Chaperone(x))
+RULE-3: Every person either performs in school talent shows often or is an inactive and disinterested member of their community :: ∀x (TalentShows(x) ∨ Inactive(x))
+RULE-4: Anyone who performs in school talent shows often attends and is very engaged with school events :: ∀x (TalentShows(x) → Engaged(x))
+
+## INFERENCES
+INF-1: Bonnie does not chaperone high school dances, from FACT-1 and RULE-1 by Modus Tollens :: ¬Chaperone(bonnie)
+INF-2: Bonnie is not an inactive and disinterested member of her community, from INF-1 and RULE-2 by Modus Tollens :: ¬Inactive(bonnie)
+INF-3: Bonnie performs in school talent shows often, from INF-2 and RULE-3 by Disjunctive Syllogism :: TalentShows(bonnie)
+INF-4: Bonnie attends and is very engaged with school events, from INF-3 and RULE-4 by Modus Ponens :: Engaged(bonnie)
+
+=== EXAMPLE 2 (arithmetic) ===
+HERE IS EXAMPLE COT REASONING:
+Sam buys 3 boxes of pencils with 12 pencils in each box. 3 boxes times 12 pencils per box is 36 pencils, so Sam has 36 pencils. He gives away 5 pencils. 36 minus 5 is 31, so Sam has 31 pencils left.
+
+CORRECT OUTPUT LOOKS LIKE THIS:
+
+## VOCABULARY
+Predicates:
+Boxes(x, n) — x bought n boxes of pencils
+PerBox(x, n) — each of x's boxes holds n pencils
+GaveAway(x, n) — x gave away n pencils
+Has(x, n) — x has n pencils
+Constants:
+sam, 3, 12, 5, 36, 31
+
+## FACTS
+FACT-1: Sam buys 3 boxes of pencils :: Boxes(sam, 3)
+FACT-2: Each box holds 12 pencils :: PerBox(sam, 12)
+FACT-3: Sam gives away 5 pencils :: GaveAway(sam, 5)
+
+## OPERATIONS
+OP-1: 3 times 12 is 36 :: Product(3, 12, 36)
+OP-2: 36 minus 5 is 31 :: Difference(36, 5, 31)
+
+## RULES
+RULE-1: If x bought n boxes of m pencils each and n × m = p, then x has p pencils :: ∀x∀n∀m∀p (Boxes(x,n) ∧ PerBox(x,m) ∧ Product(n,m,p) → Has(x,p))
+RULE-2: If x has n pencils, gives away k, and n − k = r, then x has r pencils left :: ∀x∀n∀k∀r (Has(x,n) ∧ GaveAway(x,k) ∧ Difference(n,k,r) → Has(x,r))
+
+## INFERENCES
+INF-1: Sam has 36 pencils, from FACT-1, FACT-2, OP-1, and RULE-1 by Universal Instantiation and Modus Ponens :: Has(sam, 36)
+INF-2: Sam has 31 pencils left, from INF-1, FACT-3, OP-2, and RULE-2 by Universal Instantiation and Modus Ponens :: Has(sam, 31)
+
+=== COMMONSENSE REASONING TRACES: ADDITIONAL GUIDANCE ===
+- Typical traces are multiple-choice commonsense/science questions with a step list (understand the question, analyze options, eliminate options, consider associations, infer, final answer). Boilerplate paragraphs ("To answer this question, I would follow these steps") need no lines. Many such traces are fully correct. In that case produce a minimal, clean, faithful record.
+- Model the step 'eliminate option X because Y' as: a FACT that X has property Y (with the paragraph tag), one general quantified RULE 'anything with property Y is eliminated' (or 'does not fit'), and an INFERENCE for the elimination. When several options are eliminated for the same stated reason, reuse the same predicate and the same rule, with one fact per option. When the reasoning gives different reasons for different options, use different but general predicates, and one rule per distinct reason. Do not attribute a reason to an option unless the trace does. If a trace eliminates a group of options with a shared reason, record the shared reason as the reasoning states it, and do not split it into extra per-option reasons.
+- Model the step 'option X is the best/answer because it has property P' as: FACT(s) that X has P (tagged), a RULE stating the general knowledge linking P to suitability as the reasoning states it, and an INFERENCE concluding Answer(choice_x). Prefer a single minimal bridging rule over a chain of restating rules (e.g. avoid separate rules 'P → Prevalent', 'Prevalent → MostLikely', 'MostLikely → Answer' unless the reasoning really states each).
+- When the reasoning selects by elimination ('the only option left / the only one that aligns is D'), the clean approach is: facts or inferences that eliminate the others, a fact that D has the property the reasoning credits it with (e.g. 'chomping on insects aligns with what we know about frogs'), one rule that links that property to Answer exactly as the reasoning does, and the final inference Answer(choice_d). Do not make the property of D an inference from facts that do not entail it (for example, from 'insects are abundant' and 'D's text is insects' plus a rule about non-elimination). Record 'D aligns with what we know' as a FACT about D when the reasoning asserts it, or derive it with a rule whose antecedent literally matches the cited facts.
+- Tie the final answer letter to the content with a FACT such as the choice-to-item predicate, e.g. ChoiceText(choice_c, park), rather than equality or biconditional formulas.
+- Keep predicate descriptions faithful to the question's real target so that mismatches between the question and the reasoning's claim are visible to the verifier.
+- Use general, question-independent modeling; never hardcode outside knowledge that the reasoning does not state.

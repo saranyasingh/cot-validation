@@ -1,0 +1,3121 @@
+{
+  "args": {
+    "subsets": [
+      "commonsenseqa",
+      "openbookqa",
+      "qasc",
+      "strategyqa"
+    ],
+    "train_size": 100,
+    "val_size": 60,
+    "test_size": 150,
+    "verifier": "bedrock",
+    "verifier_model": null,
+    "reflection": "bedrock",
+    "reflection_model": null,
+    "auto": "light",
+    "max_metric_calls": null,
+    "num_threads": 8,
+    "seed": 0,
+    "skip_tptp": false,
+    "eval_only": false,
+    "program": null,
+    "output_dir": "/Users/saranyasingh/cot-validation/formal_dspy/runs",
+    "resume": null
+  },
+  "verifier_model": "us.anthropic.claude-sonnet-5-5",
+  "splits": {
+    "train": [
+      "openbookqa_0276",
+      "openbookqa_0411",
+      "qasc_0111",
+      "qasc_0413",
+      "strategyqa_0625",
+      "strategyqa_0176",
+      "commonsenseqa_0684",
+      "commonsenseqa_0026",
+      "openbookqa_0290",
+      "openbookqa_0051",
+      "qasc_0107",
+      "qasc_0047",
+      "strategyqa_0489",
+      "strategyqa_0005",
+      "commonsenseqa_0790",
+      "commonsenseqa_0565",
+      "openbookqa_0203",
+      "openbookqa_0089",
+      "qasc_0433",
+      "qasc_0130",
+      "strategyqa_0272",
+      "strategyqa_0379",
+      "commonsenseqa_0591",
+      "commonsenseqa_0891",
+      "openbookqa_0238",
+      "openbookqa_0317",
+      "qasc_0007",
+      "qasc_0432",
+      "strategyqa_0572",
+      "strategyqa_0273",
+      "commonsenseqa_0140",
+      "commonsenseqa_0281",
+      "openbookqa_0086",
+      "openbookqa_0185",
+      "qasc_0445",
+      "qasc_0109",
+      "strategyqa_0490",
+      "strategyqa_0390",
+      "commonsenseqa_0304",
+      "commonsenseqa_0647",
+      "openbookqa_0360",
+      "openbookqa_0114",
+      "qasc_0393",
+      "qasc_0389",
+      "strategyqa_0400",
+      "strategyqa_0263",
+      "commonsenseqa_0100",
+      "commonsenseqa_0172",
+      "openbookqa_0264",
+      "openbookqa_0103",
+      "qasc_0447",
+      "qasc_0037",
+      "strategyqa_0029",
+      "strategyqa_0074",
+      "commonsenseqa_0708",
+      "commonsenseqa_0403",
+      "openbookqa_0364",
+      "openbookqa_0127",
+      "qasc_0261",
+      "qasc_0439",
+      "strategyqa_0137",
+      "strategyqa_0063",
+      "commonsenseqa_0081",
+      "commonsenseqa_0627",
+      "openbookqa_0075",
+      "openbookqa_0324",
+      "qasc_0429",
+      "qasc_0309",
+      "strategyqa_0192",
+      "strategyqa_0235",
+      "commonsenseqa_0668",
+      "commonsenseqa_0313",
+      "openbookqa_0282",
+      "openbookqa_0284",
+      "qasc_0222",
+      "qasc_0144",
+      "strategyqa_0124",
+      "strategyqa_0440",
+      "commonsenseqa_0330",
+      "commonsenseqa_0772",
+      "openbookqa_0350",
+      "openbookqa_0001",
+      "qasc_0239",
+      "qasc_0278",
+      "strategyqa_0448",
+      "strategyqa_0322",
+      "commonsenseqa_0470",
+      "commonsenseqa_0848",
+      "openbookqa_0416",
+      "openbookqa_0325",
+      "qasc_0446",
+      "qasc_0062",
+      "strategyqa_0249",
+      "strategyqa_0587",
+      "commonsenseqa_0548",
+      "commonsenseqa_0494",
+      "openbookqa_0190",
+      "openbookqa_0400",
+      "qasc_0453",
+      "qasc_0033"
+    ],
+    "val": [
+      "strategyqa_0321",
+      "strategyqa_0078",
+      "commonsenseqa_0268",
+      "commonsenseqa_0657",
+      "openbookqa_0177",
+      "openbookqa_0120",
+      "qasc_0428",
+      "qasc_0101",
+      "strategyqa_0102",
+      "strategyqa_0535",
+      "commonsenseqa_0864",
+      "commonsenseqa_0235",
+      "openbookqa_0135",
+      "openbookqa_0123",
+      "qasc_0084",
+      "qasc_0209",
+      "strategyqa_0460",
+      "strategyqa_0003",
+      "commonsenseqa_0733",
+      "commonsenseqa_0006",
+      "openbookqa_0074",
+      "openbookqa_0107",
+      "qasc_0394",
+      "qasc_0322",
+      "strategyqa_0211",
+      "strategyqa_0186",
+      "commonsenseqa_0098",
+      "commonsenseqa_0370",
+      "openbookqa_0347",
+      "openbookqa_0007",
+      "qasc_0244",
+      "qasc_0118",
+      "strategyqa_0387",
+      "strategyqa_0178",
+      "commonsenseqa_0606",
+      "commonsenseqa_0756",
+      "openbookqa_0174",
+      "openbookqa_0060",
+      "qasc_0179",
+      "qasc_0121",
+      "strategyqa_0076",
+      "strategyqa_0380",
+      "commonsenseqa_0778",
+      "commonsenseqa_0803",
+      "openbookqa_0108",
+      "openbookqa_0265",
+      "qasc_0379",
+      "qasc_0320",
+      "strategyqa_0281",
+      "strategyqa_0239",
+      "commonsenseqa_0242",
+      "commonsenseqa_0340",
+      "openbookqa_0052",
+      "openbookqa_0341",
+      "qasc_0256",
+      "qasc_0238",
+      "strategyqa_0260",
+      "strategyqa_0214",
+      "commonsenseqa_0530",
+      "commonsenseqa_0342"
+    ],
+    "test": [
+      "commonsenseqa_0829",
+      "commonsenseqa_0111",
+      "openbookqa_0013",
+      "openbookqa_0142",
+      "qasc_0331",
+      "qasc_0317",
+      "strategyqa_0096",
+      "strategyqa_0451",
+      "commonsenseqa_0374",
+      "commonsenseqa_0640",
+      "openbookqa_0215",
+      "openbookqa_0193",
+      "qasc_0274",
+      "qasc_0376",
+      "strategyqa_0532",
+      "strategyqa_0426",
+      "commonsenseqa_0739",
+      "commonsenseqa_0515",
+      "openbookqa_0297",
+      "openbookqa_0056",
+      "qasc_0085",
+      "qasc_0420",
+      "strategyqa_0311",
+      "strategyqa_0160",
+      "commonsenseqa_0871",
+      "commonsenseqa_0165",
+      "openbookqa_0247",
+      "openbookqa_0242",
+      "qasc_0287",
+      "qasc_0110",
+      "strategyqa_0013",
+      "strategyqa_0004",
+      "commonsenseqa_0418",
+      "commonsenseqa_0604",
+      "openbookqa_0006",
+      "openbookqa_0404",
+      "qasc_0252",
+      "qasc_0035",
+      "strategyqa_0578",
+      "strategyqa_0030",
+      "commonsenseqa_0051",
+      "commonsenseqa_0432",
+      "openbookqa_0322",
+      "openbookqa_0128",
+      "qasc_0360",
+      "qasc_0061",
+      "strategyqa_0325",
+      "strategyqa_0305",
+      "commonsenseqa_0246",
+      "commonsenseqa_0688",
+      "openbookqa_0031",
+      "openbookqa_0263",
+      "qasc_0034",
+      "qasc_0279",
+      "strategyqa_0553",
+      "strategyqa_0425",
+      "commonsenseqa_0506",
+      "commonsenseqa_0736",
+      "openbookqa_0406",
+      "openbookqa_0233",
+      "qasc_0017",
+      "qasc_0288",
+      "strategyqa_0617",
+      "strategyqa_0544",
+      "commonsenseqa_0480",
+      "commonsenseqa_0447",
+      "openbookqa_0038",
+      "openbookqa_0349",
+      "qasc_0211",
+      "qasc_0002",
+      "strategyqa_0336",
+      "strategyqa_0584",
+      "commonsenseqa_0397",
+      "commonsenseqa_0559",
+      "openbookqa_0398",
+      "openbookqa_0098",
+      "qasc_0027",
+      "qasc_0053",
+      "strategyqa_0071",
+      "strategyqa_0459",
+      "commonsenseqa_0767",
+      "commonsenseqa_0523",
+      "openbookqa_0248",
+      "openbookqa_0309",
+      "qasc_0193",
+      "qasc_0150",
+      "strategyqa_0624",
+      "strategyqa_0376",
+      "commonsenseqa_0809",
+      "commonsenseqa_0734",
+      "openbookqa_0005",
+      "openbookqa_0133",
+      "qasc_0405",
+      "qasc_0087",
+      "strategyqa_0361",
+      "strategyqa_0554",
+      "commonsenseqa_0295",
+      "commonsenseqa_0346",
+      "openbookqa_0219",
+      "openbookqa_0340",
+      "qasc_0219",
+      "qasc_0437",
+      "strategyqa_0469",
+      "strategyqa_0537",
+      "commonsenseqa_0475",
+      "commonsenseqa_0526",
+      "openbookqa_0019",
+      "openbookqa_0196",
+      "qasc_0157",
+      "qasc_0375",
+      "strategyqa_0362",
+      "strategyqa_0085",
+      "commonsenseqa_0351",
+      "commonsenseqa_0869",
+      "openbookqa_0057",
+      "openbookqa_0225",
+      "qasc_0378",
+      "qasc_0036",
+      "strategyqa_0113",
+      "strategyqa_0357",
+      "commonsenseqa_0572",
+      "commonsenseqa_0687",
+      "openbookqa_0366",
+      "openbookqa_0259",
+      "qasc_0370",
+      "qasc_0247",
+      "strategyqa_0119",
+      "strategyqa_0628",
+      "commonsenseqa_0214",
+      "commonsenseqa_0727",
+      "openbookqa_0002",
+      "openbookqa_0202",
+      "qasc_0249",
+      "qasc_0018",
+      "strategyqa_0255",
+      "strategyqa_0268",
+      "commonsenseqa_0503",
+      "commonsenseqa_0216",
+      "openbookqa_0163",
+      "openbookqa_0232",
+      "qasc_0268",
+      "qasc_0438",
+      "strategyqa_0367",
+      "strategyqa_0266",
+      "commonsenseqa_0133",
+      "commonsenseqa_0581",
+      "openbookqa_0376",
+      "openbookqa_0273",
+      "qasc_0189",
+      "qasc_0314"
+    ]
+  },
+  "baseline_test": {
+    "mean_score": 0.5267,
+    "items": [
+      {
+        "id": "commonsenseqa_0829",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0111",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0013",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0142",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0331",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0317",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0096",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0451",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0374",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0640",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0215",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0193",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0274",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0376",
+        "first_error": 6,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0532",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0426",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0739",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0515",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0297",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0056",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0085",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0420",
+        "first_error": 3,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0311",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0160",
+        "first_error": 7,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0871",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 9,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0165",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0247",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0242",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0287",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0110",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0013",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0004",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0418",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0604",
+        "first_error": 6,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0006",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0404",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0252",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0035",
+        "first_error": 6,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0578",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0030",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0051",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0432",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0322",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0128",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0360",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0061",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0325",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0305",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0246",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0688",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0031",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0263",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0034",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 9,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0279",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0553",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0425",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0506",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 9,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0736",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0406",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0233",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0017",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0288",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0617",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0544",
+        "first_error": 3,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0480",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0447",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0038",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0349",
+        "first_error": 2,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0211",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0002",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0336",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0584",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0397",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0559",
+        "first_error": 4,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0398",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0098",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0027",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0053",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0071",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0459",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0767",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0523",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0248",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0309",
+        "first_error": 0,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0193",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0150",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0624",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0376",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0809",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0734",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0005",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0133",
+        "first_error": 2,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0405",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0087",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0361",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0554",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0295",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0346",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0219",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0340",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0219",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0437",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0469",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0537",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0475",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0526",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0019",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0196",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0157",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0375",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": null,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0362",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0085",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0351",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0869",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0057",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0225",
+        "first_error": 8,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0378",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0036",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0113",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0357",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0572",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0687",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0366",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0259",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0370",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0247",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0119",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0628",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0214",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0727",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0002",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0202",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0249",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0018",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0255",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0268",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 9,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0503",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0216",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0163",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0232",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0268",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0438",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0367",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0266",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0133",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0581",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0376",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0273",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0189",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0314",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      }
+    ],
+    "flawed": 75,
+    "correct": 75,
+    "detection": {
+      "true_positives": 70,
+      "false_positives": 47,
+      "false_negatives": 5,
+      "true_negatives": 28,
+      "precision": 0.5983,
+      "recall": 0.9333,
+      "f1": 0.7292,
+      "accuracy": 0.6533
+    },
+    "paper_metric": {
+      "correct": 0.3733,
+      "error": 0.4267,
+      "f1": 0.3982
+    },
+    "recall_by_error_class": {
+      "misinterpretation": "14/15",
+      "hallucination": "34/37",
+      "reasoning": "22/23"
+    }
+  },
+  "reflection_model": "us.anthropic.claude-sonnet-5-5",
+  "val_scores": {
+    "starting": 0.45,
+    "best": 0.6666666666666666,
+    "candidates": 21
+  },
+  "optimized_test": {
+    "mean_score": 0.6533,
+    "items": [
+      {
+        "id": "commonsenseqa_0829",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0111",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0013",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0142",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0331",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0317",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0096",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0451",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0374",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0640",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0215",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0193",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0274",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0376",
+        "first_error": 6,
+        "error_class": "misinterpretation",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0532",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": null,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0426",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0739",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0515",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0297",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0056",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0085",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0420",
+        "first_error": 3,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0311",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0160",
+        "first_error": 7,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0871",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0165",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0247",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0242",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0287",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0110",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0013",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0004",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0418",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0604",
+        "first_error": 6,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0006",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0404",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0252",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0035",
+        "first_error": 6,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0578",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0030",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0051",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0432",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0322",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0128",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0360",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0061",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0325",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0305",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0246",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0688",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0031",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0263",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0034",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0279",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0553",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0425",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0506",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0736",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0406",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0233",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0017",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0288",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0617",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0544",
+        "first_error": 3,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0480",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0447",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0038",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0349",
+        "first_error": 2,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0211",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0002",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0336",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0584",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0397",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0559",
+        "first_error": 4,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0398",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0098",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0027",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0053",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0071",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0459",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0767",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0523",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0248",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0309",
+        "first_error": 0,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0193",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0150",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0624",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0376",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0809",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0734",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0005",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0133",
+        "first_error": 2,
+        "error_class": "misinterpretation",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0405",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0087",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 5,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0361",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0554",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0295",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0346",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0219",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0340",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0219",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0437",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0469",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0537",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0475",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0526",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0019",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0196",
+        "first_error": 1,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0157",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0375",
+        "first_error": 6,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0362",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0085",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0351",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0869",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0057",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0225",
+        "first_error": 8,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0378",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0036",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0113",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0357",
+        "first_error": 1,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0572",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0687",
+        "first_error": 2,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0366",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0259",
+        "first_error": 2,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0370",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0247",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0119",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0628",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0214",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "commonsenseqa_0727",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "exact",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0002",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0202",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 1,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0249",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0018",
+        "first_error": 3,
+        "error_class": "misinterpretation",
+        "flagged": true,
+        "predicted_first_error": 7,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0255",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 4,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "strategyqa_0268",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 9,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0503",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0216",
+        "first_error": 1,
+        "error_class": "reasoning",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0163",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "openbookqa_0232",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "qasc_0268",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0438",
+        "first_error": 5,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "strategyqa_0367",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "strategyqa_0266",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 6,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "commonsenseqa_0133",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "commonsenseqa_0581",
+        "first_error": 4,
+        "error_class": "hallucination",
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      },
+      {
+        "id": "openbookqa_0376",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": true,
+        "predicted_first_error": 3,
+        "outcome": "false_positive",
+        "score": 0.0
+      },
+      {
+        "id": "openbookqa_0273",
+        "first_error": 3,
+        "error_class": "hallucination",
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "missed",
+        "score": 0.0
+      },
+      {
+        "id": "qasc_0189",
+        "first_error": -1,
+        "error_class": null,
+        "flagged": false,
+        "predicted_first_error": -1,
+        "outcome": "true_negative",
+        "score": 1.0
+      },
+      {
+        "id": "qasc_0314",
+        "first_error": 5,
+        "error_class": "reasoning",
+        "flagged": true,
+        "predicted_first_error": 2,
+        "outcome": "wrong_paragraph",
+        "score": 0.5
+      }
+    ],
+    "flawed": 75,
+    "correct": 75,
+    "detection": {
+      "true_positives": 64,
+      "false_positives": 24,
+      "false_negatives": 11,
+      "true_negatives": 51,
+      "precision": 0.7273,
+      "recall": 0.8533,
+      "f1": 0.7853,
+      "accuracy": 0.7667
+    },
+    "paper_metric": {
+      "correct": 0.68,
+      "error": 0.4,
+      "f1": 0.5037
+    },
+    "recall_by_error_class": {
+      "misinterpretation": "12/15",
+      "hallucination": "32/37",
+      "reasoning": "20/23"
+    }
+  },
+  "cost": {
+    "calls": 2905,
+    "input_tokens": 12411063,
+    "output_tokens": 2324208,
+    "total_cost_usd": 72.096309,
+    "unpriced_calls": 0,
+    "by_model": {
+      "us.anthropic.claude-sonnet-5-5": {
+        "client": "bedrock",
+        "calls": 2905,
+        "input_tokens": 12411063,
+        "output_tokens": 2324208,
+        "cost_usd": 72.096309
+      }
+    }
+  }
+}

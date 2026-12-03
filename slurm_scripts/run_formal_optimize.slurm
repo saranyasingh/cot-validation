@@ -17,9 +17,18 @@
 #   sbatch --export=ALL,EVAL_ONLY=1 run_formal_optimize.slurm           # baseline test score only
 #   sbatch --export=ALL,EVAL_ONLY=1,PROGRAM=../formal_dspy/runs/<run>/program.json run_formal_optimize.slurm
 #
+# TASK=retraceqa instead optimizes the ReTraceQA prompts (FOL extraction, fact/rule judge, TPTP) against
+# the human annotations, with balanced train / val / held-out test splits:
+#   sbatch --export=ALL,TASK=retraceqa run_formal_optimize.slurm
+#   sbatch --export=ALL,TASK=retraceqa,TRAIN_SIZE=200,VAL_SIZE=80,MAX_METRIC_CALLS=800 run_formal_optimize.slurm
+#
 # Requires dspy in the Python environment: pip install dspy
 
 # ── Config ─────────────────────────────────────────────────────────────────────
+TASK="${TASK:-math}"                      # math (saved benchmark CoTs) | retraceqa
+TRAIN_SIZE="${TRAIN_SIZE:-100}"           # retraceqa only
+VAL_SIZE="${VAL_SIZE:-60}"                # retraceqa only
+TEST_SIZE="${TEST_SIZE:-150}"             # retraceqa only
 VERIFIER="${VERIFIER:-bedrock}"           # runs the formalization prompts
 VERIFIER_MODEL="${VERIFIER_MODEL:-}"      # empty = the client's default (BEDROCK_MODEL / .env), as the pipeline uses
 REFLECTION="${REFLECTION:-bedrock}"       # rewrites the prompts
@@ -84,6 +93,7 @@ fi
 echo "Job ID       : $SLURM_JOB_ID"
 echo "Node         : $SLURMD_NODENAME"
 echo "Python       : $PYTHON ($("$PYTHON" -c 'import dspy, sys; print(sys.version.split()[0], "dspy", dspy.__version__)'))"
+echo "Task         : $TASK"
 echo "Verifier     : $VERIFIER (${VERIFIER_MODEL:-${BEDROCK_MODEL:-client default}})"
 echo "Reflection   : $REFLECTION ($REFLECTION_MODEL)"
 echo "Budget       : ${MAX_METRIC_CALLS:+$MAX_METRIC_CALLS metric calls}${MAX_METRIC_CALLS:-auto=$AUTO}"
@@ -105,13 +115,19 @@ else
     ARGS+=(--auto "$AUTO")
 fi
 [ -n "$PROGRAM" ] && ARGS+=(--program "$PROGRAM")
-# shellcheck disable=SC2206
-[ -n "$RUNS" ] && ARGS+=(--runs $RUNS)
+if [ "$TASK" = "retraceqa" ]; then
+    MODULE=formal_dspy.optimize_retraceqa
+    ARGS+=(--train-size "$TRAIN_SIZE" --val-size "$VAL_SIZE" --test-size "$TEST_SIZE")
+else
+    MODULE=formal_dspy.optimize
+    # shellcheck disable=SC2206
+    [ -n "$RUNS" ] && ARGS+=(--runs $RUNS)
+fi
 
 cd "$REPO_ROOT"
 export PYTHONPATH="$REPO_ROOT:${PYTHONPATH:-}"
 export PYTHONUNBUFFERED=1
-"$PYTHON" -m formal_dspy.optimize "${ARGS[@]}"
+"$PYTHON" -m "$MODULE" "${ARGS[@]}"
 
 echo "──────────────────────────────────────────"
 echo "End time : $(date)"

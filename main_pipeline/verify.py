@@ -94,9 +94,9 @@ RULE-N: IMPLAUSIBLE — <brief explanation>
 Output ONLY these lines, nothing else.'''
 
 
-def verify_fol(story_text: str, structured_fol: str, client=None) -> tuple[bool, str]:
+def verify_fol(story_text: str, structured_fol: str, client=None, prompt: str = VERIFY_PROMPT) -> tuple[bool, str]:
     """
-    Run fact grounding + rule plausibility checks.
+    Run fact grounding + rule plausibility checks. `prompt` must have {story}, {facts}, {rules}.
     Returns (has_errors, report_text).
     """
     facts = re.findall(r'^(FACT-\d+):\s*(.+?)\s*::\s*(.+)$', structured_fol, re.MULTILINE)
@@ -109,7 +109,7 @@ def verify_fol(story_text: str, structured_fol: str, client=None) -> tuple[bool,
     rules_text = "\n".join(f"{label}: {gloss}" for label, gloss, _ in rules)
 
     llm = client if client is not None else _get_default_client()
-    report = llm.complete(VERIFY_PROMPT.format(story=story_text, facts=facts_text, rules=rules_text)).strip()
+    report = llm.complete(prompt.format(story=story_text, facts=facts_text, rules=rules_text)).strip()
 
     result_lines = [l.strip() for l in report.splitlines() if l.strip()]
     has_errors = any("UNSUPPORTED" in l or "IMPLAUSIBLE" in l for l in result_lines)

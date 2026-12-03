@@ -53,12 +53,14 @@ def run_verify_only(
     skip_tptp: bool = False,
     formal=None,
     task=None,
+    cot_text: str = None,
 ) -> dict:
     """
     Generate CoT, convert to FOL, run verification once (no repair).
     `formal` is an optional formal_dspy FormalVerifier whose (optimized) prompts replace
     the FOL extraction and TPTP conversion prompts.
     `task` supplies the prompts, answer extraction, and fact/rule check (default: MATH_TASK).
+    `cot_text` verifies an existing reasoning trace instead of generating one.
 
     Returns:
         cot_text          — raw CoT output
@@ -80,7 +82,8 @@ def run_verify_only(
         task = MATH_TASK
 
     # Stage 1: CoT
-    cot_text = reasoning_client.complete(task.cot_prompt.format(question=question))
+    if cot_text is None:
+        cot_text = reasoning_client.complete(task.cot_prompt.format(question=question))
     cot_answer = task.extract_answer(cot_text)
 
     if output_dir:

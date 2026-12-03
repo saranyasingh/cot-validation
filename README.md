@@ -167,6 +167,101 @@ folder also gets `charmchat_calls.jsonl`, which holds every agent call with its 
 tool results and provenance report. CharmChat does not report token usage, so these calls
 show as unpriced in the cost summary.
 
+### FOLIO: scoring the extracted FOL against gold FOL
+
+`main_pipeline/folio_benchmark.py` runs the verify-only pipeline on FOLIO (v0.0 validation
+split, 204 premises/conclusion problems, downloaded to `data/folio/` on first use). The
+CoT answers True, False or Uncertain. `main_pipeline/folio.py` has the FOLIO prompts: one
+predicate per property, compound ground premises allowed as facts, and a logic version of the
+fact/rule check.
+
+`main_pipeline/folio_score.py` then compares the extracted FOL with FOLIO's annotated FOL.
+The checker model maps each extracted predicate and constant to a formula over the gold
+symbols, by meaning only. Vampire then checks:
+
+- **gold label**: whether the gold premises give the gold label. FOLIO v0.0 has annotation
+  errors: Vampire reproduces 191 of 199 parseable items, and 5 items do not parse.
+- **recall**: the gold premises that the extracted facts and rules entail.
+- **soundness**: the extracted facts and rules that the gold premises entail. An unsupported
+  one is a misreading, an invented rule such as a converse, or outside knowledge.
+- **inference truth**: the extracted inferences that the gold premises entail. Case-split
+  assumptions count as not entailed.
+- **conclusion**: for a True or False answer, the last inference against the gold
+  conclusion or its negation (equivalent, stronger, weaker or different).
+- **label from FOL**: the label that the extracted facts and rules give the gold conclusion.
+
+`main_pipeline/fol_logic.py` parses the pipeline's and FOLIO's Unicode FOL and prints TPTP.
+
+```bash
+PYTHONPATH=. python -m main_pipeline.folio_benchmark -n 20 --client openai --verifier bedrock
+PYTHONPATH=. python -m main_pipeline.folio_benchmark --labels True False --skip-tptp
+```
+
+Each item folder has `gold_score.txt` (the symbol mapping and every check) and
+`gold_score.json`. `summary.json` averages the scores over items whose gold FOL reproduces
+its label, and separately over verified and flagged items.
+
+### ReTraceQA: verifying human-annotated commonsense traces
+
+`main_pipeline/retraceqa_benchmark.py` runs the verify-only pipeline on
+[ReTraceQA](https://arxiv.org/abs/2510.09351): 2,419 reasoning traces from 1-8B models on CommonsenseQA,
+OpenBookQA, QASC and StrategyQA (downloaded to `data/retraceqa/` on first use). Annotators marked the
+first wrong paragraph of each trace (or none) and its error class: misinterpretation, hallucination or
+reasoning. No CoT is generated; the pipeline formalizes the given trace. `main_pipeline/retraceqa.py` has
+the prompts: world-knowledge claims become facts and rules, unstated assumptions are added as rules, and
+every FOL line is tagged with its source paragraph. The fact/rule judge checks that facts read the
+question correctly or are true of the world, and that rules are true general knowledge.
+
+A trace counts as flagged if any check fails, and its predicted first error is the earliest paragraph
+among the flagged lines. The summary reports detection precision and recall against the annotations,
+recall by error class and on traces that reach the right answer despite the flaw, and the paper's
+Table 3 metric (correct traces left unflagged, flawed traces localized to the exact paragraph, and their
+harmonic mean).
+
+```bash
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark -n 50 --verifier bedrock
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --subsets strategyqa --flawed-only -n 50
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --reference    # judge also sees the gold answer
+```
+
+Traces are shuffled with `--seed` (default 0), because the files are ordered by source model.
+
+To generate **new** CoTs on the same underlying questions (CommonsenseQA / OpenBookQA / QASC /
+StrategyQA) and score the verifier against gold-answer correctness:
+
+```bash
+PYTHONPATH=. python -m main_pipeline.retraceqa_verify_benchmark -n 40 \
+    --client openai --verifier bedrock
+PYTHONPATH=. python -m main_pipeline.retraceqa_verify_benchmark -n 40 \
+    --program formal_dspy/runs/retraceqa_20261202_213333/program.json
+```
+
+Sampling is balanced across subsets by default. Output goes to
+`benchmark_outputs/retraceqa_verify_run_<timestamp>/`.
+
+`formal_dspy/optimize_retraceqa.py` GEPA-optimizes three prompts against the annotations: FOL
+extraction, the fact/rule judge and TPTP conversion (`formal_dspy/retraceqa_program.py`). A correct trace
+scores 1 if it is not flagged. A flawed trace scores 1 if it is flagged at the annotated paragraph, 0.5 if
+it is flagged at another paragraph, and 0 if it is not flagged. GEPA's feedback includes the annotated
+paragraph, its text and the error class. The traces are split into three disjoint sets, each balanced
+across subsets and between correct and flawed traces:
+
+- **train** (`--train-size`, default 100): GEPA runs the prompts here and rewrites them from the feedback.
+- **val** (`--val-size`, default 60): GEPA scores each candidate here and keeps the best one.
+- **test** (`--test-size`, default 150): held out. The starting and optimized prompts are both scored here.
+  The test set is taken first, so changing the other sizes does not change it.
+
+```bash
+python -m formal_dspy.optimize_retraceqa --auto light --num-threads 8
+python -m formal_dspy.optimize_retraceqa --eval-only                       # starting prompts on test only
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark \
+    --program formal_dspy/runs/retraceqa_<timestamp>/program.json         # use the optimized prompts
+```
+
+Runs go to `formal_dspy/runs/retraceqa_<timestamp>/`: `report.json` (splits, validation scores, and
+starting vs. optimized test scores), `program.json` and the optimized instructions as text. On the
+cluster, use `sbatch --export=ALL,TASK=retraceqa run_formal_optimize.slurm`.
+
 ### Optimizing the formal-verification prompts (DSPy)
 
 `formal_dspy/` uses [DSPy](https://dspy.ai) GEPA to rewrite the two prompts that feed the
@@ -281,7 +376,14 @@ sbatch --export=ALL,VLLM_MODEL=Qwen/Qwen2.5-7B-Instruct run_verify_benchmark_vll
 
 # Graph benchmark: Qwen on vLLM writes the CoTs, Claude Opus on Bedrock builds the graphs
 sbatch --export=ALL,NUM_PROBLEMS=50,VLLM_MODEL=Qwen/Qwen2.5-7B-Instruct run_graph_benchmark_vllm.slurm
+
+# FOLIO: Qwen on vLLM answers, Claude on Bedrock extracts FOL, Vampire scores it against gold FOL
+sbatch --export=ALL,NUM_PROBLEMS=50 run_folio_benchmark_vllm.slurm
 ```
+
+`run_folio_benchmark_vllm.slurm` also takes `START`, `LABELS` (e.g. `"True False"`),
+`SKIP_TPTP`, `OUTPUT_DIR`, `VERIFIER_CLIENT`, `BEDROCK_MODEL` and `PROVER_TIMEOUT`, and
+downloads Vampire the same way as the graph script.
 
 `run_graph_benchmark_vllm.slurm` also takes `DATASET`, `START`, `OUTPUT_DIR`,
 `VERIFIER_CLIENT` (default `bedrock`), `BEDROCK_MODEL`, `ANTHROPIC_MODEL` and
