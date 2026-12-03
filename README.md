@@ -228,12 +228,18 @@ Table 3 metric (correct traces left unflagged, flawed traces localized to the ex
 harmonic mean).
 
 ```bash
-PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark -n 50 --verifier bedrock
+# Held-out eval (default): traces never used in DSPy train/val/test, with the optimized prompts
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --split held-out -n 200 --verifier bedrock
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --split optimize-test --verifier bedrock
+PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --baseline -n 50 --verifier bedrock
 PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --subsets strategyqa --flawed-only -n 50
-PYTHONPATH=. python -m main_pipeline.retraceqa_benchmark --reference    # judge also sees the gold answer
 ```
 
-Traces are shuffled with `--seed` (default 0), because the files are ordered by source model.
+`--split held-out` (default) drops the 310 traces from the GEPA report; `--split optimize-test`
+re-scores that run's 150-item test set. `--program` defaults to
+`formal_dspy/runs/retraceqa_20261202_213333/program.json`; `--baseline` uses the hand-written
+prompts instead. Sampling is balanced across subsets. On the cluster:
+`sbatch --export=ALL,NUM_PROBLEMS=200 run_retraceqa_eval.slurm`.
 
 To generate **new** CoTs on the same underlying questions (CommonsenseQA / OpenBookQA / QASC /
 StrategyQA) and score the verifier against gold-answer correctness:

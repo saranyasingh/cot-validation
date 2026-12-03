@@ -15,8 +15,12 @@ Metrics:
 Usage:
     python -m main_pipeline.retraceqa_benchmark -n 20 --verifier bedrock
     python -m main_pipeline.retraceqa_benchmark --subsets strategyqa --flawed-only -n 50
-    python -m main_pipeline.retraceqa_benchmark --reference --skip-tptp
-    python -m main_pipeline.retraceqa_benchmark --program formal_dspy/runs/retraceqa_<timestamp>/program.json
+    # Fresh eval on traces never used in DSPy train/val/test (~2109 available):
+    python -m main_pipeline.retraceqa_benchmark --split held-out -n 200 --verifier bedrock \
+        --program formal_dspy/runs/retraceqa_20261202_213333/program.json
+    # Re-score the optimize run's held-out test split (150 traces):
+    python -m main_pipeline.retraceqa_benchmark --split optimize-test --verifier bedrock \
+        --program formal_dspy/runs/retraceqa_20261202_213333/program.json
 
 Output: benchmark_outputs/retraceqa_run_<timestamp>/
     summary.json, results.json, and per item: question.txt, cot.txt, fol.txt, verify_report.txt,
@@ -44,7 +48,51 @@ from main_pipeline.retraceqa import (
 from main_pipeline.verify_benchmark import run_verify_only
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.join(SCRIPT_DIR, "..")
+DEFAULT_OPTIMIZE_REPORT = os.path.join(
+    REPO_ROOT, "formal_dspy", "runs", "retraceqa_20261202_213333", "report.json")
+DEFAULT_PROGRAM = os.path.join(
+    REPO_ROOT, "formal_dspy", "runs", "retraceqa_20261202_213333", "program.json")
 CLIENTS = ["openai", "claude", "kimi", "deepseek", "vllm", "bedrock"]
+
+
+def load_optimize_splits(report_path: str) -> dict[str, set[str]]:
+    with open(report_path) as f:
+        report = json.load(f)
+    return {name: set(ids) for name, ids in report["splits"].items()}
+
+
+def select_items(items, split: str, splits: dict[str, set[str]] | None, num_problems, start, seed,
+                 balanced: bool):
+    """Filter by DSPy split, then shuffle (optionally round-robin across subsets)."""
+    if split == "held-out":
+        used = splits["train"] | splits["val"] | splits["test"]
+        items = [it for it in items if it["id"] not in used]
+    elif split == "optimize-test":
+        items = [it for it in items if it["id"] in splits["test"]]
+    elif split == "optimize-train":
+        items = [it for it in items if it["id"] in splits["train"]]
+    elif split != "all":
+        raise ValueError(f"Unknown split {split!r}")
+
+    rng = random.Random(seed)
+    if balanced and num_problems is not None:
+        buckets = {}
+        for it in items:
+            buckets.setdefault(it["subset"], []).append(it)
+        for subset in buckets:
+            rng.shuffle(buckets[subset])
+        order, queues = [], [buckets[k] for k in sorted(buckets)]
+        while any(queues) and len(order) < num_problems:
+            for q in queues:
+                if q and len(order) < num_problems:
+                    order.append(q.pop())
+        return order
+
+    items = list(items)
+    rng.shuffle(items)
+    items = items[start:]
+    return items[:num_problems] if num_problems is not None else items
 
 
 def _write(path: str, content: str):
@@ -220,19 +268,27 @@ def main():
     parser = argparse.ArgumentParser(description="ReTraceQA: verify human-annotated commonsense reasoning traces.")
     parser.add_argument("--subsets", nargs="+", choices=SUBSETS, default=list(SUBSETS))
     parser.add_argument("--num-problems", "-n", type=int, default=None, help="Number of traces (default: all).")
-    parser.add_argument("--start", type=int, default=0, help="Index of the first trace after shuffling.")
+    parser.add_argument("--start", type=int, default=0, help="Index of the first trace after shuffling (--split all).")
     parser.add_argument("--seed", type=int, default=0, help="Shuffle seed; the files are ordered by source model.")
+    parser.add_argument("--balanced", action="store_true", default=True,
+                        help="Round-robin across subsets when sampling with -n (default: on).")
+    parser.add_argument("--no-balanced", action="store_false", dest="balanced")
+    parser.add_argument("--split", choices=["all", "held-out", "optimize-test", "optimize-train"], default="held-out",
+                        help="Which traces to use (default: held-out = never used in DSPy train/val/test).")
+    parser.add_argument("--optimize-report", default=DEFAULT_OPTIMIZE_REPORT,
+                        help="report.json with train/val/test ids from formal_dspy.optimize_retraceqa.")
     parser.add_argument("--flawed-only", action="store_true", help="Only traces annotated as containing an error.")
     parser.add_argument("--error-classes", nargs="+", choices=ERROR_CLASSES, default=None,
                         help="Only flawed traces of these error classes.")
-    parser.add_argument("--verifier", choices=CLIENTS, default="claude",
+    parser.add_argument("--verifier", choices=CLIENTS, default="bedrock",
                         help="Client for FOL extraction, fact/rule check, TPTP conversion and answer extraction.")
     parser.add_argument("--skip-tptp", action="store_true", help="Skip the TPTP prover check.")
     parser.add_argument("--reference", action="store_true",
                         help="Show the judge the gold answer and dataset facts (the paper's reference-based setting).")
-    parser.add_argument("--program", default=None,
-                        help="program.json from formal_dspy.optimize_retraceqa; its prompts replace FOL extraction, "
-                             "the fact/rule judge and TPTP conversion.")
+    parser.add_argument("--program", default=DEFAULT_PROGRAM if os.path.exists(DEFAULT_PROGRAM) else None,
+                        help="program.json from formal_dspy.optimize_retraceqa (default: the GEPA run if present).")
+    parser.add_argument("--baseline", action="store_true",
+                        help="Ignore --program and use the hand-written RETRACEQA_TASK prompts.")
     parser.add_argument("--output-dir", "-o", default=None,
                         help="Root output directory. A timestamped sub-folder is created automatically.")
     args = parser.parse_args()
@@ -240,15 +296,23 @@ def main():
     if os.getenv("BEDROCK_API_KEY") and not os.getenv("AWS_BEARER_TOKEN_BEDROCK"):
         os.environ["AWS_BEARER_TOKEN_BEDROCK"] = os.environ["BEDROCK_API_KEY"]
 
+    if args.baseline:
+        args.program = None
+
+    splits = None
+    if args.split != "all":
+        if not os.path.exists(args.optimize_report):
+            sys.exit(f"Need --optimize-report for --split {args.split}, but missing: {args.optimize_report}")
+        splits = load_optimize_splits(args.optimize_report)
+
     items = load_retraceqa(args.subsets)
     if args.flawed_only or args.error_classes:
         items = [it for it in items if it["first_error"] >= 0]
     if args.error_classes:
         items = [it for it in items if it["error_class"] in args.error_classes]
-    random.Random(args.seed).shuffle(items)
-    items = items[args.start:]
-    if args.num_problems is not None:
-        items = items[:args.num_problems]
+    items = select_items(items, args.split, splits, args.num_problems, args.start, args.seed, args.balanced)
+    if not items:
+        sys.exit("No traces left after filtering.")
 
     run_id = datetime.now().strftime("retraceqa_run_%Y%m%d_%H%M%S")
     output_dir = os.path.join(args.output_dir or os.path.join(SCRIPT_DIR, "..", "benchmark_outputs"), run_id)
@@ -260,15 +324,17 @@ def main():
 
     program = None
     if args.program:
-        from formal_dspy.lm import make_lm
-        from formal_dspy.retraceqa_program import RetraceVerifier
-        program = RetraceVerifier(skip_tptp=args.skip_tptp)
-        program.load(args.program)
-        program.set_lm(make_lm(args.verifier))
+        from formal_dspy.lm import load_formal_program
+        program = load_formal_program(args.program, args.verifier, skip_tptp=args.skip_tptp)
 
-    print(f"=== ReTraceQA: {len(items)} traces | verifier {args.verifier} ({verifier_client.model}) | "
-          f"{'reference-based' if args.reference else 'reference-free'}"
-          f"{f' | prompts from {args.program}' if args.program else ''} ===")
+    by_subset = {}
+    for it in items:
+        by_subset[it["subset"]] = by_subset.get(it["subset"], 0) + 1
+    print(f"=== ReTraceQA eval: {len(items)} traces | split={args.split} | "
+          f"verifier {args.verifier} ({verifier_client.model}) | "
+          f"{'reference-based' if args.reference else 'reference-free'} | "
+          f"{'baseline prompts' if not args.program else f'program {args.program}'} ===")
+    print(f"By subset: {by_subset}")
     print(f"Outputs: {output_dir}\n")
 
     results = []
@@ -291,6 +357,10 @@ def main():
 
     set_cost_context()
     summary = summarize(results, args, verifier_client, summarize_costs(run_mark))
+    summary["split"] = args.split
+    summary["program"] = args.program
+    summary["optimize_report"] = args.optimize_report if args.split != "all" else None
+    summary["item_ids"] = [r["id"] for r in results]
     _write(os.path.join(output_dir, "summary.json"), json.dumps(summary, indent=2))
     print_summary(summary)
     print(f"\nWrote {os.path.join(output_dir, 'summary.json')}")
