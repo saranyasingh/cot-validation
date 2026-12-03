@@ -25,6 +25,7 @@ OUTPUT_DIR="${OUTPUT_DIR:-}"
 
 REPO_ROOT="$(cd "$SLURM_SUBMIT_DIR/.." && pwd)"
 
+export OPENAI_API_KEY="${OPENAI_API_KEY:-$(cat ~/.openai_key 2>/dev/null || echo '')}"
 export ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-$(cat ~/.anthropic_key 2>/dev/null || echo '')}"
 if [ -z "${AWS_BEARER_TOKEN_BEDROCK:-}" ] && [ -f ~/.bedrock_key ]; then
     export AWS_BEARER_TOKEN_BEDROCK="$(tr -d ' \n\r\t' < ~/.bedrock_key)"
@@ -50,6 +51,11 @@ export PATH="$SLURM_SUBMIT_DIR/bin:${PATH:-}"
 if [ -z "${VAMPIRE_PATH:-}" ] && [ -x "$REPO_ROOT/tools/linux/vampire" ]; then
     export VAMPIRE_PATH="$REPO_ROOT/tools/linux/vampire"
 fi
+
+# Resolve to absolute paths now, while still in $SLURM_SUBMIT_DIR: the script cd's to
+# $REPO_ROOT below, which would otherwise break the relative paths shown in the usage comment.
+[ -n "$PROGRAM" ] && PROGRAM="$(realpath "$PROGRAM" 2>/dev/null || echo "$PROGRAM")"
+[ -n "$OUTPUT_DIR" ] && OUTPUT_DIR="$(realpath -m "$OUTPUT_DIR" 2>/dev/null || echo "$OUTPUT_DIR")"
 
 ARGS=(--client "$CLIENT" --verifier "$VERIFIER" --seed "$SEED" --num-problems "$NUM_PROBLEMS")
 # shellcheck disable=SC2206

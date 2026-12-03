@@ -226,6 +226,18 @@ if [[ ",$CHARMCHAT_SERVERS," == *",tooluniverse,"* ]]; then
     uv lock --directory "$CHARMCHAT_DIR/mcp-servers/tooluniverse-mcp" --upgrade-package tooluniverse || exit 1
     uv sync --directory "$CHARMCHAT_DIR/mcp-servers/tooluniverse-mcp" || exit 1
     echo "ToolUniverse : $(uv run --directory "$CHARMCHAT_DIR/mcp-servers/tooluniverse-mcp" python -c 'import importlib.metadata as m; print(m.version("tooluniverse"))')"
+    # Warm up the MCP server's own cold start once here, with a generous timeout: a cold
+    # `uv run` + ToolUniverse import on a busy/NFS-backed node can exceed the MCP SDK's
+    # ~60s default request timeout, after which CharmChat's Node client marks it "error"
+    # permanently (no retry) and the readiness wait below can never succeed. Running it
+    # once up front warms the filesystem/page cache for the real subprocess the backend spawns.
+    echo "Warming up ToolUniverse MCP server (cold-start pre-import) ..."
+    WARMUP_REQ='{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"warmup","version":"0"}}}'
+    if ! echo "$WARMUP_REQ" | timeout 300 uv run --directory "$CHARMCHAT_DIR/mcp-servers/tooluniverse-mcp" charm-tu-mcp > /tmp/tu_warmup_$$.log 2>&1; then
+        echo "WARNING: ToolUniverse warm-up did not respond cleanly within 300s; continuing anyway. Log:" >&2
+        cat /tmp/tu_warmup_$$.log >&2
+    fi
+    rm -f /tmp/tu_warmup_$$.log
 fi
 
 # ── CharmChat: start the backend ───────────────────────────────────────────────

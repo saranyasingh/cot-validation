@@ -196,6 +196,7 @@ def run_verify_benchmark(
     correct_marked_correct = 0      # CoT right + not flagged  (true negative)
 
     results = []
+    error_count = 0
     run_mark = call_log_mark()
     start_cost_log(os.path.join(output_dir, "api_calls.jsonl"))
 
@@ -215,15 +216,29 @@ def run_verify_benchmark(
         print(f"\n[{item_id}] Running verify-only pipeline...")
         set_cost_context(item_id=item_id)
         item_mark = call_log_mark()
-        result = run_verify_only(
-            question,
-            output_dir=item_dir,
-            reasoning_client=reasoning_client,
-            verifier_client=verifier_client,
-            skip_tptp=skip_tptp,
-            formal=formal,
-            task=task,
-        )
+        try:
+            result = run_verify_only(
+                question,
+                output_dir=item_dir,
+                reasoning_client=reasoning_client,
+                verifier_client=verifier_client,
+                skip_tptp=skip_tptp,
+                formal=formal,
+                task=task,
+            )
+        except Exception as e:
+            item_cost = summarize_costs(item_mark)
+            error_count += 1
+            print(f"\n{item_id:<12} ERROR: {e}")
+            results.append({
+                "id": item_id,
+                "question": question,
+                "expected": expected,
+                "outcome": "ERROR",
+                "error": repr(e),
+                "cost": item_cost,
+            })
+            continue
         item_cost = summarize_costs(item_mark)
 
         cot_answer = result["cot_answer"]
@@ -301,7 +316,10 @@ def run_verify_benchmark(
     run_cost = summarize_costs(run_mark)
 
     # ── Aggregate stats ────────────────────────────────────────────────────────
-    cot_errors = total - cot_correct_count
+    # `scored` excludes items that errored out (e.g. a refused/unparseable LM response)
+    # before verification ran; `total` stays the count of items attempted.
+    scored = total - error_count
+    cot_errors = scored - cot_correct_count
     judged_correct = incorrect_marked_incorrect + correct_marked_correct
     marked_incorrect = incorrect_marked_incorrect + correct_marked_incorrect
     precision = incorrect_marked_incorrect / marked_incorrect if marked_incorrect else 0
@@ -315,6 +333,8 @@ def run_verify_benchmark(
         "dataset": dataset.get("name", dataset_path),
         "run_id": os.path.basename(output_dir),
         "total": total,
+        "errors": error_count,
+        "scored": scored,
         "skip_tptp": skip_tptp,
         "reasoning_client": reasoning_client_name,
         "verifier_client": verifier_client_name,
@@ -323,11 +343,11 @@ def run_verify_benchmark(
         "cot": {
             "correct": cot_correct_count,
             "incorrect": cot_errors,
-            "accuracy": round(cot_correct_count / total, 4) if total else 0,
+            "accuracy": round(cot_correct_count / scored, 4) if scored else 0,
         },
         "verification": {
             "marked_incorrect": flagged_count,
-            "marked_correct": total - flagged_count,
+            "marked_correct": scored - flagged_count,
             "failed_fact_rule_check": failed_verify_count,
             "failed_arithmetic_check": failed_arithmetic_count,
             "failed_tptp_check": failed_tptp_count,
@@ -338,7 +358,7 @@ def run_verify_benchmark(
             "incorrect_marked_correct": incorrect_marked_correct,
             "correct_marked_incorrect": correct_marked_incorrect,
             "judged_correct": judged_correct,
-            "accuracy": round(judged_correct / total, 4) if total else 0,
+            "accuracy": round(judged_correct / scored, 4) if scored else 0,
         },
         "error_detection": {
             "true_positives": incorrect_marked_incorrect,
@@ -352,21 +372,23 @@ def run_verify_benchmark(
         "cost": run_cost,
     }
 
-    misjudged = [r for r in results if not r["judged_correctly"]]
+    misjudged = [r for r in results if r.get("outcome") != "ERROR" and not r["judged_correctly"]]
 
     print("\n" + "=" * 74)
     print(f"{'RESULTS SUMMARY':^74}")
     print("=" * 74)
     print(f"  Total items                : {total}")
-    print(f"  CoT correct                : {cot_correct_count}/{total}  ({pct(cot_correct_count, total)})")
-    print(f"  CoT incorrect              : {cot_errors}/{total}  ({pct(cot_errors, total)})")
+    if error_count:
+        print(f"  Errored (skipped)          : {error_count}/{total}  ({pct(error_count, total)})")
+    print(f"  CoT correct                : {cot_correct_count}/{scored}  ({pct(cot_correct_count, scored)})")
+    print(f"  CoT incorrect              : {cot_errors}/{scored}  ({pct(cot_errors, scored)})")
     print()
     print(f"  -- Verification Judgment --")
     print(f"  Incorrect marked incorrect : {incorrect_marked_incorrect}/{cot_errors}  ({pct(incorrect_marked_incorrect, cot_errors)} of wrong answers caught)")
     print(f"  Correct marked correct     : {correct_marked_correct}/{cot_correct_count}  ({pct(correct_marked_correct, cot_correct_count)} of right answers verified)")
     print(f"  Incorrect marked correct   : {incorrect_marked_correct}/{cot_errors}  ({pct(incorrect_marked_correct, cot_errors)} of wrong answers missed)")
     print(f"  Correct marked incorrect   : {correct_marked_incorrect}/{cot_correct_count}  ({pct(correct_marked_incorrect, cot_correct_count)} of right answers rejected)")
-    print(f"  Judged correctly           : {judged_correct}/{total}  ({pct(judged_correct, total)})")
+    print(f"  Judged correctly           : {judged_correct}/{scored}  ({pct(judged_correct, scored)})")
     print()
     print(f"  -- Detection Metrics --")
     print(f"  Precision                  : {precision:.1%}")
@@ -384,11 +406,11 @@ def run_verify_benchmark(
         print()
 
     print(f"  -- Verification Internals --")
-    print(f"  Marked incorrect           : {flagged_count}/{total}  ({pct(flagged_count, total)})")
-    print(f"  Marked correct             : {total - flagged_count}/{total}  ({pct(total - flagged_count, total)})")
-    print(f"  Failed fact/rule check     : {failed_verify_count}/{total}  ({pct(failed_verify_count, total)})")
-    print(f"  Failed arithmetic check    : {failed_arithmetic_count}/{total}  ({pct(failed_arithmetic_count, total)})")
-    print(f"  Failed TPTP check          : {failed_tptp_count}/{total}  ({pct(failed_tptp_count, total)})")
+    print(f"  Marked incorrect           : {flagged_count}/{scored}  ({pct(flagged_count, scored)})")
+    print(f"  Marked correct             : {scored - flagged_count}/{scored}  ({pct(scored - flagged_count, scored)})")
+    print(f"  Failed fact/rule check     : {failed_verify_count}/{scored}  ({pct(failed_verify_count, scored)})")
+    print(f"  Failed arithmetic check    : {failed_arithmetic_count}/{scored}  ({pct(failed_arithmetic_count, scored)})")
+    print(f"  Failed TPTP check          : {failed_tptp_count}/{scored}  ({pct(failed_tptp_count, scored)})")
     print()
     print_cost_summary(run_cost)
     print("=" * 74)
