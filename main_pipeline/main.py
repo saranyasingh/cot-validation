@@ -315,11 +315,14 @@ def run_plain(question: str, output_dir: str = None, reasoning_client=None) -> d
 # ─── Full Pipeline ─────────────────────────────────────────────────────────────
 
 def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
-                 reasoning_client=None, verifier_client=None, task: Task = None) -> dict:
+                 reasoning_client=None, verifier_client=None, task: Task = None,
+                 formal=None) -> dict:
     """
     Run the full CoT → Structured FOL → Verify → TPTP pipeline with error-feedback retries.
     Saves all intermediate outputs to output_dir if provided.
     `task` supplies the prompts, answer extraction, and fact/rule check (default: MATH_TASK).
+    `formal` is an optional DSPy FormalVerifier / RetraceVerifier whose extract/convert replace
+    the FOL and TPTP prompts (the fact/rule check still uses task.verify_fol).
 
     Returns:
         answer          — extracted final answer string
@@ -339,6 +342,10 @@ def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
     if task is None:
         task = MATH_TASK
 
+    def extract_fol(cot: str) -> str:
+        return formal.extract(cot) if formal is not None else verifier_client.complete(
+            task.fol_template.format(cot_text=cot))
+
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
         _write(os.path.join(output_dir, "question.txt"), question)
@@ -353,7 +360,7 @@ def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
 
     # ── Stage 2: Initial FOL Extraction ───────────────────────────────────────
     print("\n=== Stage 2: Initial FOL Extraction ===")
-    structured_fol = verifier_client.complete(task.fol_template.format(cot_text=cot_text))
+    structured_fol = extract_fol(cot_text)
     print(structured_fol)
 
     verify_reports = []
@@ -403,7 +410,7 @@ def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
             print("\n[repair] Updated CoT:")
             print(cot_text)
             print("\n[repair] Re-extracting FOL from updated CoT...")
-            structured_fol = verifier_client.complete(task.fol_template.format(cot_text=cot_text))
+            structured_fol = extract_fol(cot_text)
             print(structured_fol)
             if output_dir:
                 _write(os.path.join(output_dir, f"cot_repair_attempt_{attempt}.txt"), cot_text)
@@ -413,7 +420,13 @@ def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
 
         # ── tptp.py ───────────────────────────────────────────────────────────
         print("\n[tptp] Converting FOL to TPTP and running prover...")
-        tptp_text, tptp_errors, tptp_report = tptp_module.convert_and_check(structured_fol, client=verifier_client)
+        if formal is not None:
+            tptp_text = formal.convert(structured_fol)
+            tptp_result = tptp_module.check_tptp(tptp_text)
+            tptp_errors, tptp_report = tptp_result["has_errors"], tptp_result["report"]
+        else:
+            tptp_text, tptp_errors, tptp_report = tptp_module.convert_and_check(
+                structured_fol, client=verifier_client)
         tptp_reports.append(tptp_report)
         print("\n[tptp] TPTP output:")
         print(tptp_text)
@@ -432,11 +445,16 @@ def run_pipeline(question: str, max_retries: int = 5, output_dir: str = None,
 
         if tptp_errors:
             print(f"\n[tptp] Errors found. Asking LLM to repair...")
-            structured_fol = verifier_client.complete(task.fol_repair_template.format(
-                cot_text=cot_text,
-                structured_fol=structured_fol,
-                error_report=f"TPTP/Prover errors:\n{tptp_report}",
-            ))
+            if formal is not None:
+                # Re-extract from the CoT with the optimized prompts rather than the FOL repair
+                # prompt (which is not part of the DSPy program).
+                structured_fol = extract_fol(cot_text)
+            else:
+                structured_fol = verifier_client.complete(task.fol_repair_template.format(
+                    cot_text=cot_text,
+                    structured_fol=structured_fol,
+                    error_report=f"TPTP/Prover errors:\n{tptp_report}",
+                ))
             print("\n[repair] Updated FOL:")
             print(structured_fol)
             passed_verify = False  # must re-verify after repair

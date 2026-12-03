@@ -49,3 +49,24 @@ def make_lm(name: str, model: str | None = None) -> dspy.BaseLM:
     if model:
         client.model = model
     return dspy.BaseLM(model=client.model, engine=ClientEngine(client))
+
+
+def load_formal_program(path: str, client_name: str, model: str | None = None, skip_tptp: bool = False):
+    """Load a saved program.json for FOL extraction (+ TPTP).
+
+    Supports FormalVerifier (math DSPy: extract_fol, to_tptp) and RetraceVerifier
+    (ReTraceQA DSPy: also has judge_lines; only extract/convert are used when this is
+    passed as `formal` to the main pipeline — CharmChat or another task keeps the judge).
+    """
+    import json
+    with open(path) as f:
+        saved = json.load(f)
+    if "judge_lines" in saved:
+        from formal_dspy.retraceqa_program import RetraceVerifier
+        program = RetraceVerifier(skip_tptp=skip_tptp)
+    else:
+        from formal_dspy.program import FormalVerifier
+        program = FormalVerifier()
+    program.load(path)
+    program.set_lm(make_lm(client_name, model))
+    return program

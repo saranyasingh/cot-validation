@@ -16,12 +16,16 @@ Usage:
     python main_pipeline/curebench_benchmark.py --num-problems 10
     python main_pipeline/curebench_benchmark.py --client vllm --servers tooluniverse --skip-tptp
     python main_pipeline/curebench_benchmark.py --mode repair --max-retries 3 -n 20
+    python main_pipeline/curebench_benchmark.py -n 20 --program formal_dspy/runs/retraceqa_20261202_213333/program.json
 """
 
 import argparse
 import json
 import os
+import sys
 from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from main_pipeline.clients import (
     CharmChatClient, make_client,
@@ -33,6 +37,7 @@ from main_pipeline.verify_benchmark import run_verify_benchmark
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DATASET = os.path.join(SCRIPT_DIR, "..", "data", "curebench_valset_phase1.jsonl")
+FORMAL_CLIENTS = ["openai", "claude", "kimi", "deepseek", "vllm", "bedrock"]
 
 
 def load_curebench(path: str, start: int = 0, num_problems: int = None, question_types=None) -> list[dict]:
@@ -58,7 +63,7 @@ def load_curebench(path: str, start: int = 0, num_problems: int = None, question
     ]
 
 
-def run_repair_benchmark(items, output_dir, reasoning_client, verifier_client, max_retries):
+def run_repair_benchmark(items, output_dir, reasoning_client, verifier_client, max_retries, formal=None):
     """Full repair loop per item. Reports accuracy of the first CoT vs. the pipeline's final answer."""
     results = []
     run_mark = call_log_mark()
@@ -72,6 +77,7 @@ def run_repair_benchmark(items, output_dir, reasoning_client, verifier_client, m
         result = run_pipeline(
             item["question"], max_retries=max_retries, output_dir=item_dir,
             reasoning_client=reasoning_client, verifier_client=verifier_client, task=CUREBENCH_TASK,
+            formal=formal,
         )
         with open(os.path.join(item_dir, "cot.txt")) as f:
             first_answer = CUREBENCH_TASK.extract_answer(f.read())
@@ -159,7 +165,18 @@ if __name__ == "__main__":
                              "(default: CHARMCHAT_SERVERS, else the backend's blockedServers setting).")
     parser.add_argument("--skip-tptp", action="store_true", help="Verify mode: skip the TPTP/prover step.")
     parser.add_argument("--max-retries", "-r", type=int, default=5, help="Repair mode: max attempts (default: 5).")
+    parser.add_argument("--program", default=None,
+                        help="program.json from formal_dspy (math FormalVerifier or ReTraceQA RetraceVerifier). "
+                             "Replaces FOL extraction and TPTP conversion; CharmChat still does the tool-backed "
+                             "fact/rule check. The ReTraceQA judge_lines prompt is not used.")
+    parser.add_argument("--formal-client", choices=FORMAL_CLIENTS, default="bedrock",
+                        help="Client that runs the DSPy FOL/TPTP prompts when --program is set (default: bedrock). "
+                             "CharmChat cannot run those prompts.")
+    parser.add_argument("--formal-model", default=None, help="Override the formal client's model.")
     args = parser.parse_args()
+
+    if os.getenv("BEDROCK_API_KEY") and not os.getenv("AWS_BEARER_TOKEN_BEDROCK"):
+        os.environ["AWS_BEARER_TOKEN_BEDROCK"] = os.environ["BEDROCK_API_KEY"]
 
     run_id = datetime.now().strftime(f"curebench_{args.mode}_run_%Y%m%d_%H%M%S")
     output_dir = os.path.join(args.output_dir or os.path.join(SCRIPT_DIR, "..", "benchmark_outputs"), run_id)
@@ -176,6 +193,14 @@ if __name__ == "__main__":
     print(f"CharmChat verifier: {verifier_client.provider}:{verifier_client.model} "
           f"(blocked servers: {verifier_client.blocked_servers or 'none'})")
 
+    formal = None
+    if args.program:
+        from formal_dspy.lm import load_formal_program
+        formal = load_formal_program(args.program, args.formal_client, args.formal_model,
+                                     skip_tptp=args.skip_tptp)
+        print(f"DSPy formal prompts: {args.program}  (run via {args.formal_client}; "
+              f"CharmChat still does the tool-backed fact/rule check)")
+
     if args.mode == "verify":
         run_verify_benchmark(
             dataset_path=dataset_path,
@@ -185,7 +210,9 @@ if __name__ == "__main__":
             skip_tptp=args.skip_tptp,
             reasoning_client_name=args.client,
             verifier_client_name=f"charmchat:{verifier_client.provider}:{verifier_client.model}",
+            formal=formal,
             task=CUREBENCH_TASK,
         )
     else:
-        run_repair_benchmark(items, output_dir, reasoning_client, verifier_client, args.max_retries)
+        run_repair_benchmark(items, output_dir, reasoning_client, verifier_client, args.max_retries,
+                             formal=formal)

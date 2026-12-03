@@ -160,7 +160,16 @@ npm run dev:backend
 PYTHONPATH=. python main_pipeline/curebench_benchmark.py -n 20 --client openai \
     --provider anthropic --model claude-sonnet-4-6 --servers tooluniverse [--skip-tptp]
 PYTHONPATH=. python main_pipeline/curebench_benchmark.py --mode repair -n 20 --max-retries 3
+# DSPy-optimized FOL + TPTP prompts (CharmChat still does the tool-backed fact/rule check)
+PYTHONPATH=. python main_pipeline/curebench_benchmark.py -n 20 --client openai \
+    --servers tooluniverse \
+    --program formal_dspy/runs/retraceqa_20261202_213333/program.json \
+    --formal-client bedrock
 ```
+
+`--program` accepts a math `FormalVerifier` or ReTraceQA `RetraceVerifier` `program.json`. Only
+FOL extraction and TPTP conversion are replaced; the ReTraceQA `judge_lines` prompt is not used
+on CureBench. `--formal-client` is the LLM that runs those prompts (default `bedrock`).
 
 `--servers` lists the MCP servers the agent may use; all others are blocked. Each item
 folder also gets `charmchat_calls.jsonl`, which holds every agent call with its tool calls,
@@ -405,9 +414,11 @@ waits for them to connect, runs `curebench_benchmark.py`, and prints success rat
 ```bash
 sbatch --account=amin_lab --export=ALL,NUM_PROBLEMS=20 run_curebench_charmchat.slurm
 sbatch --account=amin_lab --export=ALL,MODE=repair,MAX_RETRIES=3 run_curebench_charmchat.slurm
+sbatch --account=amin_lab --export=ALL,NUM_PROBLEMS=20,\
+PROGRAM=../formal_dspy/runs/retraceqa_20261202_213333/program.json run_curebench_charmchat.slurm
 ```
 
-It also takes `CLIENT`, `START`, `QUESTION_TYPES`, `SKIP_TPTP`, `CHARMCHAT_PROVIDER`
+It also takes `CLIENT`, `START`, `QUESTION_TYPES`, `SKIP_TPTP`, `PROGRAM`, `FORMAL_CLIENT`, `CHARMCHAT_PROVIDER`
 (default `anthropic`), `CHARMCHAT_MODEL` (default `claude-sonnet-4-6`) and `NODE_MODULE`.
 
 ## Repository layout

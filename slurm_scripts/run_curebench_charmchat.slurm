@@ -26,6 +26,8 @@
 #   sbatch --export=ALL,NUM_PROBLEMS=20,SKIP_TPTP=1 run_curebench_charmchat.slurm
 #   sbatch --export=ALL,MODE=repair,MAX_RETRIES=3 run_curebench_charmchat.slurm
 #   sbatch --export=ALL,VLLM_MODEL=Qwen/Qwen2.5-7B-Instruct run_curebench_charmchat.slurm
+#   sbatch --export=ALL,NUM_PROBLEMS=20,PROGRAM=../formal_dspy/runs/retraceqa_20261202_213333/program.json \
+#       run_curebench_charmchat.slurm
 
 # ── Optional: email notifications ──────────────────────────────────────────────
 # #SBATCH --mail-type=END,FAIL
@@ -40,6 +42,9 @@ START="${START:-0}"
 QUESTION_TYPES="${QUESTION_TYPES:-}"    # e.g. "multi_choice open_ended_multi_choice"
 SKIP_TPTP="${SKIP_TPTP:-}"              # verify mode: set to "1" to pass --skip-tptp
 MAX_RETRIES="${MAX_RETRIES:-5}"         # repair mode
+PROGRAM="${PROGRAM:-}"                  # formal_dspy program.json (FOL + TPTP); CharmChat keeps the judge
+FORMAL_CLIENT="${FORMAL_CLIENT:-bedrock}"
+FORMAL_MODEL="${FORMAL_MODEL:-}"
 OUTPUT_DIR="${OUTPUT_DIR:-$SLURM_SUBMIT_DIR/../benchmark_outputs}"
 
 # vLLM reasoning client (only started when CLIENT=vllm)
@@ -265,6 +270,10 @@ ARGS=(--dataset "$DATASET" --mode "$MODE" --client "$CLIENT" --start "$START"
 [ -n "$QUESTION_TYPES" ] && ARGS+=(--question-types $QUESTION_TYPES)
 [ -n "$SKIP_TPTP" ] && ARGS+=(--skip-tptp)
 [ "$MODE" = "repair" ] && ARGS+=(--max-retries "$MAX_RETRIES")
+if [ -n "$PROGRAM" ]; then
+    ARGS+=(--program "$PROGRAM" --formal-client "$FORMAL_CLIENT")
+    [ -n "$FORMAL_MODEL" ] && ARGS+=(--formal-model "$FORMAL_MODEL")
+fi
 
 export PYTHONPATH="$SLURM_SUBMIT_DIR/..:${PYTHONPATH:-}"
 "$PYTHON" "$SLURM_SUBMIT_DIR/../main_pipeline/curebench_benchmark.py" "${ARGS[@]}"
