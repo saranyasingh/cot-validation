@@ -1,0 +1,12 @@
+% --- FACTS ---
+fof(fact_1, axiom, asked_by_question(all_cancer_patients_claim)).
+fof(fact_2, axiom, availability_depends_on_individual_circumstances(cancer_patients_group)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (availability_depends_on_individual_circumstances(X) => unlikely_automatically_qualifies(X))).
+
+% --- INFERENCES ---
+% From fact_2, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, unlikely_automatically_qualifies(cancer_patients_group)).

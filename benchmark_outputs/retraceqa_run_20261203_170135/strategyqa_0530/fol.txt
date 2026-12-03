@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+TrainServiceInUS(x) — x is a train service in the United States, primarily serving major cities and connecting states
+LocatedOn(x, y) — x is located on y
+FarFromUS(x) — x is an island in the South Pacific, far from the United States
+NoDirectRoute(x, y, z) — there is no direct route of service x connecting y to z
+RequiresExtensiveTravel(x, y) — travel between x and y would require extensive travel, likely via commercial airlines and other modes of transportation
+RunsDirectly(x, y, z) — service x runs directly from y to z
+Constants:
+amtrak, moai, easter_island, new_york_city
+
+## FACTS
+FACT-1: [P1] Amtrak is a train service in the United States, primarily serving major cities and connecting states :: TrainServiceInUS(amtrak)
+FACT-2: [P2] The Moai are located on Easter Island :: LocatedOn(moai, easter_island)
+FACT-3: [P2] Easter Island is an island in the South Pacific, far from the United States :: FarFromUS(easter_island)
+FACT-4: [P3] There is no direct Amtrak route connecting New York City to Easter Island :: NoDirectRoute(amtrak, new_york_city, easter_island)
+FACT-5: [P4] Travel between New York City and Easter Island would require extensive travel, likely via commercial airlines and other modes of transportation :: RequiresExtensiveTravel(new_york_city, easter_island)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If a service has no direct route connecting a place to the island on which a location lies, then it does not run directly from that place to that location :: ∀x∀y∀z∀w (NoDirectRoute(x, y, z) ∧ LocatedOn(w, z) → ¬RunsDirectly(x, y, w))
+
+## INFERENCES
+INF-1: [P5] Amtrak does not run directly from New York City to the Moai location, from FACT-4, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: ¬RunsDirectly(amtrak, new_york_city, moai)

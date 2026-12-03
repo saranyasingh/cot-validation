@@ -1,0 +1,69 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The Mohs scale is a method for comparing how hard minerals are, based on their scratch resistance",
+      "formula": "MohsScaleComparesHardness(mohs_scale)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] In testing, you try to scratch a mineral with a reference mineral of known hardness, or see if the mineral can be scratched by the reference",
+      "formula": "TestedByScratching(mohs_scale)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] The result is a relative hardness ordering: harder minerals scratch softer ones, softer minerals are scratched",
+      "formula": "HarderScratchesSofter(mohs_scale)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Among the options, the activity described is scratching",
+      "formula": "ActivityDescribedIsScratching(scratching)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Choice E is scratching",
+      "formula": "ChoiceText(choice_e, scratching)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] If the activity described is scratching and a choice has scratching as its content, that choice is the correct answer",
+      "formula": "\u2200c\u2200x (ActivityDescribedIsScratching(x) \u2227 ChoiceText(c, x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice E is the answer, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "FACT-4",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

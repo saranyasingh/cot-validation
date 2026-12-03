@@ -1,0 +1,56 @@
+## VOCABULARY
+Predicates:
+Choice(x) — x is an answer choice
+ChoiceText(c, i) — choice c has content item i
+NotRelatedToRichterScale(x) — x is "not related to the Richter scale" as the reasoning says
+NotScientificTerm(x) — x is not a scientific term
+NotADevice(x) — x is not a device at all
+NotSpecificDeviceForRichterScale(x) — x is not a specific device used to measure the Richter scale
+GeologicalTerm(x) — x is a geological term
+IsDeviceUsedToMeasureSeismicActivity(x) — x is the device used to measure seismic activity, the basis of the scale
+MeasuresWindSpeed(x) — x is a device for measuring wind speed
+MeasuresHumidity(x) — x measures humidity
+MeasuresTemperature(x) — x measures temperature
+MeasuresSeismicActivity(x) — x measures seismic activity, which is related to earthquakes
+Eliminated(x) — x is eliminated as an option
+Answer(c) — c is the correct choice
+Constants:
+choice_f, weater, anemometer, hygrometer, thermometer, plate_tectonics, seismometer, sound_vibrations, feedback, richter_scale
+
+## FACTS
+FACT-1: [P2] "Weater" is not a scientific term :: NotScientificTerm(weater)
+FACT-2: [P2] An anemometer is a device for measuring wind speed :: MeasuresWindSpeed(anemometer)
+FACT-3: [P2] An anemometer is not related to the Richter scale :: NotRelatedToRichterScale(anemometer)
+FACT-4: [P2] A hygrometer measures humidity :: MeasuresHumidity(hygrometer)
+FACT-5: [P2] A hygrometer is not directly related to the Richter scale :: NotRelatedToRichterScale(hygrometer)
+FACT-6: [P2] A thermometer measures temperature :: MeasuresTemperature(thermometer)
+FACT-7: [P2] A thermometer is not related to the Richter scale :: NotRelatedToRichterScale(thermometer)
+FACT-8: [P2] Plate tectonics is a geological term :: GeologicalTerm(plate_tectonics)
+FACT-9: [P2] Plate tectonics is not related to the Richter scale :: NotRelatedToRichterScale(plate_tectonics)
+FACT-10: [P2] A seismometer measures seismic activity, which is related to earthquakes :: MeasuresSeismicActivity(seismometer)
+FACT-11: [P2] A seismometer is not the Richter scale :: NotRelatedToRichterScale(seismometer)
+FACT-12: [P3] Sound vibrations is not a specific device used to measure the Richter scale :: NotSpecificDeviceForRichterScale(sound_vibrations)
+FACT-13: [P4] Feedback is not a device at all :: NotADevice(feedback)
+FACT-14: [P4] Plate tectonics is a geological term :: GeologicalTerm(plate_tectonics)
+FACT-15: [P5] The Richter scale itself is the device used to measure seismic activity, the basis of the scale :: IsDeviceUsedToMeasureSeismicActivity(richter_scale)
+FACT-16: [P7] Choice F is the Richter scale :: ChoiceText(choice_f, richter_scale)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] Anything not related to the Richter scale is eliminated :: ∀x (NotRelatedToRichterScale(x) → Eliminated(x))
+RULE-2: [P2] Anything that is not a scientific term is eliminated :: ∀x (NotScientificTerm(x) → Eliminated(x))
+RULE-3: [P3] Anything that is not a specific device used to measure the Richter scale is eliminated :: ∀x (NotSpecificDeviceForRichterScale(x) → Eliminated(x))
+RULE-4: [P4] Anything that is not a device at all is eliminated :: ∀x (NotADevice(x) → Eliminated(x))
+RULE-5: [P5] The choice whose content is the device used to measure seismic activity is the correct answer :: ∀c∀i (ChoiceText(c, i) ∧ IsDeviceUsedToMeasureSeismicActivity(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] "Weater" is eliminated, from FACT-1 and RULE-2 by Modus Ponens :: Eliminated(weater)
+INF-2: [P2] Anemometer is eliminated, from FACT-3 and RULE-1 by Modus Ponens :: Eliminated(anemometer)
+INF-3: [P2] Hygrometer is eliminated, from FACT-5 and RULE-1 by Modus Ponens :: Eliminated(hygrometer)
+INF-4: [P2] Thermometer is eliminated, from FACT-7 and RULE-1 by Modus Ponens :: Eliminated(thermometer)
+INF-5: [P2] Plate tectonics is eliminated, from FACT-9 and RULE-1 by Modus Ponens :: Eliminated(plate_tectonics)
+INF-6: [P2] Seismometer is eliminated, from FACT-11 and RULE-1 by Modus Ponens :: Eliminated(seismometer)
+INF-7: [P3] Sound vibrations is eliminated, from FACT-12 and RULE-3 by Modus Ponens :: Eliminated(sound_vibrations)
+INF-8: [P4] Feedback is eliminated, from FACT-13 and RULE-4 by Modus Ponens :: Eliminated(feedback)
+INF-9: [P7] Choice F is the correct answer, from FACT-16, FACT-15 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_f)

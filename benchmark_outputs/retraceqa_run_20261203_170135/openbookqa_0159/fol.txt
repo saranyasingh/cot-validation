@@ -1,0 +1,41 @@
+## VOCABULARY
+Predicates:
+PreparesForWinterByGatheringFoodAndStorage(x) — x (squirrels) are known to prepare for winter by gathering food and creating storage places
+ChoiceText(c, i) — choice c is the item/behavior i
+CollectingLeaves(i) — i is collecting leaves
+StockpilingRocks(i) — i is stockpiling rocks
+StockpilingPecans(i) — i is stockpiling pecans for the frigid months
+CollectingTwigsToKeepWarm(i) — i is collecting twigs to keep warm
+CommonSquirrelActivity(i) — i is a common activity of squirrels
+NecessarilyWinterPreparation(i) — i is necessarily winter preparation
+NotBehaviorAssociatedWithSquirrels(i) — i is not a behavior associated with squirrels
+FoodSourceForSquirrels(i) — i is a food source for squirrels
+SquirrelsKnownToStoreForWinter(i) — squirrels are known to store i for winter
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+squirrels, choice_a, choice_b, choice_c, choice_d, leaves, rocks, pecans, twigs
+
+## FACTS
+FACT-1: [P1] Squirrels are known to prepare for winter by gathering food and creating storage places :: PreparesForWinterByGatheringFoodAndStorage(squirrels)
+FACT-2: [P2] Option A is collecting leaves :: ChoiceText(choice_a, leaves)
+FACT-3: [P2] Collecting leaves is a common activity of squirrels :: CommonSquirrelActivity(leaves)
+FACT-4: [P2] Collecting leaves is not necessarily winter preparation :: ¬NecessarilyWinterPreparation(leaves)
+FACT-5: [P3] Option B is stockpiling rocks :: ChoiceText(choice_b, rocks)
+FACT-6: [P3] Stockpiling rocks is not a behavior associated with squirrels :: NotBehaviorAssociatedWithSquirrels(rocks)
+FACT-7: [P4] Option C is stockpiling pecans :: ChoiceText(choice_c, pecans)
+FACT-8: [P4] Pecans are a food source for squirrels :: FoodSourceForSquirrels(pecans)
+FACT-9: [P4] Squirrels are known to store pecans for winter :: SquirrelsKnownToStoreForWinter(pecans)
+FACT-10: [P5] Option D is collecting twigs to keep warm :: ChoiceText(choice_d, twigs)
+FACT-11: [P5] Collecting twigs to keep warm is not a behavior associated with squirrels :: NotBehaviorAssociatedWithSquirrels(twigs)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is not a behavior associated with squirrels is eliminated (as a choice) :: ∀c∀i (ChoiceText(c, i) ∧ NotBehaviorAssociatedWithSquirrels(i) → Eliminated(c))
+RULE-2: [P4] A choice whose item is a food source for squirrels and that squirrels are known to store for winter is the answer :: ∀c∀i (ChoiceText(c, i) ∧ FoodSourceForSquirrels(i) ∧ SquirrelsKnownToStoreForWinter(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Option B is eliminated, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-2: [P5] Option D is eliminated, from FACT-10, FACT-11 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-3: [P6] Option C is the answer, from FACT-7, FACT-8, FACT-9 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

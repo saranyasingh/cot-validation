@@ -1,0 +1,30 @@
+## VOCABULARY
+Predicates:
+QuestionAsksWhatToDoToUseTurnedOnTelevision(x) — the question asks what needs to be done to use television x that is already turned on
+TurnedOn(x) — x is already turned on
+FunctioningAndReadyToDisplayContent(x) — x is functioning and ready to display content
+PurposeIsDisplayVideoAndAudio(x) — the purpose of x is to display video and audio signals
+ChoiceText(c, x) — choice c has the content x
+AlignsWithRequirement(x) — x is the only option that aligns with the requirement that the television be in a state where it can receive and display content
+PlugInProvidesPower(x) — plugging in x is necessary to provide it with power and allow it to function
+Answer(c) — c is the correct choice
+Constants:
+television, plug_in, choice_d
+
+## FACTS
+FACT-1: [P1] The question asks what needs to be done to use a television that is already turned on :: QuestionAsksWhatToDoToUseTurnedOnTelevision(television)
+FACT-2: [P2] The television is already turned on :: TurnedOn(television)
+FACT-3: [P3] The purpose of a television is to display video and audio signals :: PurposeIsDisplayVideoAndAudio(television)
+FACT-4: [P5] Plugging in the television is necessary to provide it with power and allow it to function :: PlugInProvidesPower(television)
+FACT-5: [P5] The only option that aligns with the requirement is "plug in" :: AlignsWithRequirement(plug_in)
+FACT-6: [P6] Choice D is "plug in" :: ChoiceText(choice_d, plug_in)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] If a television is already turned on, it implies that it is functioning and ready to display content :: ∀x (TurnedOn(x) → FunctioningAndReadyToDisplayContent(x))
+RULE-2: [P6] The choice whose content is the only option aligning with the requirement is the correct answer :: ∀c∀x (ChoiceText(c, x) ∧ AlignsWithRequirement(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] The television is functioning and ready to display content, from FACT-2 and RULE-1 by Modus Ponens :: FunctioningAndReadyToDisplayContent(television)
+INF-2: [P6] The correct answer is D, from FACT-6, FACT-5 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

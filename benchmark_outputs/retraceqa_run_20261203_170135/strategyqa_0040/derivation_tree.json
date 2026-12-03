@@ -1,0 +1,178 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question mentions an Olympic athlete",
+      "formula": "OlympicAthlete(athlete)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] The question asks about running a mile",
+      "formula": "RunsMile(athlete)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Running a mile is a moderate to high-intensity activity that can be physically demanding",
+      "formula": "ModerateToHighIntensity(mile_run)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] An Olympic athlete implies a high level of physical fitness and endurance",
+      "formula": "\u2200x (OlympicAthlete(x) \u2192 HighFitnessAndEndurance(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] Olympic athletes have a high level of cardiovascular endurance and muscular strength",
+      "formula": "\u2200x (OlympicAthlete(x) \u2192 HighCardioEnduranceAndStrength(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] For an Olympic athlete, a mile is a relatively short distance",
+      "formula": "\u2200x (OlympicAthlete(x) \u2192 MileRelativelyShortFor(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] Given their training and experience, Olympic athletes should be able to maintain a high level of exertion over a mile",
+      "formula": "\u2200x (OlympicAthlete(x) \u2192 CanMaintainHighExertionOverMile(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P6] Olympic athletes are trained to recover quickly from intense physical activity",
+      "formula": "\u2200x (OlympicAthlete(x) \u2192 TrainedToRecoverQuickly(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P6] Being trained to recover quickly suggests one should be able to recover from a mile run without excessive fatigue",
+      "formula": "\u2200x (TrainedToRecoverQuickly(x) \u2192 ShouldRecoverFromMileWithoutExcessiveFatigue(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-7": {
+      "type": "rule",
+      "gloss": "[P7] Being able to recover from a mile run without excessive fatigue means one should not be significantly tired after running a mile",
+      "formula": "\u2200x (ShouldRecoverFromMileWithoutExcessiveFatigue(x) \u2192 ShouldNotBeSignificantlyTiredAfterMile(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] The athlete has a high level of physical fitness and endurance, from FACT-1 and RULE-1 by Modus Ponens",
+      "formula": "HighFitnessAndEndurance(athlete)",
+      "premises": [
+        "FACT-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] The athlete has a high level of cardiovascular endurance and muscular strength, from FACT-1 and RULE-2 by Modus Ponens",
+      "formula": "HighCardioEnduranceAndStrength(athlete)",
+      "premises": [
+        "FACT-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P4] A mile is a relatively short distance for the athlete, from FACT-1 and RULE-3 by Modus Ponens",
+      "formula": "MileRelativelyShortFor(athlete)",
+      "premises": [
+        "FACT-1",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] The athlete should be able to maintain a high level of exertion over a mile, from FACT-1 and RULE-4 by Modus Ponens",
+      "formula": "CanMaintainHighExertionOverMile(athlete)",
+      "premises": [
+        "FACT-1",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] The athlete is trained to recover quickly, from FACT-1 and RULE-5 by Modus Ponens",
+      "formula": "TrainedToRecoverQuickly(athlete)",
+      "premises": [
+        "FACT-1",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P6] The athlete should be able to recover from a mile run without excessive fatigue, from INF-5 and RULE-6 by Modus Ponens",
+      "formula": "ShouldRecoverFromMileWithoutExcessiveFatigue(athlete)",
+      "premises": [
+        "INF-5",
+        "RULE-6"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P7] The Olympic athlete should not be significantly tired after running a mile, from INF-6 and RULE-7 by Modus Ponens",
+      "formula": "ShouldNotBeSignificantlyTiredAfterMile(athlete)",
+      "premises": [
+        "INF-6",
+        "RULE-7"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-7",
+  "errors": [],
+  "error_stages": []
+}

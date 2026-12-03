@@ -1,0 +1,292 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks about the location where chromoplasts are red, yellow, or orange",
+      "formula": "QuestionAsksLocationWhereChromoplastsAreRedYellowOrange(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] A is size",
+      "formula": "ChoiceText(choice_a, size)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] B is RNA",
+      "formula": "ChoiceText(choice_b, rna)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] C is food",
+      "formula": "ChoiceText(choice_c, food)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] D is silk",
+      "formula": "ChoiceText(choice_d, silk)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] F is heat",
+      "formula": "ChoiceText(choice_f, heat)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] G is paintings",
+      "formula": "ChoiceText(choice_g, paintings)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] H is eyes",
+      "formula": "ChoiceText(choice_h, eyes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Size doesn't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(size)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] RNA doesn't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(rna)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P3] Food doesn't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(food)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P3] Silk doesn't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(silk)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P3] Heat doesn't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(heat)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P3] Paintings don't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(paintings)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P3] Eyes don't directly relate to the color of an object or the location where chromoplasts are found",
+      "formula": "DoesNotDirectlyRelateToColorOrChromoplastLocation(eyes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P4] E is hue",
+      "formula": "ChoiceText(choice_e, hue)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P4] Hue refers to the color of an object",
+      "formula": "RefersToColorOfObject(hue)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Any choice whose content doesn't directly relate to the color of an object or the location where chromoplasts are found is irrelevant (eliminated)",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 DoesNotDirectlyRelateToColorOrChromoplastLocation(x) \u2192 Irrelevant(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose content refers to the color of an object matches the question's context",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 RefersToColorOfObject(x) \u2192 MatchesQuestionContext(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] The choice that matches the question's context is the best option (answer)",
+      "formula": "\u2200c (MatchesQuestionContext(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] A (size) is eliminated, from FACT-2, FACT-9, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_a)",
+      "premises": [
+        "FACT-2",
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] B (RNA) is eliminated, from FACT-3, FACT-10, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_b)",
+      "premises": [
+        "FACT-3",
+        "FACT-10",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] C (food) is eliminated, from FACT-4, FACT-11, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_c)",
+      "premises": [
+        "FACT-4",
+        "FACT-11",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P3] D (silk) is eliminated, from FACT-5, FACT-12, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_d)",
+      "premises": [
+        "FACT-5",
+        "FACT-12",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P3] F (heat) is eliminated, from FACT-6, FACT-13, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_f)",
+      "premises": [
+        "FACT-6",
+        "FACT-13",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P3] G (paintings) is eliminated, from FACT-7, FACT-14, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_g)",
+      "premises": [
+        "FACT-7",
+        "FACT-14",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P3] H (eyes) is eliminated, from FACT-8, FACT-15, RULE-1 by Modus Ponens",
+      "formula": "Irrelevant(choice_h)",
+      "premises": [
+        "FACT-8",
+        "FACT-15",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P4] E (hue) matches the question's context, from FACT-16, FACT-17, RULE-2 by Modus Ponens",
+      "formula": "MatchesQuestionContext(choice_e)",
+      "premises": [
+        "FACT-16",
+        "FACT-17",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-9": {
+      "type": "inference",
+      "gloss": "[P5] The answer is E, from INF-8 and RULE-3 by Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "INF-8",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-9",
+  "errors": [],
+  "error_stages": []
+}

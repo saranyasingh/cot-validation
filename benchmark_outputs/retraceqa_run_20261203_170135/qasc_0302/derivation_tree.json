@@ -1,0 +1,398 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Choice A is 86400",
+      "formula": "ChoiceText(choice_a, n86400)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] 86400 is the number of seconds in a non-leap year",
+      "formula": "IsNumberOfSecondsInNonLeapYear(n86400)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] 86400 is not a period of growth",
+      "formula": "NotAPeriodOfGrowth(n86400)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice B is infancy",
+      "formula": "ChoiceText(choice_b, infancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] Infancy is the stage of human development from birth to about 2-3 years of age",
+      "formula": "StageFromBirthToAbout2To3Years(infancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] Infancy is a period of growth",
+      "formula": "PeriodOfGrowth(infancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P2] Infancy is not the most rapidly growing stage",
+      "formula": "NotMostRapidlyGrowingStage(infancy)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Infancy is the period of most rapid growth after birth, so this is false.",
+      "error": true
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Choice C is adult",
+      "formula": "ChoiceText(choice_c, adult)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Adult is the stage of human development after birth, from 0 to 18 years of age",
+      "formula": "StageAfterBirthFrom0To18Years(adult)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Adult is not the stage from 0 to 18 years of age; that describes childhood and adolescence.",
+      "error": true
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] Adult is not the most rapidly growing stage",
+      "formula": "NotMostRapidlyGrowingStage(adult)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Choice D is a hosta",
+      "formula": "ChoiceText(choice_d, a_hosta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] A hosta is a type of plant",
+      "formula": "TypeOfPlant(a_hosta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] A hosta is completely unrelated to the question",
+      "formula": "CompletelyUnrelatedToQuestion(a_hosta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P5] Choice E is pregnancy",
+      "formula": "ChoiceText(choice_e, pregnancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P5] Pregnancy is the period of time a female is carrying a developing fetus",
+      "formula": "PeriodFemaleCarriesDevelopingFetus(pregnancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P5] Pregnancy is not a period of rapid growth",
+      "formula": "NotPeriodOfRapidGrowth(pregnancy)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Pregnancy involves rapid growth of the fetus, though it is before birth, not after.",
+      "error": true
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P6] Choice F is adulthood",
+      "formula": "ChoiceText(choice_f, adulthood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-18": {
+      "type": "fact",
+      "gloss": "[P6] Adulthood is the stage of human development after birth, from 0 to 18 years of age",
+      "formula": "StageAfterBirthFrom0To18Years(adulthood)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Adulthood is not the stage from 0 to 18 years of age.",
+      "error": true
+    },
+    "FACT-19": {
+      "type": "fact",
+      "gloss": "[P6] Adulthood is not the most rapidly growing stage",
+      "formula": "NotMostRapidlyGrowingStage(adulthood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-20": {
+      "type": "fact",
+      "gloss": "[P7] Choice G is eight",
+      "formula": "ChoiceText(choice_g, eight)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-21": {
+      "type": "fact",
+      "gloss": "[P7] Eight is a number",
+      "formula": "IsNumber(eight)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-22": {
+      "type": "fact",
+      "gloss": "[P7] Eight is not a period of growth",
+      "formula": "NotAPeriodOfGrowth(eight)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-23": {
+      "type": "fact",
+      "gloss": "[P8] Choice H is angiosperm",
+      "formula": "ChoiceText(choice_h, angiosperm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-24": {
+      "type": "fact",
+      "gloss": "[P8] Angiosperm is a type of plant",
+      "formula": "TypeOfPlant(angiosperm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-25": {
+      "type": "fact",
+      "gloss": "[P8] Angiosperm is completely unrelated to the question",
+      "formula": "CompletelyUnrelatedToQuestion(angiosperm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-26": {
+      "type": "fact",
+      "gloss": "[P9] Infancy is the most rapidly growing stage after birth",
+      "formula": "MostRapidlyGrowingStageAfterBirth(infancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-27": {
+      "type": "fact",
+      "gloss": "[P9] The child grows rapidly during infancy",
+      "formula": "ChildGrowsRapidlyDuring(infancy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] A choice whose content is not a period of growth is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotAPeriodOfGrowth(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] A choice whose content is not the most rapidly growing stage is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotMostRapidlyGrowingStage(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose content is completely unrelated to the question is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 CompletelyUnrelatedToQuestion(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] A choice whose content is not a period of rapid growth is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotPeriodOfRapidGrowth(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P9] A choice whose content is the most rapidly growing stage after birth is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostRapidlyGrowingStageAfterBirth(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Choice A is eliminated, from FACT-1, FACT-3 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-1",
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Choice C is eliminated, from FACT-8, FACT-10 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-8",
+        "FACT-10",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P4] Choice D is eliminated, from FACT-11, FACT-13 and RULE-3 by Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-11",
+        "FACT-13",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] Choice E is eliminated, from FACT-14, FACT-16 and RULE-4 by Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-14",
+        "FACT-16",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] Choice F is eliminated, from FACT-17, FACT-19 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(choice_f)",
+      "premises": [
+        "FACT-17",
+        "FACT-19",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P7] Choice G is eliminated, from FACT-20, FACT-22 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_g)",
+      "premises": [
+        "FACT-20",
+        "FACT-22",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P8] Choice H is eliminated, from FACT-23, FACT-25 and RULE-3 by Modus Ponens",
+      "formula": "Eliminated(choice_h)",
+      "premises": [
+        "FACT-23",
+        "FACT-25",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P9] Choice B is the answer, from FACT-4, FACT-26 and RULE-5 by Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-4",
+        "FACT-26",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-8",
+  "errors": [
+    {
+      "node": "FACT-7",
+      "stage": "verify",
+      "message": "Infancy is the period of most rapid growth after birth, so this is false."
+    },
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "Adult is not the stage from 0 to 18 years of age; that describes childhood and adolescence."
+    },
+    {
+      "node": "FACT-16",
+      "stage": "verify",
+      "message": "Pregnancy involves rapid growth of the fetus, though it is before birth, not after."
+    },
+    {
+      "node": "FACT-18",
+      "stage": "verify",
+      "message": "Adulthood is not the stage from 0 to 18 years of age."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

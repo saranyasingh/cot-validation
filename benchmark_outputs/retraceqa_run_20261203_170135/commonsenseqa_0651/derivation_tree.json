@@ -1,0 +1,218 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question describes a small flying animal picking up a string",
+      "formula": "SmallFlyingAnimalPicksUpString(small_flying_animal)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Birds are small flying animals that can pick up strings",
+      "formula": "CanPickUpStrings(bird)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Insects are small flying animals that can pick up strings",
+      "formula": "CanPickUpStrings(insect)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Nests are among the most likely places for birds to pick up strings",
+      "formula": "MostLikelyPlaceToPickUpStrings(nest)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Nests are where birds take strings, not places where they pick them up.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Trees are among the most likely places for birds to pick up strings",
+      "formula": "MostLikelyPlaceToPickUpStrings(tree)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Trees are not the most likely places where birds pick up strings. This is an unfounded claim.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Parks are open spaces where birds often nest",
+      "formula": "OpenSpaceWhereBirdsOftenNest(park)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P5] A guitar is an instrument, not a place where birds can pick up strings",
+      "formula": "IsInstrumentNotPlaceBirdsPickUpStrings(guitar)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] Quarks are subatomic particles, not living creatures that can pick up strings",
+      "formula": "IsSubatomicParticleNotLivingCreature(quark)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P7] A kite is an object that can be picked up by a bird, but it's not a place",
+      "formula": "IsObjectPickedUpByBirdNotPlace(kite)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P8] Choice A is bird's nest",
+      "formula": "ChoiceText(choice_a, bird_nest)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P5] The guitar option is choice B",
+      "formula": "ChoiceText(choice_b, guitar)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The guitar is choice C, not B.",
+      "error": true
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P6] The quark option is choice D",
+      "formula": "ChoiceText(choice_d, quark)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Quark is choice E, not D.",
+      "error": true
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P7] The kite option is choice E",
+      "formula": "ChoiceText(choice_e, kite)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Kite is choice D, not E.",
+      "error": true
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P4] The park option is choice C",
+      "formula": "ChoiceText(choice_c, park)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Park is choice B, not C.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] Anything that is an instrument, not a place where birds can pick up strings, is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 IsInstrumentNotPlaceBirdsPickUpStrings(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] Anything that is a subatomic particle, not a living creature that can pick up strings, is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 IsSubatomicParticleNotLivingCreature(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P7] Anything that is an object picked up by a bird but is not a place is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 IsObjectPickedUpByBirdNotPlace(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] Choice B (guitar) is eliminated, from FACT-11, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-11",
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P6] Choice D (quark) is eliminated, from FACT-12, FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-12",
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P7] Choice E (kite) is eliminated, from FACT-13, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-13",
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "Nests are where birds take strings, not places where they pick them up."
+    },
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Trees are not the most likely places where birds pick up strings. This is an unfounded claim."
+    },
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "The guitar is choice C, not B."
+    },
+    {
+      "node": "FACT-12",
+      "stage": "verify",
+      "message": "Quark is choice E, not D."
+    },
+    {
+      "node": "FACT-13",
+      "stage": "verify",
+      "message": "Kite is choice D, not E."
+    },
+    {
+      "node": "FACT-14",
+      "stage": "verify",
+      "message": "Park is choice B, not C."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

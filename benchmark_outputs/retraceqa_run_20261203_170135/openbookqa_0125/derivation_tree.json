@@ -1,0 +1,241 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Option 1 (choice_a) is flowers blooming",
+      "formula": "ChoiceText(choice_a, flowers_blooming)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Option 2 (choice_b) is grass turning brown",
+      "formula": "ChoiceText(choice_b, grass_turning_brown)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Option 3 (choice_c) is trees growing",
+      "formula": "ChoiceText(choice_c, trees_growing)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Option 4 (choice_d) is blossoms blooming",
+      "formula": "ChoiceText(choice_d, blossoms_blooming)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] Flowers blooming doesn't necessarily correlate with the season transition from warm to cold",
+      "formula": "DoesNotNecessarilyCorrelateWithSeasonTransition(flowers_blooming)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P1] Flowers blooming don't typically cause seasonal depression",
+      "formula": "DoesNotTypicallyCauseSeasonalDepression(flowers_blooming)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P2] Grass turning brown is a common change during autumn",
+      "formula": "CommonChangeDuringAutumn(grass_turning_brown)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P2] Grass turning brown is not directly related to the psychological impact on the woman",
+      "formula": "NotDirectlyRelatedToPsychologicalImpact(grass_turning_brown)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "the question asks for a change that may affect her mood, and grass browning is one such seasonal change, so it is not unrelated to the psychological impact.",
+      "error": true
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Trees growing happens constantly throughout the year, not just during autumn",
+      "formula": "GrowsConstantlyThroughoutYear(trees_growing)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] Blossoms blooming directly relates to the transition from warm to cold seasons",
+      "formula": "DirectlyRelatesToTransitionWarmToCold(blossoms_blooming)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "blossoms blooming is a spring or warm-season event, not a transition from warm to cold.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Anything that doesn't necessarily correlate with the season transition and doesn't typically cause seasonal depression is eliminated",
+      "formula": "\u2200x (DoesNotNecessarilyCorrelateWithSeasonTransition(x) \u2227 DoesNotTypicallyCauseSeasonalDepression(x) \u2192 DoesNotSpecificallyAddressSeasonalDepression(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] Anything not directly related to the psychological impact on the woman does not specifically address her seasonal depression",
+      "formula": "\u2200x (NotDirectlyRelatedToPsychologicalImpact(x) \u2192 DoesNotSpecificallyAddressSeasonalDepression(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Anything that happens constantly throughout the year does not specifically address the woman's seasonal depression",
+      "formula": "\u2200x (GrowsConstantlyThroughoutYear(x) \u2192 DoesNotSpecificallyAddressSeasonalDepression(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P1] An option whose content does not specifically address the woman's seasonal depression is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 DoesNotSpecificallyAddressSeasonalDepression(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose content directly relates to the transition from warm to cold seasons is the correct answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 DirectlyRelatesToTransitionWarmToCold(x) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "a choice is not correct merely because it relates to the warm-to-cold transition. This rule is also used to pick blossoms, which bloom in warm seasons.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Flowers blooming does not specifically address the woman's seasonal depression, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "DoesNotSpecificallyAddressSeasonalDepression(flowers_blooming)",
+      "premises": [
+        "FACT-5",
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P1] Choice A is eliminated, from FACT-1, INF-1 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-1",
+        "INF-1",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P2] Grass turning brown does not specifically address the woman's seasonal depression, from FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "DoesNotSpecificallyAddressSeasonalDepression(grass_turning_brown)",
+      "premises": [
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P2] Choice B is eliminated, from FACT-2, INF-3 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-2",
+        "INF-3",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P3] Trees growing does not specifically address the woman's seasonal depression, from FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "DoesNotSpecificallyAddressSeasonalDepression(trees_growing)",
+      "premises": [
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P3] Choice C is eliminated, from FACT-3, INF-5 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-3",
+        "INF-5",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P6] The correct answer is D, from FACT-4, FACT-10 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-4",
+        "FACT-10",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-7",
+  "errors": [
+    {
+      "node": "FACT-8",
+      "stage": "verify",
+      "message": "the question asks for a change that may affect her mood, and grass browning is one such seasonal change, so it is not unrelated to the psychological impact."
+    },
+    {
+      "node": "FACT-10",
+      "stage": "verify",
+      "message": "blossoms blooming is a spring or warm-season event, not a transition from warm to cold."
+    },
+    {
+      "node": "RULE-5",
+      "stage": "verify",
+      "message": "a choice is not correct merely because it relates to the warm-to-cold transition. This rule is also used to pick blossoms, which bloom in warm seasons."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

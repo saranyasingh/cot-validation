@@ -1,0 +1,240 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] B is fertilization",
+      "formula": "ChoiceText(choice_b, fertilization)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] F is making bread",
+      "formula": "ChoiceText(choice_f, making_bread)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] G is Communication",
+      "formula": "ChoiceText(choice_g, communication)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Fertilization is not related to movement or force",
+      "formula": "NotRelatedToMovementOrForce(fertilization)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] Making bread is not related to movement or force",
+      "formula": "NotRelatedToMovementOrForce(making_bread)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] Communication is not related to movement or force",
+      "formula": "NotRelatedToMovementOrForce(communication)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] A is flying satellites",
+      "formula": "ChoiceText(choice_a, flying_satellites)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] C is safe driving",
+      "formula": "ChoiceText(choice_c, safe_driving)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Flying satellites involves movement",
+      "formula": "InvolvesMovement(flying_satellites)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] Safe driving involves movement",
+      "formula": "InvolvesMovement(safe_driving)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P3] Safe driving is more related to controlling a vehicle's motion",
+      "formula": "MoreRelatedToControllingVehicleMotion(safe_driving)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P3] H is taking a nap",
+      "formula": "ChoiceText(choice_h, taking_a_nap)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P3] Taking a nap is unrelated to propulsion",
+      "formula": "UnrelatedToPropulsion(taking_a_nap)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P3] D is heated by the sun",
+      "formula": "ChoiceText(choice_d, heated_by_the_sun)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P3] E is stargazing",
+      "formula": "ChoiceText(choice_e, stargazing)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P3] Heated by the sun does not involve movement or force",
+      "formula": "NoMovementOrForce(heated_by_the_sun)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P3] Stargazing does not involve movement or force",
+      "formula": "NoMovementOrForce(stargazing)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-18": {
+      "type": "fact",
+      "gloss": "[P4] Flying satellites can be related to propulsion",
+      "formula": "CanBeRelatedToPropulsion(flying_satellites)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-19": {
+      "type": "fact",
+      "gloss": "[P4] Communication can be related to propulsion",
+      "formula": "CanBeRelatedToPropulsion(communication)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-20": {
+      "type": "fact",
+      "gloss": "[P4] Flying satellites is a more direct application of propulsion, since satellites must be propelled into space",
+      "formula": "MoreDirectApplicationOfPropulsion(flying_satellites)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] Choices whose content is not related to movement or force are eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotRelatedToMovementOrForce(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] Among choices that can be related to propulsion, the one whose content is a more direct application of propulsion is the most appropriate answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 CanBeRelatedToPropulsion(x) \u2227 MoreDirectApplicationOfPropulsion(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] B is eliminated, from FACT-1, FACT-4, RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-1",
+        "FACT-4",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] F is eliminated, from FACT-2, FACT-5, RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_f)",
+      "premises": [
+        "FACT-2",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P2] G is eliminated, from FACT-3, FACT-6, RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_g)",
+      "premises": [
+        "FACT-3",
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] A (flying satellites) is the answer, from FACT-7, FACT-18, FACT-20, RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_a)",
+      "premises": [
+        "FACT-7",
+        "FACT-18",
+        "FACT-20",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-4",
+  "errors": [],
+  "error_stages": []
+}

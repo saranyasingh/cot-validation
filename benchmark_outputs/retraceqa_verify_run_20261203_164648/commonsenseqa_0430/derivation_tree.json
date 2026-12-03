@@ -1,0 +1,68 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The scene is a briefcase passing through an x-ray machine",
+      "formula": "BriefcaseThroughXRay(scene)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P0] A briefcase passing through an x-ray machine is a common security check",
+      "formula": "CommonSecurityCheck(xray_screening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] X-ray screening is typically found where people travel with luggage, especially at travel hubs",
+      "formula": "FoundWherePeopleTravelWithLuggage(xray_screening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice C is an airport",
+      "formula": "IsAirport(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] The airport is the setting that fits this scenario",
+      "formula": "FitsScenario(airport)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] A choice that is an airport and is the setting that fits the scenario is the correct choice, so any choice whose item is an airport is correct",
+      "formula": "\u2200x (IsAirport(x) \u2192 Answer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] The correct choice is C, from FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-4",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

@@ -1,0 +1,15 @@
+% --- FACTS ---
+fof(fact_1, axiom, known_for_white_winter_fur(arctic_fox)).
+fof(fact_2, axiom, has_large_fluffy_tail(arctic_fox)).
+fof(fact_3, axiom, lives_in_arctic_regions(arctic_fox)).
+fof(fact_4, axiom, choice_text(choice_b, snow_fox)).
+fof(fact_5, axiom, matches_arctic_fox(choice_b)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C] : (matches_arctic_fox(C) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_5, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, answer(choice_b)).

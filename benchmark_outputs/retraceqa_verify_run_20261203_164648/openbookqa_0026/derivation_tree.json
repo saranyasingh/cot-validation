@@ -1,0 +1,85 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] A sticky clay soil tends to compact and drain poorly",
+      "formula": "CompactsAndDrainsPoorly(sticky_clay_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] A sticky clay soil makes it hard for roots to access air and penetrate",
+      "formula": "HardForRootsToAccessAirAndPenetrate(sticky_clay_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Soil with worms burrowing around improves aeration, drainage, and nutrient mixing",
+      "formula": "ImprovesAerationDrainageNutrientMixing(worm_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] An arid soil with little looseness is dry and hard",
+      "formula": "DryAndHard(arid_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P4] An arid soil with little looseness offers poor conditions for root penetration and growth",
+      "formula": "PoorForRootPenetrationAndGrowth(arid_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P5] Choice B is the soil with worms",
+      "formula": "ChoiceText(choice_b, worm_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P5] The soil with worms provides the most favorable conditions for root growth among the options",
+      "formula": "MostFavorableForRootGrowth(worm_soil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If an option's soil provides the most favorable conditions for root growth, that option is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostFavorableForRootGrowth(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] Choice B is the answer, from FACT-6, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-6",
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

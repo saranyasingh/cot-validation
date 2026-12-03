@@ -1,0 +1,69 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Amtrak is a train service in the United States, primarily serving major cities and connecting states",
+      "formula": "TrainServiceInUS(amtrak)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] The Moai are located on Easter Island",
+      "formula": "LocatedOn(moai, easter_island)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Easter Island is an island in the South Pacific, far from the United States",
+      "formula": "FarFromUS(easter_island)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] There is no direct Amtrak route connecting New York City to Easter Island",
+      "formula": "NoDirectRoute(amtrak, new_york_city, easter_island)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P4] Travel between New York City and Easter Island would require extensive travel, likely via commercial airlines and other modes of transportation",
+      "formula": "RequiresExtensiveTravel(new_york_city, easter_island)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If a service has no direct route connecting a place to the island on which a location lies, then it does not run directly from that place to that location",
+      "formula": "\u2200x\u2200y\u2200z\u2200w (NoDirectRoute(x, y, z) \u2227 LocatedOn(w, z) \u2192 \u00acRunsDirectly(x, y, w))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] Amtrak does not run directly from New York City to the Moai location, from FACT-4, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acRunsDirectly(amtrak, new_york_city, moai)",
+      "premises": [
+        "FACT-4",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

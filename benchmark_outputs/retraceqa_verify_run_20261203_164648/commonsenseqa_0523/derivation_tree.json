@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The reasoning states that the answer is B",
+      "formula": "SelectedByReasoning(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P0] Whatever choice the reasoning states as the answer is the correct choice",
+      "formula": "\u2200x (SelectedByReasoning(x) \u2192 Answer(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "A choice is not correct merely because the reasoning states it; correctness depends on the question, not on what the reasoning claims.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P0] The answer is B, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "A choice is not correct merely because the reasoning states it; correctness depends on the question, not on what the reasoning claims."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

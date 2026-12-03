@@ -1,0 +1,332 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Option A is underwater",
+      "formula": "ChoiceText(choice_a, underwater)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Option B is underground",
+      "formula": "ChoiceText(choice_b, underground)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Option C is tubular organ",
+      "formula": "ChoiceText(choice_c, tubular_organ)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Option D is in an apiary",
+      "formula": "ChoiceText(choice_d, apiary)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] Option E is eukaryotic cells",
+      "formula": "ChoiceText(choice_e, eukaryotic_cells)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P6] Option F is male gametes",
+      "formula": "ChoiceText(choice_f, male_gametes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P7] Option G is a hosta",
+      "formula": "ChoiceText(choice_g, hosta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P8] Option H is inside a cocoon",
+      "formula": "ChoiceText(choice_h, cocoon)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P1] Nectar is typically found in plants, not underwater",
+      "formula": "NectarTypicallyFoundInPlantsNotHere(underwater)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P2] Underground is a possible place for nectar to be stored",
+      "formula": "PossiblePlaceForNectarStorage(underground)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Nectar is not typically stored underground; honey is made by bees in hives, so this is not a reasonable claim.",
+      "error": true
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P3] Bees use honeycombs to store honey, not a single tubular organ",
+      "formula": "NotASinglePlaceWhereBeesStoreHoney(tubular_organ)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] An apiary is not a place where nectar is converted into honey",
+      "formula": "NotPlaceWhereNectarConvertedToHoney(apiary)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "An apiary (a place where bees are kept) is the intended place where nectar is converted into honey.",
+      "error": true
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P5] Nectar is not stored in eukaryotic cells",
+      "formula": "NectarNotStoredIn(eukaryotic_cells)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P6] Male gametes have nothing to do with nectar",
+      "formula": "HasNothingToDoWithNectar(male_gametes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P7] A hosta is not a place where nectar is converted into honey",
+      "formula": "NotPlaceWhereNectarConvertedToHoney(hosta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P8] Bees store honey in honeycombs, not inside cocoons",
+      "formula": "BeesStoreHoneyInHoneycombsNotIn(cocoon)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P9] The reasoning states the correct answer is B, underground",
+      "formula": "CorrectAnswerItem(underground)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Items where nectar is typically found in plants and not there are incorrect options",
+      "formula": "\u2200x (NectarTypicallyFoundInPlantsNotHere(x) \u2192 IncorrectOption(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] Items that are not a single place where bees store honey are incorrect options",
+      "formula": "\u2200x (NotASinglePlaceWhereBeesStoreHoney(x) \u2192 IncorrectOption(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Not being a single storage place for honey does not make an option incorrect; the question asks where nectar is converted into honey.",
+      "error": true
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] Items that are not a place where nectar is converted into honey are incorrect options",
+      "formula": "\u2200x (NotPlaceWhereNectarConvertedToHoney(x) \u2192 IncorrectOption(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] Items in which nectar is not stored are incorrect options",
+      "formula": "\u2200x (NectarNotStoredIn(x) \u2192 IncorrectOption(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Nectar not being stored in an item does not make the item incorrect; the question is about conversion into honey, not storage.",
+      "error": true
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P6] Items that have nothing to do with nectar are incorrect options",
+      "formula": "\u2200x (HasNothingToDoWithNectar(x) \u2192 IncorrectOption(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P8] Items inside which bees do not store honey (they use honeycombs) are incorrect options",
+      "formula": "\u2200x (BeesStoreHoneyInHoneycombsNotIn(x) \u2192 IncorrectOption(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Whether bees store honey inside an item does not decide whether it is a wrong option; the question is about conversion.",
+      "error": true
+    },
+    "RULE-7": {
+      "type": "rule",
+      "gloss": "[P9] A choice whose content is the item the reasoning identifies as correct is the answer",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 CorrectAnswerItem(i) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Underwater is an incorrect option, from FACT-9 and RULE-1 by Modus Ponens",
+      "formula": "IncorrectOption(underwater)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Tubular organ is an incorrect option, from FACT-11 and RULE-2 by Modus Ponens",
+      "formula": "IncorrectOption(tubular_organ)",
+      "premises": [
+        "FACT-11",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P4] Apiary is an incorrect option, from FACT-12 and RULE-3 by Modus Ponens",
+      "formula": "IncorrectOption(apiary)",
+      "premises": [
+        "FACT-12",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] Eukaryotic cells is an incorrect option, from FACT-13 and RULE-4 by Modus Ponens",
+      "formula": "IncorrectOption(eukaryotic_cells)",
+      "premises": [
+        "FACT-13",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] Male gametes is an incorrect option, from FACT-14 and RULE-5 by Modus Ponens",
+      "formula": "IncorrectOption(male_gametes)",
+      "premises": [
+        "FACT-14",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P7] Hosta is an incorrect option, from FACT-15 and RULE-3 by Modus Ponens",
+      "formula": "IncorrectOption(hosta)",
+      "premises": [
+        "FACT-15",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P8] Cocoon is an incorrect option, from FACT-16 and RULE-6 by Modus Ponens",
+      "formula": "IncorrectOption(cocoon)",
+      "premises": [
+        "FACT-16",
+        "RULE-6"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P9] Choice B is the answer, from FACT-2, FACT-17 and RULE-7 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-2",
+        "FACT-17",
+        "RULE-7"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-8",
+  "errors": [
+    {
+      "node": "FACT-10",
+      "stage": "verify",
+      "message": "Nectar is not typically stored underground; honey is made by bees in hives, so this is not a reasonable claim."
+    },
+    {
+      "node": "FACT-12",
+      "stage": "verify",
+      "message": "An apiary (a place where bees are kept) is the intended place where nectar is converted into honey."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "Not being a single storage place for honey does not make an option incorrect; the question asks where nectar is converted into honey."
+    },
+    {
+      "node": "RULE-4",
+      "stage": "verify",
+      "message": "Nectar not being stored in an item does not make the item incorrect; the question is about conversion into honey, not storage."
+    },
+    {
+      "node": "RULE-6",
+      "stage": "verify",
+      "message": "Whether bees store honey inside an item does not decide whether it is a wrong option; the question is about conversion."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

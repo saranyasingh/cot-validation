@@ -1,0 +1,31 @@
+## VOCABULARY
+Predicates:
+SurroundedByDropletsInAllDirections(x) — the observer in situation x is surrounded by droplets in all directions
+NothingBlockingCircle(x) — in situation x there is nothing blocking the circle
+CanSeeFullCircleRainbow(x) — a full circle rainbow can appear in situation x
+NearSeaLevel(x) — in situation x you are typically at near sea level
+LowerPartOfCircleBlocked(x) — in situation x the sand and water horizon block the lower part of the circle
+SeesOnlyUpperArc(x) — in situation x you usually see only the upper arc
+DoesNotCommonlyProvideHeightOrFullMist(x) — situation x does not commonly provide the required height or complete 360-degree mist to reveal a full circle rainbow
+NotGoodToSpotFullCircle(x) — x is not a good activity to spot the full circle of a rainbow
+GoodToSpotFullCircle(x) — x is a good activity to spot the full circle of a rainbow
+Constants:
+lunch_on_beach
+
+## FACTS
+FACT-1: [P2] On a beach you are typically at near sea level (lunch on the beach) :: NearSeaLevel(lunch_on_beach)
+FACT-2: [P2] On a beach the sand and water horizon block the lower part of the circle :: LowerPartOfCircleBlocked(lunch_on_beach)
+FACT-3: [P3] The lunch scenario on the beach does not commonly provide the required height or complete 360-degree mist :: DoesNotCommonlyProvideHeightOrFullMist(lunch_on_beach)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] A full circle rainbow can appear if droplets surround the observer in all directions and nothing blocks the circle :: ∀x (SurroundedByDropletsInAllDirections(x) ∧ NothingBlockingCircle(x) → CanSeeFullCircleRainbow(x))
+RULE-2: [P2] If you are near sea level and the horizon blocks the lower part of the circle, you usually see only the upper arc :: ∀x (NearSeaLevel(x) ∧ LowerPartOfCircleBlocked(x) → SeesOnlyUpperArc(x))
+RULE-3: [P4] A situation that does not commonly provide the required height or complete mist is not a good activity to spot the full circle of a rainbow :: ∀x (DoesNotCommonlyProvideHeightOrFullMist(x) → NotGoodToSpotFullCircle(x))
+RULE-4: [P4] Something that is not a good activity to spot the full circle is not a good activity to spot the full circle (answer is no) :: ∀x (NotGoodToSpotFullCircle(x) → ¬GoodToSpotFullCircle(x))
+
+## INFERENCES
+INF-1: [P2] On the beach you usually see only the upper arc, from FACT-1, FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens :: SeesOnlyUpperArc(lunch_on_beach)
+INF-2: [P4] Lunch on the beach is not a good activity to spot the full circle of a rainbow, from FACT-3 and RULE-3 by Universal Instantiation and Modus Ponens :: NotGoodToSpotFullCircle(lunch_on_beach)
+INF-3: [P5] The answer is no: lunch on the beach is not a good activity to spot the full circle, from INF-2 and RULE-4 by Universal Instantiation and Modus Ponens :: ¬GoodToSpotFullCircle(lunch_on_beach)

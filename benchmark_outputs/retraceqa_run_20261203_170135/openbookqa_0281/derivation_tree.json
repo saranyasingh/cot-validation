@@ -1,0 +1,187 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The scenario is a small creek absorbing heat energy",
+      "formula": "CreekAbsorbsHeatEnergy(small_creek)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P4] Choice A is the creek water getting colder",
+      "formula": "CreekWaterGettingColder(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P5] Choice B is a parched creek bed",
+      "formula": "ParchedCreekBed(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P6] Choice C is tributaries branching off from the creek",
+      "formula": "TributariesBranching(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P7] Choice D is a runoff of extra water",
+      "formula": "RunoffExtraWater(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Heat energy would cause the water to get warmer, not colder",
+      "formula": "HeatCausesWaterWarmer(small_creek)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P5] Absorption of heat energy would affect the water, not the surrounding land",
+      "formula": "AffectsWaterNotSurroundingLand(choice_b)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The claim is muddled. Heat absorption can affect the surrounding land through evaporation and a dried creek bed, and the intended answer (parched creek bed via evaporation) involves exactly that.",
+      "error": true
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] Tributaries are not a direct result of heat absorption",
+      "formula": "NotDirectResultOfHeatAbsorption(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P7] Heat energy doesn't necessarily result in extra runoff from the creek itself",
+      "formula": "NotNecessarilyResultingFromHeat(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] If heat absorption makes the creek water warmer, then the outcome \"water getting colder\" is incorrect",
+      "formula": "\u2200x\u2200y (HeatCausesWaterWarmer(x) \u2227 CreekWaterGettingColder(y) \u2192 Incorrect(y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] An outcome that affects the water and not the surrounding land is unlikely",
+      "formula": "\u2200x (AffectsWaterNotSurroundingLand(x) \u2192 Unlikely(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The rule is garbled and unjustified. Whether an outcome affects the water or the land does not determine whether it is likely, and evaporation from heat can dry out a creek bed.",
+      "error": true
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] An outcome that is not a direct result of heat absorption is not a result of the creek absorbing heat",
+      "formula": "\u2200x (NotDirectResultOfHeatAbsorption(x) \u2192 \u00acWouldBeCausedByHeatAbsorption(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "An outcome can be an indirect result of heat absorption, such as evaporation leading to a parched bed, so \"not direct\" does not mean \"not a result\".",
+      "error": true
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P7] An outcome that heat does not necessarily result in is not a result of the creek absorbing heat",
+      "formula": "\u2200x (NotNecessarilyResultingFromHeat(x) \u2192 \u00acWouldBeCausedByHeatAbsorption(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "An outcome that does not necessarily follow can still be a possible result, so this reasoning is too strict.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Choice A is incorrect, from FACT-6, FACT-2, and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Incorrect(choice_a)",
+      "premises": [
+        "FACT-6",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] Choice B is unlikely, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Unlikely(choice_b)",
+      "premises": [
+        "FACT-7",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] Choice C is not caused by heat absorption, from FACT-8 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acWouldBeCausedByHeatAbsorption(choice_c)",
+      "premises": [
+        "FACT-8",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P7] Choice D is not caused by heat absorption, from FACT-9 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acWouldBeCausedByHeatAbsorption(choice_d)",
+      "premises": [
+        "FACT-9",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-4",
+  "errors": [
+    {
+      "node": "FACT-7",
+      "stage": "verify",
+      "message": "The claim is muddled. Heat absorption can affect the surrounding land through evaporation and a dried creek bed, and the intended answer (parched creek bed via evaporation) involves exactly that."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "The rule is garbled and unjustified. Whether an outcome affects the water or the land does not determine whether it is likely, and evaporation from heat can dry out a creek bed."
+    },
+    {
+      "node": "RULE-3",
+      "stage": "verify",
+      "message": "An outcome can be an indirect result of heat absorption, such as evaporation leading to a parched bed, so \"not direct\" does not mean \"not a result\"."
+    },
+    {
+      "node": "RULE-4",
+      "stage": "verify",
+      "message": "An outcome that does not necessarily follow can still be a possible result, so this reasoning is too strict."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,47 @@
+## VOCABULARY
+Predicates:
+Octopus(x) — x is an octopus
+MarineAnimal(x) — x is a marine animal
+CanEscapeDangerBySwimming(x) — x can swim and escape danger by swimming
+MustSeekWayToAvoidOrSurviveThreat(x) — x, when in danger and unable to swim, must seek a way to avoid or survive the threat
+ChoiceMimicOtherThings(c) — choice c is mimicking other things
+ChoiceMeltIntoSand(c) — choice c is melting into sand
+ChoiceCreateNewHomes(c) — choice c is creating new homes
+ChoiceMockOtherFish(c) — choice c is mocking other fish
+DoesNotRelateToSurvivalInDanger(c) — c does not relate to an octopus's survival in a dangerous situation
+NotPossibleForOctopus(c) — c is not possible because octopuses are not able to transform into sand
+DoesNotAddressImmediateResponseToDanger(c) — c does not address an octopus's immediate response to danger
+NotSurvivalTactic(c) — c is not a survival tactic in a dangerous situation
+Ruled_Out(c) — choice c is ruled out as not describing what an octopus may do in danger
+NoneOfChoicesDescribe(x) — none of the choices (A, B, C, D) accurately describe what x may do when in danger and unable to swim
+Constants:
+octopus_1, choice_a, choice_b, choice_c, choice_d
+
+## FACTS
+FACT-1: [P1] An octopus is a marine animal :: MarineAnimal(octopus_1)
+FACT-2: [P1] An octopus can swim and escape danger by swimming :: CanEscapeDangerBySwimming(octopus_1)
+FACT-3: [P2] When in danger and unable to swim, the octopus must seek a way to avoid or survive the threat :: MustSeekWayToAvoidOrSurviveThreat(octopus_1)
+FACT-4: [P3] Option A is mimicking other things :: ChoiceMimicOtherThings(choice_a)
+FACT-5: [P3] Mimicking other things doesn't relate to an octopus's survival in a dangerous situation :: DoesNotRelateToSurvivalInDanger(choice_a)
+FACT-6: [P4] Option B is melting into sand :: ChoiceMeltIntoSand(choice_b)
+FACT-7: [P4] Melting into sand is not a possible option as octopuses are not able to transform into sand :: NotPossibleForOctopus(choice_b)
+FACT-8: [P5] Option C is creating new homes :: ChoiceCreateNewHomes(choice_c)
+FACT-9: [P5] Creating new homes does not address an octopus's immediate response to danger :: DoesNotAddressImmediateResponseToDanger(choice_c)
+FACT-10: [P6] Option D is mocking other fish :: ChoiceMockOtherFish(choice_d)
+FACT-11: [P6] Mocking other fish is not a survival tactic in a dangerous situation :: NotSurvivalTactic(choice_d)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] A choice that does not relate to an octopus's survival in danger is ruled out :: ∀c (DoesNotRelateToSurvivalInDanger(c) → Ruled_Out(c))
+RULE-2: [P4] A choice that is not possible for an octopus is ruled out :: ∀c (NotPossibleForOctopus(c) → Ruled_Out(c))
+RULE-3: [P5] A choice that does not address an octopus's immediate response to danger is ruled out :: ∀c (DoesNotAddressImmediateResponseToDanger(c) → Ruled_Out(c))
+RULE-4: [P6] A choice that is not a survival tactic in danger is ruled out :: ∀c (NotSurvivalTactic(c) → Ruled_Out(c))
+RULE-5: [P7] If all four choices are ruled out, none of the choices describe what an octopus may do in danger :: ∀x (Ruled_Out(choice_a) ∧ Ruled_Out(choice_b) ∧ Ruled_Out(choice_c) ∧ Ruled_Out(choice_d) → NoneOfChoicesDescribe(x))
+
+## INFERENCES
+INF-1: [P3] Option A is ruled out, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Ruled_Out(choice_a)
+INF-2: [P4] Option B is ruled out, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens :: Ruled_Out(choice_b)
+INF-3: [P5] Option C is ruled out, from FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens :: Ruled_Out(choice_c)
+INF-4: [P6] Option D is ruled out, from FACT-11 and RULE-4 by Universal Instantiation and Modus Ponens :: Ruled_Out(choice_d)
+INF-5: [P7] None of the choices accurately describe what an octopus may do when in danger and unable to swim, from INF-1, INF-2, INF-3, INF-4 and RULE-5 by Universal Instantiation and Modus Ponens :: NoneOfChoicesDescribe(octopus_1)

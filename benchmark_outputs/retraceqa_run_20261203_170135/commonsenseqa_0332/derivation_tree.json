@@ -1,0 +1,213 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The phrase \"had a great shock\" suggests that the person was surprised or startled",
+      "formula": "SuggestsSurprisedOrStartled(had_a_great_shock)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] \"Shock\" is a strong emotional response, often associated with surprise or astonishment",
+      "formula": "ShockIsStrongEmotionalResponse(had_a_great_shock)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Choice A is \"expected\"",
+      "formula": "ChoiceText(choice_a, expected)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] \"Expected\" is the opposite of what we would expect, as the person was shocked, not expecting something",
+      "formula": "OppositeOfExpectedGivenShock(expected)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] Choice B is \"wanting\"",
+      "formula": "ChoiceText(choice_b, wanting)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P5] \"Wanting\" does not quite fit, as it is more related to desire or longing rather than an emotional response to a situation",
+      "formula": "DoesNotQuiteFit(wanting)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P6] Choice C is \"calm\"",
+      "formula": "ChoiceText(choice_c, calm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] \"Calm\" is unlikely, as being shocked is the opposite of being calm",
+      "formula": "UnlikelyBecauseOppositeOfShocked(calm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P7] Choice D is \"thundershock\"",
+      "formula": "ChoiceText(choice_d, thundershock)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P7] \"Thundershock\" does not fit the context of the situation",
+      "formula": "DoesNotFitContext(thundershock)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P8] Choice E is \"surprised\"",
+      "formula": "ChoiceText(choice_e, surprised)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P8] \"Surprised\" fits perfectly, as being surprised is a common emotional response to an unexpected situation matching the phrase \"had a great shock\"",
+      "formula": "FitsPerfectly(surprised)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] Any choice whose word is the opposite of what we would expect given the shock is unsuitable",
+      "formula": "\u2200c\u2200w (ChoiceText(c,w) \u2227 OppositeOfExpectedGivenShock(w) \u2192 Unsuitable(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] Any choice whose word does not quite fit is unsuitable",
+      "formula": "\u2200c\u2200w (ChoiceText(c,w) \u2227 DoesNotQuiteFit(w) \u2192 Unsuitable(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] Any choice whose word is unlikely because being shocked is the opposite of it is unsuitable",
+      "formula": "\u2200c\u2200w (ChoiceText(c,w) \u2227 UnlikelyBecauseOppositeOfShocked(w) \u2192 Unsuitable(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P7] Any choice whose word does not fit the context of the situation is unsuitable",
+      "formula": "\u2200c\u2200w (ChoiceText(c,w) \u2227 DoesNotFitContext(w) \u2192 Unsuitable(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P8] Any choice whose word fits perfectly is the answer",
+      "formula": "\u2200c\u2200w (ChoiceText(c,w) \u2227 FitsPerfectly(w) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Choice A is unsuitable, from FACT-3, FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Unsuitable(choice_a)",
+      "premises": [
+        "FACT-3",
+        "FACT-4",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] Choice B is unsuitable, from FACT-5, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Unsuitable(choice_b)",
+      "premises": [
+        "FACT-5",
+        "FACT-6",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] Choice C is unsuitable, from FACT-7, FACT-8 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Unsuitable(choice_c)",
+      "premises": [
+        "FACT-7",
+        "FACT-8",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P7] Choice D is unsuitable, from FACT-9, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Unsuitable(choice_d)",
+      "premises": [
+        "FACT-9",
+        "FACT-10",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P9] Choice E is the answer, from FACT-11, FACT-12 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "FACT-11",
+        "FACT-12",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [],
+  "error_stages": []
+}

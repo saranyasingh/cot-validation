@@ -1,0 +1,209 @@
+{
+  "dataset": "ReTraceQA",
+  "subsets": [
+    "commonsenseqa",
+    "openbookqa",
+    "qasc",
+    "strategyqa"
+  ],
+  "total": 50,
+  "errors": 0,
+  "verifier_model": "us.anthropic.claude-sonnet-5-5",
+  "skip_tptp": false,
+  "reference": false,
+  "overall": {
+    "items": 50,
+    "flawed": 36,
+    "correct": 14,
+    "detection": {
+      "true_positives": 32,
+      "false_positives": 6,
+      "false_negatives": 4,
+      "true_negatives": 8,
+      "precision": 0.8421,
+      "recall": 0.8889,
+      "f1": 0.8649,
+      "accuracy": 0.8
+    },
+    "paper_metric": {
+      "correct": 0.5714,
+      "error": 0.5833,
+      "f1": 0.5773
+    }
+  },
+  "by_subset": {
+    "commonsenseqa": {
+      "items": 13,
+      "flawed": 6,
+      "correct": 7,
+      "detection": {
+        "true_positives": 6,
+        "false_positives": 3,
+        "false_negatives": 0,
+        "true_negatives": 4,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "accuracy": 0.7692
+      },
+      "paper_metric": {
+        "correct": 0.5714,
+        "error": 0.8333,
+        "f1": 0.6779
+      }
+    },
+    "openbookqa": {
+      "items": 13,
+      "flawed": 12,
+      "correct": 1,
+      "detection": {
+        "true_positives": 11,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "true_negatives": 0,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1": 0.9167,
+        "accuracy": 0.8462
+      },
+      "paper_metric": {
+        "correct": 0.0,
+        "error": 0.5833,
+        "f1": 0.0
+      }
+    },
+    "qasc": {
+      "items": 12,
+      "flawed": 10,
+      "correct": 2,
+      "detection": {
+        "true_positives": 8,
+        "false_positives": 0,
+        "false_negatives": 2,
+        "true_negatives": 2,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "accuracy": 0.8333
+      },
+      "paper_metric": {
+        "correct": 1.0,
+        "error": 0.5,
+        "f1": 0.6667
+      }
+    },
+    "strategyqa": {
+      "items": 12,
+      "flawed": 8,
+      "correct": 4,
+      "detection": {
+        "true_positives": 7,
+        "false_positives": 2,
+        "false_negatives": 1,
+        "true_negatives": 2,
+        "precision": 0.7778,
+        "recall": 0.875,
+        "f1": 0.8235,
+        "accuracy": 0.75
+      },
+      "paper_metric": {
+        "correct": 0.5,
+        "error": 0.5,
+        "f1": 0.5
+      }
+    }
+  },
+  "flawed_recall_by_error_class": {
+    "misinterpretation": "4/6",
+    "hallucination": "20/20",
+    "reasoning": "8/10"
+  },
+  "flawed_recall_by_answer": {
+    "right_answer (process errors)": "8/10",
+    "wrong_answer": "24/26"
+  },
+  "false_positive_rate_on_correct_traces": 0.4286,
+  "flagged_flawed_by_stage": {
+    "fact": 30,
+    "rule": 21,
+    "inference": 0,
+    "unlocated": 0
+  },
+  "localization_on_flagged_flawed": {
+    "exact": 21,
+    "earlier_than_annotated": 5,
+    "later_than_annotated": 6,
+    "no_paragraph": 0
+  },
+  "cost": {
+    "calls": 163,
+    "input_tokens": 653743,
+    "output_tokens": 110083,
+    "total_cost_usd": 3.612474,
+    "unpriced_calls": 0,
+    "by_model": {
+      "us.anthropic.claude-sonnet-5-5": {
+        "client": "bedrock",
+        "calls": 163,
+        "input_tokens": 653743,
+        "output_tokens": 110083,
+        "cost_usd": 3.612474
+      }
+    }
+  },
+  "split": "held-out",
+  "program": "/n/home06/ssingh/cot-validation/slurm_scripts/../formal_dspy/runs/retraceqa_20261202_213333/program.json",
+  "optimize_report": "/n/home06/ssingh/cot-validation/slurm_scripts/../formal_dspy/runs/retraceqa_20261202_213333/report.json",
+  "item_ids": [
+    "commonsenseqa_0425",
+    "openbookqa_0332",
+    "qasc_0187",
+    "strategyqa_0045",
+    "commonsenseqa_0850",
+    "openbookqa_0368",
+    "qasc_0008",
+    "strategyqa_0204",
+    "commonsenseqa_0463",
+    "openbookqa_0250",
+    "qasc_0137",
+    "strategyqa_0597",
+    "commonsenseqa_0043",
+    "openbookqa_0281",
+    "qasc_0339",
+    "strategyqa_0040",
+    "commonsenseqa_0283",
+    "openbookqa_0066",
+    "qasc_0398",
+    "strategyqa_0369",
+    "commonsenseqa_0569",
+    "openbookqa_0159",
+    "qasc_0100",
+    "strategyqa_0084",
+    "commonsenseqa_0540",
+    "openbookqa_0222",
+    "qasc_0402",
+    "strategyqa_0222",
+    "commonsenseqa_0446",
+    "openbookqa_0178",
+    "qasc_0302",
+    "strategyqa_0530",
+    "commonsenseqa_0879",
+    "openbookqa_0125",
+    "qasc_0455",
+    "strategyqa_0279",
+    "commonsenseqa_0332",
+    "openbookqa_0375",
+    "qasc_0295",
+    "strategyqa_0533",
+    "commonsenseqa_0531",
+    "openbookqa_0054",
+    "qasc_0334",
+    "strategyqa_0608",
+    "commonsenseqa_0394",
+    "openbookqa_0025",
+    "qasc_0190",
+    "strategyqa_0184",
+    "commonsenseqa_0651",
+    "openbookqa_0045"
+  ]
+}

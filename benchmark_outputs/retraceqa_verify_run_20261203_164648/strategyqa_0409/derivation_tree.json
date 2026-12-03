@@ -1,0 +1,103 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] On a beach you are typically at near sea level (lunch on the beach)",
+      "formula": "NearSeaLevel(lunch_on_beach)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] On a beach the sand and water horizon block the lower part of the circle",
+      "formula": "LowerPartOfCircleBlocked(lunch_on_beach)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] The lunch scenario on the beach does not commonly provide the required height or complete 360-degree mist",
+      "formula": "DoesNotCommonlyProvideHeightOrFullMist(lunch_on_beach)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] A full circle rainbow can appear if droplets surround the observer in all directions and nothing blocks the circle",
+      "formula": "\u2200x (SurroundedByDropletsInAllDirections(x) \u2227 NothingBlockingCircle(x) \u2192 CanSeeFullCircleRainbow(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] If you are near sea level and the horizon blocks the lower part of the circle, you usually see only the upper arc",
+      "formula": "\u2200x (NearSeaLevel(x) \u2227 LowerPartOfCircleBlocked(x) \u2192 SeesOnlyUpperArc(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] A situation that does not commonly provide the required height or complete mist is not a good activity to spot the full circle of a rainbow",
+      "formula": "\u2200x (DoesNotCommonlyProvideHeightOrFullMist(x) \u2192 NotGoodToSpotFullCircle(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P4] Something that is not a good activity to spot the full circle is not a good activity to spot the full circle (answer is no)",
+      "formula": "\u2200x (NotGoodToSpotFullCircle(x) \u2192 \u00acGoodToSpotFullCircle(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] On the beach you usually see only the upper arc, from FACT-1, FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "SeesOnlyUpperArc(lunch_on_beach)",
+      "premises": [
+        "FACT-1",
+        "FACT-2",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Lunch on the beach is not a good activity to spot the full circle of a rainbow, from FACT-3 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "NotGoodToSpotFullCircle(lunch_on_beach)",
+      "premises": [
+        "FACT-3",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] The answer is no: lunch on the beach is not a good activity to spot the full circle, from INF-2 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acGoodToSpotFullCircle(lunch_on_beach)",
+      "premises": [
+        "INF-2",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [],
+  "error_stages": []
+}

@@ -1,0 +1,152 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks for a situation where water is an electrical conductor, which means it can carry an electrical current",
+      "formula": "LookingForWaterConductorSituation(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Choice A is lightening hitting water and organisms inside dying",
+      "formula": "ChoiceText(choice_a, lightning_hitting_water)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Lightening hitting water and organisms inside dying involves water conducting electricity from the lightning strike",
+      "formula": "InvolvesWaterConductingElectricity(lightning_hitting_water)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Choice B is standing in a puddle and avoiding being struck by lightening",
+      "formula": "ChoiceText(choice_b, standing_in_puddle)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Standing in a puddle and avoiding being struck by lightening doesn't involve water conducting electricity",
+      "formula": "\u00acInvolvesWaterConductingElectricity(standing_in_puddle)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is standing in a field and getting struck by lightening",
+      "formula": "ChoiceText(choice_c, standing_in_field)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Standing in a field and getting struck by lightening involves lightning but not water's electrical conductivity",
+      "formula": "\u00acInvolvesWaterConductingElectricity(standing_in_field)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] Choice D is grabbing a fence and being shocked",
+      "formula": "ChoiceText(choice_d, grabbing_fence)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] Grabbing a fence and being shocked involves electricity but not water's conductivity",
+      "formula": "\u00acInvolvesWaterConductingElectricity(grabbing_fence)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Choices whose content does not involve water's electrical conductivity are eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 \u00acInvolvesWaterConductingElectricity(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] If the question looks for a situation involving water conducting electricity, a choice whose content involves water conducting electricity is the answer",
+      "formula": "\u2200c\u2200x (LookingForWaterConductorSituation(question) \u2227 ChoiceText(c, x) \u2227 InvolvesWaterConductingElectricity(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice B is eliminated, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-4",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Choice C is eliminated, from FACT-6, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-6",
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] Choice D is eliminated, from FACT-8, FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-8",
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P6] Choice A is the answer, from FACT-1, FACT-2, FACT-3 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_a)",
+      "premises": [
+        "FACT-1",
+        "FACT-2",
+        "FACT-3",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-4",
+  "errors": [],
+  "error_stages": []
+}

@@ -1,0 +1,94 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Supernatural is a CW show",
+      "formula": "CWShow(supernatural)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Supernatural debuted in 2005",
+      "formula": "DebutedIn(supernatural, 2005)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] The question's claim is that Supernatural broke the record for most seasons of a CW show that debuted in 2001",
+      "formula": "SupernaturalBrokeRecordClaim(question_claim)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The question asks whether Supernatural broke a record for seasons among CW shows that debuted in 2001. It does not say the record concerns a show that debuted in 2001, and the \"most seasons of a CW show that debuted in 2001\" wording misreads this.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Supernatural did not debut in 2001",
+      "formula": "\u00acDebutedIn(supernatural, 2001)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Supernatural's debut year does not match the 2001 timeframe in the question",
+      "formula": "\u00acQuestionPremiseMatchesFacts(supernatural)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] No evidence was found to support the claim that Supernatural broke the record",
+      "formula": "NoEvidenceFoundForClaim(question_claim)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Supernatural ran 15 seasons, which is more than any other American network scripted show of its era on the CW. This is well-documented evidence for the record, so \"no evidence was found\" is wrong.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] If the debut year of a show does not match the timeframe in the question, then the question is likely incorrect or based on incorrect information",
+      "formula": "\u2200x (\u00acQuestionPremiseMatchesFacts(x) \u2192 QuestionLikelyIncorrect(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The question does not claim Supernatural debuted in 2001. A mismatch between a show's debut year and the question's timeframe does not show the question is incorrect.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] The question is likely incorrect or based on incorrect information, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "QuestionLikelyIncorrect(supernatural)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "The question asks whether Supernatural broke a record for seasons among CW shows that debuted in 2001. It does not say the record concerns a show that debuted in 2001, and the \"most seasons of a CW show that debuted in 2001\" wording misreads this."
+    },
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "Supernatural ran 15 seasons, which is more than any other American network scripted show of its era on the CW. This is well-documented evidence for the record, so \"no evidence was found\" is wrong."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "The question does not claim Supernatural debuted in 2001. A mismatch between a show's debut year and the question's timeframe does not show the question is incorrect."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

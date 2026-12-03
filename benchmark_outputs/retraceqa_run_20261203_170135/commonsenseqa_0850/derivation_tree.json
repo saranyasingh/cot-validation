@@ -1,0 +1,279 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks what professors primarily do",
+      "formula": "AsksWhatProfessorsPrimarilyDo(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Option A is an unrelated concept",
+      "formula": "UnrelatedConcept(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Option B is an unrelated concept",
+      "formula": "UnrelatedConcept(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Option D is an unrelated concept",
+      "formula": "UnrelatedConcept(choice_d)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"School students\" (teaching students) is closely related to what professors do, not an unrelated concept.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] Option C is a description of physical appearance",
+      "formula": "PhysicalAppearanceDescription(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] Option E is a verb that is partially correct but not specific enough",
+      "formula": "PartiallyCorrectButNotSpecificEnough(choice_e)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"Teach courses\" is the correct, primary function, not partially correct.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Option E is teach courses",
+      "formula": "ChoiceText(choice_e, teach_courses)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Option B is state facts",
+      "formula": "ChoiceText(choice_b, state_facts)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Option E is among the options most relevant to the profession of a professor",
+      "formula": "MostRelevantToProfession(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] Option B is among the options most relevant to the profession of a professor",
+      "formula": "MostRelevantToProfession(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P3] Option E is more specific to the primary function of a professor",
+      "formula": "MoreSpecificToPrimaryFunction(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P3] Teaching is the core activity of professors",
+      "formula": "CoreActivityOfProfessors(teaching)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] Option A is not directly related to the primary function of a professor",
+      "formula": "NotDirectlyRelatedToPrimaryFunction(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P4] Option B is not directly related to the primary function of a professor",
+      "formula": "NotDirectlyRelatedToPrimaryFunction(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P4] Option C is not directly related to the primary function of a professor",
+      "formula": "NotDirectlyRelatedToPrimaryFunction(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P4] Option D is not directly related to the primary function of a professor",
+      "formula": "NotDirectlyRelatedToPrimaryFunction(choice_d)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"School students\" means to educate students, which is directly related to a professor's function.",
+      "error": true
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P4] Option A is a field of study",
+      "formula": "FieldOfStudy(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-18": {
+      "type": "fact",
+      "gloss": "[P4] Option B is a verb that is too broad",
+      "formula": "TooBroadVerb(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-19": {
+      "type": "fact",
+      "gloss": "[P4] Option C is a physical description",
+      "formula": "PhysicalAppearanceDescription(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-20": {
+      "type": "fact",
+      "gloss": "[P4] Option D is the opposite of what a professor does",
+      "formula": "OppositeOfWhatProfessorDoes(choice_d)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"School students\" means to teach or educate students, which is not the opposite of what a professor does.",
+      "error": true
+    },
+    "FACT-21": {
+      "type": "fact",
+      "gloss": "[P5] Option E (teach courses) accurately describes the primary function of a professor",
+      "formula": "AccuratelyDescribesPrimaryFunction(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] Options not directly related to the primary function of a professor are eliminated",
+      "formula": "\u2200c (NotDirectlyRelatedToPrimaryFunction(c) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] An option that accurately describes the primary function of a professor is the best answer",
+      "formula": "\u2200c (AccuratelyDescribesPrimaryFunction(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Option A is eliminated, from FACT-13 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-13",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Option B is eliminated, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-14",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P4] Option C is eliminated, from FACT-15 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-15",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P4] Option D is eliminated, from FACT-16 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-16",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P5] Option E is the answer, from FACT-21 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "FACT-21",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "\"School students\" (teaching students) is closely related to what professors do, not an unrelated concept."
+    },
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "\"Teach courses\" is the correct, primary function, not partially correct."
+    },
+    {
+      "node": "FACT-16",
+      "stage": "verify",
+      "message": "\"School students\" means to educate students, which is directly related to a professor's function."
+    },
+    {
+      "node": "FACT-20",
+      "stage": "verify",
+      "message": "\"School students\" means to teach or educate students, which is not the opposite of what a professor does."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,39 @@
+## VOCABULARY
+Predicates:
+LowCostOfLiving(x) — x has a relatively low cost of living compared to many Western countries
+AffordableRealEstateMarket(x) — x's real estate market is relatively affordable, with lower prices than many other countries
+SubstantialWealth(x) — x has substantial wealth
+CanAffordProperty(x) — x has the financial means to afford a property
+CanSecureCompetitiveMortgage(x) — x can likely secure a mortgage with a reputable lender at a competitive interest rate
+LowMortgageRates(c) — mortgage interest rates in country c are relatively low
+AffordableMonthlyMortgagePayments(x) — x's monthly mortgage payments are affordable or manageable
+EasierToPurchaseProperty(x, c) — it is easier for x to purchase properties in country c
+Billionaire(x) — x is a billionaire
+CouldOwnPropertyViably(x, c) — owning a property in country c could be a viable or feasible option for x
+Answer(x) — x is the correct answer
+Constants:
+cambodia, the_billionaire, choice_yes
+
+## FACTS
+FACT-1: [P1] Cambodia has a relatively low cost of living compared to many Western countries :: LowCostOfLiving(cambodia)
+FACT-2: [P2] Cambodia's real estate market is relatively affordable, with prices lower than in many other countries :: AffordableRealEstateMarket(cambodia)
+FACT-3: [P3] The billionaire's wealth is likely to be substantial :: SubstantialWealth(the_billionaire)
+FACT-4: [P4] The billionaire can likely secure a mortgage with a reputable lender at a competitive interest rate, considering their high wealth :: CanSecureCompetitiveMortgage(the_billionaire)
+FACT-5: [P5] The interest rates for mortgages in Cambodia are relatively low :: LowMortgageRates(cambodia)
+FACT-6: [P3] The subject of the question is a billionaire :: Billionaire(the_billionaire)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] If a country's real estate market is relatively affordable, it is easier for billionaires to purchase properties there :: ∀x∀c (Billionaire(x) ∧ AffordableRealEstateMarket(c) → EasierToPurchaseProperty(x, c))
+RULE-2: [P3] Anyone with substantial wealth has the financial means to afford a property :: ∀x (SubstantialWealth(x) → CanAffordProperty(x))
+RULE-3: [P5] Relatively low mortgage interest rates keep a billionaire's monthly mortgage payments affordable :: ∀x∀c (Billionaire(x) ∧ LowMortgageRates(c) → AffordableMonthlyMortgagePayments(x))
+RULE-4: [P6] If a billionaire has a low cost of living, an affordable real estate market, and competitive mortgage options in a country, owning property there could be viable :: ∀x∀c (Billionaire(x) ∧ LowCostOfLiving(c) ∧ AffordableRealEstateMarket(c) ∧ CanSecureCompetitiveMortgage(x) → CouldOwnPropertyViably(x, c))
+RULE-5: [P7] If owning a property in Cambodia could be viable for the billionaire, the answer is yes :: ∀x (CouldOwnPropertyViably(x, cambodia) → Answer(choice_yes))
+
+## INFERENCES
+INF-1: [P2] It is easier for the billionaire to purchase properties in Cambodia, from FACT-6, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: EasierToPurchaseProperty(the_billionaire, cambodia)
+INF-2: [P3] The billionaire has the financial means to afford a property, from FACT-3 and RULE-2 by Modus Ponens :: CanAffordProperty(the_billionaire)
+INF-3: [P5] The billionaire's monthly mortgage payments would be affordable, from FACT-6, FACT-5 and RULE-3 by Universal Instantiation and Modus Ponens :: AffordableMonthlyMortgagePayments(the_billionaire)
+INF-4: [P6] Owning a property in Cambodia could be a viable option for the billionaire, from FACT-6, FACT-1, FACT-2, FACT-4 and RULE-4 by Universal Instantiation and Modus Ponens :: CouldOwnPropertyViably(the_billionaire, cambodia)
+INF-5: [P7] The answer is yes, from INF-4 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_yes)

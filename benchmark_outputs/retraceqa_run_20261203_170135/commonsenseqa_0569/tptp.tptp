@@ -1,0 +1,29 @@
+% --- FACTS ---
+fof(fact_1, axiom, question_asks_about_boys_activity_on_ice_in_winter(question)).
+fof(fact_2, axiom, seasonal_and_age_specific_activity(question)).
+fof(fact_3, axiom, is_skiing(choice_a)).
+fof(fact_4, axiom, winter_sport_typically_on_snow_slopes_not_necessarily_ice(choice_a)).
+fof(fact_5, axiom, is_play_hockey(choice_b)).
+fof(fact_6, axiom, common_winter_activity_on_ice(choice_b)).
+fof(fact_7, axiom, is_summer(choice_c)).
+fof(fact_8, axiom, season_not_activity(choice_c)).
+fof(fact_9, axiom, is_knitting(choice_d)).
+fof(fact_10, axiom, hobby_any_season_not_typically_associated_with_ice_or_winter(choice_d)).
+fof(fact_11, axiom, is_warm(choice_e)).
+fof(fact_12, axiom, adjective_describing_temperature_not_activity(choice_e)).
+fof(fact_13, axiom, most_likely_and_relevant_activity(choice_b)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (season_not_activity(X) => eliminated(X))).
+fof(rule_2, axiom, ! [X] : (adjective_describing_temperature_not_activity(X) => eliminated(X))).
+fof(rule_3, axiom, ! [X] : (most_likely_and_relevant_activity(X) => answer(X))).
+
+% --- INFERENCES ---
+% From fact_8, rule_1 by Modus Ponens
+fof(inf_1, axiom, eliminated(choice_c)).
+% From fact_12, rule_2 by Modus Ponens
+fof(inf_2, axiom, eliminated(choice_e)).
+% From fact_13, rule_3 by Modus Ponens
+fof(inf_3, axiom, answer(choice_b)).

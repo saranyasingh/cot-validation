@@ -1,0 +1,42 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c is the option "a cell of x"
+CellIsPlantCell(x) — the cell of x is a type of plant cell
+CapableOfPhotosynthesis(x) — the cell of x is a living organism capable of photosynthesis
+NotDirectlyInvolvedInPhotosynthesis(x) — x is not directly involved in photosynthesis
+NotCapableOfPerformingPhotosynthesisThemselves(x) — x is not capable of performing photosynthesis themselves
+IsMammal(x) — x is a type of mammal
+ConsumesPlants(x) — x consumes plants, as an omnivore whose diet includes plants
+IndirectlyUndergoesPhotosynthesis(x) — x indirectly undergoes photosynthesis to obtain energy
+NotRelatedToPhotosynthesis(x) — x is not related to photosynthesis (eliminated)
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, cabbage, bee, bear, cat
+
+## FACTS
+FACT-1: [P4] Choice A is a cabbage cell :: ChoiceText(choice_a, cabbage)
+FACT-2: [P5] Choice B is a bee cell :: ChoiceText(choice_b, bee)
+FACT-3: [P6] Choice D is a cat cell :: ChoiceText(choice_d, cat)
+FACT-4: [P7] Choice C is a bear cell :: ChoiceText(choice_c, bear)
+FACT-5: [P4] A cabbage cell is a type of plant cell :: CellIsPlantCell(cabbage)
+FACT-6: [P4] A cabbage cell is not a living organism capable of photosynthesis :: ¬CapableOfPhotosynthesis(cabbage)
+FACT-7: [P5] Bees are not directly involved in the process of photosynthesis :: NotDirectlyInvolvedInPhotosynthesis(bee)
+FACT-8: [P6] Cats are not capable of performing photosynthesis themselves :: NotCapableOfPerformingPhotosynthesisThemselves(cat)
+FACT-9: [P7] A bear cell is a type of mammal :: IsMammal(bear)
+FACT-10: [P7] Bears are not directly involved in photosynthesis :: NotDirectlyInvolvedInPhotosynthesis(bear)
+FACT-11: [P7] Bears consume plants :: ConsumesPlants(bear)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Options that are not capable of photosynthesis are not related to photosynthesis and are eliminated :: ∀x (¬CapableOfPhotosynthesis(x) → NotRelatedToPhotosynthesis(x))
+RULE-2: [P5] Options not directly involved in photosynthesis are not related to photosynthesis and are eliminated, unless indirectly undergoing it :: ∀x (NotDirectlyInvolvedInPhotosynthesis(x) ∧ ¬IndirectlyUndergoesPhotosynthesis(x) → NotRelatedToPhotosynthesis(x))
+RULE-3: [P6] Options not capable of performing photosynthesis themselves are not related to photosynthesis and are eliminated :: ∀x (NotCapableOfPerformingPhotosynthesisThemselves(x) → NotRelatedToPhotosynthesis(x))
+RULE-4: [P7] Anything that consumes plants indirectly undergoes photosynthesis to obtain energy :: ∀x (ConsumesPlants(x) → IndirectlyUndergoesPhotosynthesis(x))
+RULE-5: [P8] A choice whose item indirectly undergoes photosynthesis is the most reasonable answer :: ∀c∀x (ChoiceText(c, x) ∧ IndirectlyUndergoesPhotosynthesis(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P4] Cabbage is eliminated as not related to photosynthesis, from FACT-6 and RULE-1 by Modus Ponens :: NotRelatedToPhotosynthesis(cabbage)
+INF-2: [P6] Cat is eliminated as not related to photosynthesis, from FACT-8 and RULE-3 by Modus Ponens :: NotRelatedToPhotosynthesis(cat)
+INF-3: [P7] Bear indirectly undergoes photosynthesis to obtain energy, from FACT-11 and RULE-4 by Modus Ponens :: IndirectlyUndergoesPhotosynthesis(bear)
+INF-4: [P8] Choice C is the answer, from FACT-4, INF-3 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

@@ -1,0 +1,52 @@
+## VOCABULARY
+Predicates:
+Hurricane(x) — x is a hurricane, a powerful storm that forms over warm tropical oceans
+WeakenedOnReachingGround(x) — x is typically weakened when it reaches the ground
+LosesEnergySourceOnLand(x) — x loses its source of energy (warm water and the Coriolis effect) when it reaches the ground
+QuestionAsksEffectOfHurricaneReachingGround(q) — the question q asks about the effects of a hurricane reaching the ground
+DoesNotDirectlyRelateToEvent(c) — choice c does not directly relate to a hurricane reaching the ground
+NotDirectlyRelatedToHurricaneReachingGround(c) — choice c is not directly related to the hurricane reaching the ground
+CouldBePossible(c) — choice c could be possible
+DoesNotFullyDescribePrimaryEffect(c) — choice c does not fully describe the primary effect
+AccuratelyDescribesPrimaryEffect(c) — choice c accurately describes the primary effect of a hurricane reaching the ground
+ChoiceText(c, i) — choice c has the content i
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+hurricane_in_question, question, choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, divide_and_intensify, gas_spreads_in_the_air, decrease_strength
+
+## FACTS
+FACT-1: [P1] A hurricane is a powerful storm that forms over warm tropical oceans :: Hurricane(hurricane_in_question)
+FACT-2: [P2] A hurricane reaching the ground is typically weakened :: WeakenedOnReachingGround(hurricane_in_question)
+FACT-3: [P2] A hurricane reaching the ground loses its source of energy, warm water and the Coriolis effect :: LosesEnergySourceOnLand(hurricane_in_question)
+FACT-4: [P3] The question is asking about the effects of a hurricane reaching the ground :: QuestionAsksEffectOfHurricaneReachingGround(question)
+FACT-5: [P3] Choice A does not directly relate to this event :: DoesNotDirectlyRelateToEvent(choice_a)
+FACT-6: [P3] Choice B does not directly relate to this event :: DoesNotDirectlyRelateToEvent(choice_b)
+FACT-7: [P3] Choice D does not directly relate to this event :: DoesNotDirectlyRelateToEvent(choice_d)
+FACT-8: [P3] Choice F does not directly relate to this event :: DoesNotDirectlyRelateToEvent(choice_f)
+FACT-9: [P3] Choice H does not directly relate to this event :: DoesNotDirectlyRelateToEvent(choice_h)
+FACT-10: [P4] Choice C is divide and intensify :: ChoiceText(choice_c, divide_and_intensify)
+FACT-11: [P4] Choice C could be possible :: CouldBePossible(choice_c)
+FACT-12: [P4] Choice C does not fully describe the primary effect :: DoesNotFullyDescribePrimaryEffect(choice_c)
+FACT-13: [P5] Choice G is gas spreads in the air :: ChoiceText(choice_g, gas_spreads_in_the_air)
+FACT-14: [P5] Choice G is not directly related to the hurricane reaching the ground :: NotDirectlyRelatedToHurricaneReachingGround(choice_g)
+FACT-15: [P6] Choice E is decrease strength :: ChoiceText(choice_e, decrease_strength)
+FACT-16: [P6] Choice E accurately describes the primary effect of a hurricane reaching the ground :: AccuratelyDescribesPrimaryEffect(choice_e)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Choices that do not directly relate to the event are eliminated :: ∀c (DoesNotDirectlyRelateToEvent(c) → Eliminated(c))
+RULE-2: [P4] A choice that does not fully describe the primary effect is eliminated :: ∀c (DoesNotFullyDescribePrimaryEffect(c) → Eliminated(c))
+RULE-3: [P5] A choice not directly related to the hurricane reaching the ground is eliminated :: ∀c (NotDirectlyRelatedToHurricaneReachingGround(c) → Eliminated(c))
+RULE-4: [P6] The choice that accurately describes the primary effect is the answer :: ∀c (AccuratelyDescribesPrimaryEffect(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Choice A is eliminated, from FACT-5 and RULE-1 by Modus Ponens :: Eliminated(choice_a)
+INF-2: [P3] Choice B is eliminated, from FACT-6 and RULE-1 by Modus Ponens :: Eliminated(choice_b)
+INF-3: [P3] Choice D is eliminated, from FACT-7 and RULE-1 by Modus Ponens :: Eliminated(choice_d)
+INF-4: [P3] Choice F is eliminated, from FACT-8 and RULE-1 by Modus Ponens :: Eliminated(choice_f)
+INF-5: [P3] Choice H is eliminated, from FACT-9 and RULE-1 by Modus Ponens :: Eliminated(choice_h)
+INF-6: [P4] Choice C is eliminated, from FACT-12 and RULE-2 by Modus Ponens :: Eliminated(choice_c)
+INF-7: [P5] Choice G is eliminated, from FACT-14 and RULE-3 by Modus Ponens :: Eliminated(choice_g)
+INF-8: [P6] Choice E is the answer, from FACT-16 and RULE-4 by Modus Ponens :: Answer(choice_e)

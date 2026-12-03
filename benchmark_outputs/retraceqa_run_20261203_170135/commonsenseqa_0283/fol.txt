@@ -1,0 +1,46 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c is the option with content x
+PrimarilyUsedForBowling(x) — x is primarily used for bowling, a specific type of ball-throwing game
+TypicalLocationForThrowingBallAtPins(x) — x is the typical location for throwing a ball at pins
+FootballGamesPlayedHere(x) — x is where football games are played
+SoccerPlayedHere(x) — x is where soccer is played
+ContextDoesNotSpecificallySuggestPinsAre(x) — the context of the question does not specifically suggest that the pins are x
+TooBroadNotSpecificallyImplyThrowingBallAtPins(x) — x is too broad and does not specifically imply the context of throwing a ball at pins
+SportsEquipmentSoldHere(x) — x is a place where sports equipment is sold
+NotTypicallyWhereYouThrowBallAtPins(x) — x is not where you would typically throw a ball at pins
+Eliminated(x) — x is eliminated as the location for throwing a ball at pins
+MostLikelyLocationForThrowingBallAtPins(x) — x is the most likely location where you would throw a ball at pins
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, bowling_alley, football_stadium, soccer_field, sporting_event, sporting_goods_store
+
+## FACTS
+FACT-1: [P2] Choice A is a bowling alley :: ChoiceText(choice_a, bowling_alley)
+FACT-2: [P3] Choice B is a football stadium :: ChoiceText(choice_b, football_stadium)
+FACT-3: [P4] Choice C is a soccer field :: ChoiceText(choice_c, soccer_field)
+FACT-4: [P5] Choice D is a sporting event :: ChoiceText(choice_d, sporting_event)
+FACT-5: [P6] Choice E is a sporting goods store :: ChoiceText(choice_e, sporting_goods_store)
+FACT-6: [P2] A bowling alley is primarily used for bowling, a specific type of ball-throwing game :: PrimarilyUsedForBowling(bowling_alley)
+FACT-7: [P2] A bowling alley is not the typical location for throwing a ball at pins :: ¬TypicalLocationForThrowingBallAtPins(bowling_alley)
+FACT-8: [P3] A football stadium is where football games are played :: FootballGamesPlayedHere(football_stadium)
+FACT-9: [P3] A football stadium is not where one would typically throw a ball at pins :: NotTypicallyWhereYouThrowBallAtPins(football_stadium)
+FACT-10: [P4] A soccer field is where soccer is played :: SoccerPlayedHere(soccer_field)
+FACT-11: [P4] The context of the question doesn't specifically suggest that the pins are soccer fields :: ContextDoesNotSpecificallySuggestPinsAre(soccer_field)
+FACT-12: [P5] A sporting event is too broad and doesn't specifically imply the context of throwing a ball at pins :: TooBroadNotSpecificallyImplyThrowingBallAtPins(sporting_event)
+FACT-13: [P6] A sporting goods store is a place where sports equipment is sold :: SportsEquipmentSoldHere(sporting_goods_store)
+FACT-14: [P6] A sporting goods store is not where you would typically throw a ball at pins :: NotTypicallyWhereYouThrowBallAtPins(sporting_goods_store)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is not where one would typically throw a ball at pins is eliminated :: ∀x (NotTypicallyWhereYouThrowBallAtPins(x) → Eliminated(x))
+RULE-2: [P4] Anything where the context does not specifically suggest the pins are that thing is eliminated :: ∀x (ContextDoesNotSpecificallySuggestPinsAre(x) → Eliminated(x))
+RULE-3: [P5] Anything too broad that does not specifically imply throwing a ball at pins is eliminated :: ∀x (TooBroadNotSpecificallyImplyThrowingBallAtPins(x) → Eliminated(x))
+RULE-4: [P7] The most likely location is the answer choice with that content :: ∀c∀x (ChoiceText(c, x) ∧ MostLikelyLocationForThrowingBallAtPins(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] A football stadium is eliminated, from FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(football_stadium)
+INF-2: [P4] A soccer field is eliminated, from FACT-11 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(soccer_field)
+INF-3: [P5] A sporting event is eliminated, from FACT-12 and RULE-3 by Universal Instantiation and Modus Ponens :: Eliminated(sporting_event)
+INF-4: [P6] A sporting goods store is eliminated, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(sporting_goods_store)

@@ -1,0 +1,35 @@
+## VOCABULARY
+Predicates:
+AsksWhetherKitchenContains(x, y) — the question asks whether the kitchen x contains the ingredient y
+FastFoodChain(x) — x is a fast-food chain
+ServesMexicanInspiredFood(x) — x primarily serves Mexican-inspired food
+NotTypicalIngredientInMostMenuItems(x, y) — x is not a typical ingredient in most menu items of y
+ServesDessert(x, y) — x serves the dessert item y
+LabeledAsDessertItem(x) — x is specifically labeled as a dessert item
+NotStandardIngredientInMostMenuItems(x, y) — x is not a standard ingredient in most menu items of y
+UnlikelyInKitchenForGeneralMenuPrep(x, y) — x is unlikely to be found in the kitchen of y for general menu preparation
+NotTypicallyContainedForGeneralUse(x, y) — the kitchen of y does not typically contain x for general use in preparing menu items
+AnswerNo() — the final answer is No
+Constants:
+taco_bell, cinnamon, cinnamon_twists
+
+## FACTS
+FACT-1: [P1] The question asks if the Taco Bell kitchen contains cinnamon :: AsksWhetherKitchenContains(taco_bell, cinnamon)
+FACT-2: [P2] Taco Bell is a fast-food chain :: FastFoodChain(taco_bell)
+FACT-3: [P2] Taco Bell primarily serves Mexican-inspired food :: ServesMexicanInspiredFood(taco_bell)
+FACT-4: [P3] Cinnamon is not a typical ingredient in most Taco Bell menu items :: NotTypicalIngredientInMostMenuItems(cinnamon, taco_bell)
+FACT-5: [P3] Taco Bell serves desserts like Cinnamon Twists :: ServesDessert(taco_bell, cinnamon_twists)
+FACT-6: [P3] Cinnamon Twists are specifically labeled as a dessert item :: LabeledAsDessertItem(cinnamon_twists)
+FACT-7: [P4] Cinnamon is not a standard ingredient in most Taco Bell menu items :: NotStandardIngredientInMostMenuItems(cinnamon, taco_bell)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] If an ingredient is not a standard ingredient in most of a chain's menu items, it is unlikely to be found in that chain's kitchen for general menu preparation :: ∀x∀y (NotStandardIngredientInMostMenuItems(x, y) → UnlikelyInKitchenForGeneralMenuPrep(x, y))
+RULE-2: [P5] If an ingredient is unlikely to be found in a chain's kitchen for general menu preparation, then the kitchen does not typically contain it for general use in preparing menu items :: ∀x∀y (UnlikelyInKitchenForGeneralMenuPrep(x, y) → NotTypicallyContainedForGeneralUse(x, y))
+RULE-3: [P6] If the question asks whether a kitchen contains an ingredient and the kitchen does not typically contain it for general use, the answer is No :: ∀x∀y (AsksWhetherKitchenContains(y, x) ∧ NotTypicallyContainedForGeneralUse(x, y) → AnswerNo())
+
+## INFERENCES
+INF-1: [P4] Cinnamon is unlikely to be found in the Taco Bell kitchen for general menu preparation, from FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: UnlikelyInKitchenForGeneralMenuPrep(cinnamon, taco_bell)
+INF-2: [P5] The Taco Bell kitchen does not typically contain cinnamon for general use in preparing menu items, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: NotTypicallyContainedForGeneralUse(cinnamon, taco_bell)
+INF-3: [P6] The final answer is No, from FACT-1, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens :: AnswerNo()

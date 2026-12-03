@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+KnownForWhiteWinterFur(x) — x is known for its white winter fur
+HasLargeFluffyTail(x) — x has a large fluffy tail
+LivesInArcticRegions(x) — x lives in Arctic regions
+ChoiceText(c, x) — choice c has the text x
+MatchesArcticFox(c) — choice c matches an arctic fox
+Answer(c) — c is the correct choice
+Constants:
+arctic_fox, snow_fox, choice_b
+
+## FACTS
+FACT-1: [P1] An arctic fox is known for its white winter fur :: KnownForWhiteWinterFur(arctic_fox)
+FACT-2: [P1] An arctic fox has a large fluffy tail :: HasLargeFluffyTail(arctic_fox)
+FACT-3: [P1] An arctic fox lives in Arctic regions :: LivesInArcticRegions(arctic_fox)
+FACT-4: [P1] Option B is snow fox :: ChoiceText(choice_b, snow_fox)
+FACT-5: [P1] Among the options, B (snow fox) matches :: MatchesArcticFox(choice_b)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] The matching option is the answer :: ∀c (MatchesArcticFox(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] The answer is B, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

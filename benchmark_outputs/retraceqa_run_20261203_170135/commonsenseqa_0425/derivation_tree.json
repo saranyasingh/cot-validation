@@ -1,0 +1,220 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The activity referred to by \"after a bit of gambling\" is related to gaming or wagering",
+      "formula": "RelatedToGamingOrWagering(activity_after_gambling)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Casinos are places where people typically engage in gambling",
+      "formula": "PlaceWhereGamblingTypicallyHappens(casino)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice A is bottle",
+      "formula": "ChoiceText(choice_a, bottle)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Choice B is grocery store",
+      "formula": "ChoiceText(choice_b, grocery_store)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Choice D is spaceship",
+      "formula": "ChoiceText(choice_d, spaceship)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Choice E is hockey game",
+      "formula": "ChoiceText(choice_e, hockey_game)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Bottle is an object, not a location",
+      "formula": "IsObjectNotLocation(bottle)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Grocery store is not typically associated with gambling",
+      "formula": "NotTypicallyAssociatedWithGambling(grocery_store)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Spaceship is an unlikely location for gambling, as it's not a common or practical setting",
+      "formula": "UnlikelyLocationForGambling(spaceship)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] Hockey game could be a place where people gamble, but it's not as directly associated with the activity as some other options",
+      "formula": "NotAsDirectlyAssociatedWithGambling(hockey_game)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is casino",
+      "formula": "ChoiceText(choice_c, casino)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] Casinos are well known for offering a variety of games of chance",
+      "formula": "OffersGamesOfChance(casino)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] Based on the association with gaming and wagering, casino (C) is the most logical choice",
+      "formula": "MostLogicalChoice(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is an object, not a location, is eliminated",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 IsObjectNotLocation(i) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] Anything not typically associated with gambling is eliminated",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 NotTypicallyAssociatedWithGambling(i) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is an unlikely location for gambling is eliminated",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 UnlikelyLocationForGambling(i) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P3] Anything not as directly associated with gambling as other options is eliminated",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 NotAsDirectlyAssociatedWithGambling(i) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P4] The most logical choice is the answer",
+      "formula": "\u2200c (MostLogicalChoice(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice A (bottle) is eliminated, from FACT-3, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-3",
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Choice B (grocery store) is eliminated, from FACT-4, FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-4",
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] Choice D (spaceship) is eliminated, from FACT-5, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-5",
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P3] Choice E (hockey game) is eliminated, from FACT-6, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-6",
+        "FACT-10",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P4] Choice C (casino) is the answer, from FACT-13 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-13",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [],
+  "error_stages": []
+}

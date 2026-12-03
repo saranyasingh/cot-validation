@@ -1,0 +1,117 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks about the earliest ancestors of a jawless fish that is parasitic",
+      "formula": "QuestionAsksEarliestAncestorsOfParasiticJawlessFish(parasitic_jawless_fish)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Jawless fish are known to have evolved from jawed fish",
+      "formula": "EvolvedFromJawedFish(jawless_fish)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Jawless fish did not evolve from jawed fish. Jawed fish evolved from jawless ancestors.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] The earliest jawed fish were the earliest vertebrates",
+      "formula": "EarliestJawedFishAreEarliestVertebrates(jawed_fish)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The earliest vertebrates were jawless fish. Jawed fish came later.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P5] Vertebrates are animals with backbones",
+      "formula": "VertebratesAreAnimalsWithBackbones(vertebrates)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P7] The earliest known vertebrates are the fish that have evolved from jawless fish",
+      "formula": "EarliestKnownVertebratesEvolvedFromJawlessFish(vertebrates)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P9] Choice G is vertebrates",
+      "formula": "ChoiceText(choice_g, vertebrates)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P8] If the question asks about the earliest ancestors of a parasitic jawless fish, and the earliest jawed fish were the earliest vertebrates, then the earliest ancestors of that fish would be the earliest vertebrates",
+      "formula": "\u2200x\u2200y (QuestionAsksEarliestAncestorsOfParasiticJawlessFish(x) \u2227 EarliestJawedFishAreEarliestVertebrates(y) \u2192 EarliestAncestorsAreEarliestVertebrates(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "It relies on the false premise that the earliest jawed fish were the earliest vertebrates. The earliest vertebrates were jawless.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P9] If the earliest ancestors of x would be the earliest vertebrates, and choice c is vertebrates, then c is the answer",
+      "formula": "\u2200x\u2200c (EarliestAncestorsAreEarliestVertebrates(x) \u2227 ChoiceText(c, vertebrates) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P8] The earliest ancestors of a jawless fish that is parasitic would be the earliest vertebrates, from FACT-1, FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "EarliestAncestorsAreEarliestVertebrates(parasitic_jawless_fish)",
+      "premises": [
+        "FACT-1",
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P9] The answer is choice G, from INF-1, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_g)",
+      "premises": [
+        "INF-1",
+        "FACT-6",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "Jawless fish did not evolve from jawed fish. Jawed fish evolved from jawless ancestors."
+    },
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "The earliest vertebrates were jawless fish. Jawed fish came later."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "It relies on the false premise that the earliest jawed fish were the earliest vertebrates. The earliest vertebrates were jawless."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

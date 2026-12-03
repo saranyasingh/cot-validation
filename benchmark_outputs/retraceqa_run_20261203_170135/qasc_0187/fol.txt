@@ -1,0 +1,59 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+DoesNotDirectlyImpactOceanNavigation(x) — x doesn't directly impact ocean navigation
+NotMostDirectOrSignificantFactor(x) — x is not the most direct or significant factor affecting ocean navigation
+NotSpecificConditionOrEvent(x) — x is not a specific condition or event that affects ocean navigation
+NotDirectlyRelatedToNavigationDifficulty(x) — x is not directly related to the difficulty of navigation
+NotImpactingOpenOceanNavigation(x) — x doesn't directly impact navigation in the open ocean
+NotMostSignificantFactorInGeneralOceanNavigation(x) — x is not the most significant factor in general ocean navigation
+NotOverLandByDefinition(x) — navigating the ocean is, by definition, not x
+CanMakeNavigationMoreDifficult(x) — x can indeed make navigation more difficult
+DirectlyImpactsDifficultyOfOceanNavigation(x) — x directly impacts the difficulty of navigation in the ocean
+MostRelevant(x) — x is the most relevant answer based on the analysis
+Eliminated(x) — x is eliminated
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, lunar_eclipses, cold_environment, differences_in_speed, rapid_changes_occur, plate_tectonics, beach_erosion, magnetic_storms, being_over_land
+
+## FACTS
+FACT-1: [P1] Choice A is lunar eclipses :: ChoiceText(choice_a, lunar_eclipses)
+FACT-2: [P2] Choice B is a cold environment :: ChoiceText(choice_b, cold_environment)
+FACT-3: [P3] Choice C is differences in speed :: ChoiceText(choice_c, differences_in_speed)
+FACT-4: [P4] Choice D is rapid changes occur :: ChoiceText(choice_d, rapid_changes_occur)
+FACT-5: [P5] Choice E is plate tectonics :: ChoiceText(choice_e, plate_tectonics)
+FACT-6: [P6] Choice F is beach erosion :: ChoiceText(choice_f, beach_erosion)
+FACT-7: [P7] Choice G is magnetic storms :: ChoiceText(choice_g, magnetic_storms)
+FACT-8: [P8] Choice H is being over land :: ChoiceText(choice_h, being_over_land)
+FACT-9: [P1] Lunar eclipses don't directly impact ocean navigation :: DoesNotDirectlyImpactOceanNavigation(lunar_eclipses)
+FACT-10: [P2] A cold environment is not the most direct or significant factor affecting navigation in the ocean :: NotMostDirectOrSignificantFactor(cold_environment)
+FACT-11: [P3] Differences in speed is not a specific condition or event that affects ocean navigation :: NotSpecificConditionOrEvent(differences_in_speed)
+FACT-12: [P4] Rapid changes in the ocean environment can indeed make navigation more difficult :: CanMakeNavigationMoreDifficult(rapid_changes_occur)
+FACT-13: [P5] Plate tectonics is not directly related to the difficulty of navigation :: NotDirectlyRelatedToNavigationDifficulty(plate_tectonics)
+FACT-14: [P6] Beach erosion doesn't directly impact navigation in the open ocean :: NotImpactingOpenOceanNavigation(beach_erosion)
+FACT-15: [P7] Magnetic storms are not the most significant factor in general ocean navigation :: NotMostSignificantFactorInGeneralOceanNavigation(magnetic_storms)
+FACT-16: [P8] Navigating the ocean is, by definition, not over land :: NotOverLandByDefinition(being_over_land)
+FACT-17: [P9] Rapid changes occur directly impacts the difficulty of navigation in the ocean :: DirectlyImpactsDifficultyOfOceanNavigation(rapid_changes_occur)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Anything that doesn't directly impact ocean navigation is eliminated :: ∀x (DoesNotDirectlyImpactOceanNavigation(x) → Eliminated(x))
+RULE-2: [P2] Anything not the most direct or significant factor affecting ocean navigation is eliminated :: ∀x (NotMostDirectOrSignificantFactor(x) → Eliminated(x))
+RULE-3: [P3] Anything that is not a specific condition or event affecting ocean navigation is eliminated :: ∀x (NotSpecificConditionOrEvent(x) → Eliminated(x))
+RULE-4: [P5] Anything not directly related to the difficulty of navigation is eliminated :: ∀x (NotDirectlyRelatedToNavigationDifficulty(x) → Eliminated(x))
+RULE-5: [P6] Anything that doesn't directly impact navigation in the open ocean is eliminated :: ∀x (NotImpactingOpenOceanNavigation(x) → Eliminated(x))
+RULE-6: [P7] Anything not the most significant factor in general ocean navigation is eliminated :: ∀x (NotMostSignificantFactorInGeneralOceanNavigation(x) → Eliminated(x))
+RULE-7: [P8] Anything that ocean navigation is by definition not is eliminated :: ∀x (NotOverLandByDefinition(x) → Eliminated(x))
+RULE-8: [P9] Something that directly impacts the difficulty of navigation in the ocean is the most relevant answer :: ∀x (DirectlyImpactsDifficultyOfOceanNavigation(x) → MostRelevant(x))
+RULE-9: [P9] A choice whose content is the most relevant is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostRelevant(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] Lunar eclipses are eliminated, from FACT-9 and RULE-1 by Modus Ponens :: Eliminated(lunar_eclipses)
+INF-2: [P2] A cold environment is eliminated, from FACT-10 and RULE-2 by Modus Ponens :: Eliminated(cold_environment)
+INF-3: [P3] Differences in speed is eliminated, from FACT-11 and RULE-3 by Modus Ponens :: Eliminated(differences_in_speed)
+INF-4: [P5] Plate tectonics is eliminated, from FACT-13 and RULE-4 by Modus Ponens :: Eliminated(plate_tectonics)
+INF-5: [P6] Beach erosion is eliminated, from FACT-14 and RULE-5 by Modus Ponens :: Eliminated(beach_erosion)
+INF-6: [P7] Magnetic storms are eliminated, from FACT-15 and RULE-6 by Modus Ponens :: Eliminated(magnetic_storms)
+INF-7: [P8] Being over land is eliminated, from FACT-16 and RULE-7 by Modus Ponens :: Eliminated(being_over_land)
+INF-8: [P9] Rapid changes occur is the most relevant answer, from FACT-17 and RULE-8 by Modus Ponens :: MostRelevant(rapid_changes_occur)
+INF-9: [P9] Choice D is the answer, from FACT-4, INF-8 and RULE-9 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

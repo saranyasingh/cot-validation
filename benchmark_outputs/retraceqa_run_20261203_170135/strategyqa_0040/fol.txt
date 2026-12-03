@@ -1,0 +1,39 @@
+## VOCABULARY
+Predicates:
+OlympicAthlete(x) — x is an Olympic athlete
+RunsMile(x) — x runs a mile (the activity the question asks about)
+ModerateToHighIntensity(x) — activity x is moderate to high intensity and can be physically demanding
+HighFitnessAndEndurance(x) — x has a high level of physical fitness and endurance
+HighCardioEnduranceAndStrength(x) — x has a high level of cardiovascular endurance and muscular strength
+MileRelativelyShortFor(x) — running a mile is a relatively short distance for x
+CanMaintainHighExertionOverMile(x) — x should be able to maintain a high level of exertion over the course of a mile
+TrainedToRecoverQuickly(x) — x is trained to recover quickly from intense physical activity
+ShouldRecoverFromMileWithoutExcessiveFatigue(x) — x should be able to recover from a mile run without excessive fatigue
+ShouldNotBeSignificantlyTiredAfterMile(x) — x should not be significantly tired after running a mile
+Constants:
+athlete, mile_run
+
+## FACTS
+FACT-1: [P1] The question mentions an Olympic athlete :: OlympicAthlete(athlete)
+FACT-2: [P2] The question asks about running a mile :: RunsMile(athlete)
+FACT-3: [P2] Running a mile is a moderate to high-intensity activity that can be physically demanding :: ModerateToHighIntensity(mile_run)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] An Olympic athlete implies a high level of physical fitness and endurance :: ∀x (OlympicAthlete(x) → HighFitnessAndEndurance(x))
+RULE-2: [P3] Olympic athletes have a high level of cardiovascular endurance and muscular strength :: ∀x (OlympicAthlete(x) → HighCardioEnduranceAndStrength(x))
+RULE-3: [P4] For an Olympic athlete, a mile is a relatively short distance :: ∀x (OlympicAthlete(x) → MileRelativelyShortFor(x))
+RULE-4: [P5] Given their training and experience, Olympic athletes should be able to maintain a high level of exertion over a mile :: ∀x (OlympicAthlete(x) → CanMaintainHighExertionOverMile(x))
+RULE-5: [P6] Olympic athletes are trained to recover quickly from intense physical activity :: ∀x (OlympicAthlete(x) → TrainedToRecoverQuickly(x))
+RULE-6: [P6] Being trained to recover quickly suggests one should be able to recover from a mile run without excessive fatigue :: ∀x (TrainedToRecoverQuickly(x) → ShouldRecoverFromMileWithoutExcessiveFatigue(x))
+RULE-7: [P7] Being able to recover from a mile run without excessive fatigue means one should not be significantly tired after running a mile :: ∀x (ShouldRecoverFromMileWithoutExcessiveFatigue(x) → ShouldNotBeSignificantlyTiredAfterMile(x))
+
+## INFERENCES
+INF-1: [P1] The athlete has a high level of physical fitness and endurance, from FACT-1 and RULE-1 by Modus Ponens :: HighFitnessAndEndurance(athlete)
+INF-2: [P3] The athlete has a high level of cardiovascular endurance and muscular strength, from FACT-1 and RULE-2 by Modus Ponens :: HighCardioEnduranceAndStrength(athlete)
+INF-3: [P4] A mile is a relatively short distance for the athlete, from FACT-1 and RULE-3 by Modus Ponens :: MileRelativelyShortFor(athlete)
+INF-4: [P5] The athlete should be able to maintain a high level of exertion over a mile, from FACT-1 and RULE-4 by Modus Ponens :: CanMaintainHighExertionOverMile(athlete)
+INF-5: [P6] The athlete is trained to recover quickly, from FACT-1 and RULE-5 by Modus Ponens :: TrainedToRecoverQuickly(athlete)
+INF-6: [P6] The athlete should be able to recover from a mile run without excessive fatigue, from INF-5 and RULE-6 by Modus Ponens :: ShouldRecoverFromMileWithoutExcessiveFatigue(athlete)
+INF-7: [P7] The Olympic athlete should not be significantly tired after running a mile, from INF-6 and RULE-7 by Modus Ponens :: ShouldNotBeSignificantlyTiredAfterMile(athlete)

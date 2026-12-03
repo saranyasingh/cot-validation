@@ -1,0 +1,46 @@
+## VOCABULARY
+Predicates:
+HelpsPlantsGrow(x) — x is a substance that helps plants grow
+CommonBeneficialForPlantGrowth(x) — x is a common substance known to be beneficial for plant growth
+IsAmmoniumIon(x) — x is an ammonium ion
+IsFormOfNitrogen(x) — x is a form of nitrogen, an essential nutrient for plants
+NotASubstance(x) — x is not a substance
+LikelyTypoOrIncorrectChoice(x) — x is likely a typo or an incorrect choice
+NotKnownChemicalFormula(x) — x is not a known chemical formula
+IsCarbonDioxide(x) — x is carbon dioxide
+CrucialForRespirationAndPhotosynthesis(x) — x is crucial for plant respiration and photosynthesis
+IsWater(x) — x is water
+EssentialForHydrationAndNutrientTransport(x) — x is essential for plant hydration and nutrient transport
+DirectlyInvolvedInPlantGrowthProcesses(x) — x is directly involved in plant growth processes
+OnlyOneDirectlyInvolved(x) — x is the only one among the choices directly involved in plant growth processes
+ChoiceText(c, x) — choice c has the content x
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, c4h4, co2, h2o, nh4
+
+## FACTS
+FACT-1: [P1] The question is asking for a substance that helps plants grow :: HelpsPlantsGrow(co2) ∨ HelpsPlantsGrow(c4h4) ∨ HelpsPlantsGrow(h2o) ∨ HelpsPlantsGrow(nh4)
+FACT-2: [P2] C4H4 is a common substance known to be beneficial for plant growth :: CommonBeneficialForPlantGrowth(c4h4)
+FACT-3: [P2] CO2 is a common substance known to be beneficial for plant growth :: CommonBeneficialForPlantGrowth(co2)
+FACT-4: [P2] H2O is a common substance known to be beneficial for plant growth :: CommonBeneficialForPlantGrowth(h2o)
+FACT-5: [P3] NH4 is an ammonium ion :: IsAmmoniumIon(nh4)
+FACT-6: [P3] NH4 is not a substance :: NotASubstance(nh4)
+FACT-7: [P3] NH4 is a form of nitrogen, an essential nutrient for plants :: IsFormOfNitrogen(nh4)
+FACT-8: [P4] C4H4 is likely a typo or an incorrect choice :: LikelyTypoOrIncorrectChoice(c4h4)
+FACT-9: [P4] C4H4 is not a known chemical formula :: NotKnownChemicalFormula(c4h4)
+FACT-10: [P5] CO2 is carbon dioxide :: IsCarbonDioxide(co2)
+FACT-11: [P5] CO2 is crucial for plant respiration and photosynthesis :: CrucialForRespirationAndPhotosynthesis(co2)
+FACT-12: [P6] H2O is water :: IsWater(h2o)
+FACT-13: [P6] H2O is essential for plant hydration and nutrient transport :: EssentialForHydrationAndNutrientTransport(h2o)
+FACT-14: [P7] Among these choices, CO2 is the only one directly involved in plant growth processes :: OnlyOneDirectlyInvolved(co2)
+FACT-15: [P8] Choice C is CO2 :: ChoiceText(choice_c, co2)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P7] If x is the only one among the choices directly involved in plant growth processes, then x is directly involved in plant growth processes :: ∀x (OnlyOneDirectlyInvolved(x) → DirectlyInvolvedInPlantGrowthProcesses(x))
+RULE-2: [P8] If a choice's content is directly involved in plant growth processes, that choice is the answer :: ∀c∀x (ChoiceText(c, x) ∧ DirectlyInvolvedInPlantGrowthProcesses(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P7] CO2 is directly involved in plant growth processes, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens :: DirectlyInvolvedInPlantGrowthProcesses(co2)
+INF-2: [P8] Choice C is the answer, from FACT-15, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

@@ -1,0 +1,257 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] Choice A is living room",
+      "formula": "ChoiceText(choice_a, living_room)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Choice B is parlor",
+      "formula": "ChoiceText(choice_b, parlor)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is music hall",
+      "formula": "ChoiceText(choice_c, music_hall)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P5] Choice D is music room",
+      "formula": "ChoiceText(choice_d, music_room)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P6] Choice E is museum",
+      "formula": "ChoiceText(choice_e, museum)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] A living room, while possible, might not be the most convenient or suitable place for a teacher to keep a musical instrument",
+      "formula": "MightNotBeConvenientOrSuitableForTeacherToKeepInstrument(living_room)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] A parlor might not be the most ideal place for a teacher to keep her clavichord",
+      "formula": "MightNotBeIdealForTeacherToKeepClavichord(parlor)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] A music hall is not a typical place for a teacher to store her personal musical instrument",
+      "formula": "NotTypicalPlaceForTeacherToStorePersonalInstrument(music_hall)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] A music room seems like the most suitable place for a teacher to keep her clavichord",
+      "formula": "MostSuitablePlaceForTeacherToKeepClavichord(music_room)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P6] A teacher wouldn't usually keep her personal musical instrument in a museum",
+      "formula": "TeacherWouldNotUsuallyKeepPersonalInstrumentIn(museum)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] A place that might not be the most convenient or suitable for a teacher to keep a musical instrument is not the most suitable place",
+      "formula": "\u2200x (MightNotBeConvenientOrSuitableForTeacherToKeepInstrument(x) \u2192 NotMostSuitablePlace(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] A place that might not be the most ideal for a teacher to keep her clavichord is not the most suitable place",
+      "formula": "\u2200x (MightNotBeIdealForTeacherToKeepClavichord(x) \u2192 NotMostSuitablePlace(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P4] A place that is not a typical place for a teacher to store her personal instrument is not the most suitable place",
+      "formula": "\u2200x (NotTypicalPlaceForTeacherToStorePersonalInstrument(x) \u2192 NotMostSuitablePlace(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P6] A place where a teacher wouldn't usually keep her personal instrument is not the most suitable place",
+      "formula": "\u2200x (TeacherWouldNotUsuallyKeepPersonalInstrumentIn(x) \u2192 NotMostSuitablePlace(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P2] A choice whose content is not the most suitable place is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotMostSuitablePlace(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P5] A choice whose content is the most suitable place for a teacher to keep her clavichord is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostSuitablePlaceForTeacherToKeepClavichord(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] The living room is not the most suitable place, from FACT-6 and RULE-1 by Modus Ponens",
+      "formula": "NotMostSuitablePlace(living_room)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] Choice A is eliminated, from FACT-1, INF-1 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-1",
+        "INF-1",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] The parlor is not the most suitable place, from FACT-7 and RULE-2 by Modus Ponens",
+      "formula": "NotMostSuitablePlace(parlor)",
+      "premises": [
+        "FACT-7",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P3] Choice B is eliminated, from FACT-2, INF-3 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-2",
+        "INF-3",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P4] The music hall is not the most suitable place, from FACT-8 and RULE-3 by Modus Ponens",
+      "formula": "NotMostSuitablePlace(music_hall)",
+      "premises": [
+        "FACT-8",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P4] Choice C is eliminated, from FACT-3, INF-5 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-3",
+        "INF-5",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P6] The museum is not the most suitable place, from FACT-10 and RULE-4 by Modus Ponens",
+      "formula": "NotMostSuitablePlace(museum)",
+      "premises": [
+        "FACT-10",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P6] Choice E is eliminated, from FACT-5, INF-7 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-5",
+        "INF-7",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-9": {
+      "type": "inference",
+      "gloss": "[P7] The answer is choice D, from FACT-4, FACT-9 and RULE-6 by Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-4",
+        "FACT-9",
+        "RULE-6"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-9",
+  "errors": [],
+  "error_stages": []
+}

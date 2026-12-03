@@ -1,0 +1,52 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x (the option text)
+EyesPrimarilyDesignedToSeeAndPerceiveLight() — eyes are primarily designed to see objects and perceive light
+EyesNotDesignedToDetectOtherSenses() — eyes are not designed to detect other senses such as smell, taste, or sound
+CouldBeUseOfEyesButNotPrimaryFunction(x) — x could be a use of eyes but is not their primary function
+RelatedToTasteNotVision(x) — x is related to taste, not vision
+RelatedToSoundNotVision(x) — x is related to sound, not vision
+DirectlyRelatedToVision(x) — x is directly related to vision (as the reasoning claims)
+EyesDetectLightIncludingVisibleOdors() — eyes are designed to detect light, which includes various odors that are visible to our eyes
+NotPrimaryFunctionOfEyes(x) — x is not the primary function of eyes
+NotRelatedToVision(x) — x is not related to vision
+Eliminated(x) — choice x is eliminated
+MostAccurateStatementAboutEyes(x) — x is the most accurate statement about what eyes allow humans to do
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, detect_traffic_light_change, detect_sour_flavors_in_candy, hear_music_at_concerts, detect_acrid_odors_in_air
+
+## FACTS
+FACT-1: [P2] Eyes are visual organs that allow us to see objects and perceive light :: EyesPrimarilyDesignedToSeeAndPerceiveLight()
+FACT-2: [P2] Eyes are not designed to detect other senses such as smell, taste, or sound :: EyesNotDesignedToDetectOtherSenses()
+FACT-3: [P4] Choice A is "To detect when a traffic light changes" :: ChoiceText(choice_a, detect_traffic_light_change)
+FACT-4: [P4] Detecting when a traffic light changes could be a use of eyes but is not their primary function :: CouldBeUseOfEyesButNotPrimaryFunction(detect_traffic_light_change)
+FACT-5: [P5] Choice B is "To detect sour flavors in candy" :: ChoiceText(choice_b, detect_sour_flavors_in_candy)
+FACT-6: [P5] Detecting sour flavors in candy is related to taste, not vision :: RelatedToTasteNotVision(detect_sour_flavors_in_candy)
+FACT-7: [P6] Choice C is "To hear music at concerts" :: ChoiceText(choice_c, hear_music_at_concerts)
+FACT-8: [P6] Hearing music at concerts is related to sound, not vision :: RelatedToSoundNotVision(hear_music_at_concerts)
+FACT-9: [P7] Choice D is "To detect acrid odors in the air" :: ChoiceText(choice_d, detect_acrid_odors_in_air)
+FACT-10: [P7] Detecting acrid odors in the air is directly related to vision :: DirectlyRelatedToVision(detect_acrid_odors_in_air)
+FACT-11: [P7] Our eyes are designed to detect light, which includes various odors that are visible to our eyes :: EyesDetectLightIncludingVisibleOdors()
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] Anything that is not the primary function of eyes is eliminated :: ∀x (NotPrimaryFunctionOfEyes(x) → Eliminated(x))
+RULE-2: [P4] A use of eyes that could be a use but is not their primary function is not the primary function of eyes :: ∀x (CouldBeUseOfEyesButNotPrimaryFunction(x) → NotPrimaryFunctionOfEyes(x))
+RULE-3: [P5] Anything related to taste, not vision, is not related to vision :: ∀x (RelatedToTasteNotVision(x) → NotRelatedToVision(x))
+RULE-4: [P6] Anything related to sound, not vision, is not related to vision :: ∀x (RelatedToSoundNotVision(x) → NotRelatedToVision(x))
+RULE-5: [P5] Anything not related to vision is eliminated :: ∀x (NotRelatedToVision(x) → Eliminated(x))
+RULE-6: [P7] Anything directly related to vision is the most accurate statement about what eyes allow humans to do :: ∀x (DirectlyRelatedToVision(x) → MostAccurateStatementAboutEyes(x))
+RULE-7: [P8] A choice whose content is the most accurate statement about what eyes allow is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostAccurateStatementAboutEyes(x) → Answer(c))
+RULE-8: [P4] A choice whose content is eliminated is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ Eliminated(x) → Eliminated(c))
+
+## INFERENCES
+INF-1: [P4] Detecting a traffic light change is not the primary function of eyes, from FACT-4 and RULE-2 by Modus Ponens :: NotPrimaryFunctionOfEyes(detect_traffic_light_change)
+INF-2: [P4] Detecting a traffic light change is eliminated, from INF-1 and RULE-1 by Modus Ponens :: Eliminated(detect_traffic_light_change)
+INF-3: [P5] Detecting sour flavors in candy is not related to vision, from FACT-6 and RULE-3 by Modus Ponens :: NotRelatedToVision(detect_sour_flavors_in_candy)
+INF-4: [P5] Detecting sour flavors in candy is eliminated, from INF-3 and RULE-5 by Modus Ponens :: Eliminated(detect_sour_flavors_in_candy)
+INF-5: [P6] Hearing music at concerts is not related to vision, from FACT-8 and RULE-4 by Modus Ponens :: NotRelatedToVision(hear_music_at_concerts)
+INF-6: [P6] Hearing music at concerts is eliminated, from INF-5 and RULE-5 by Modus Ponens :: Eliminated(hear_music_at_concerts)
+INF-7: [P7] Detecting acrid odors in the air is the most accurate statement about what eyes allow humans to do, from FACT-10 and RULE-6 by Modus Ponens :: MostAccurateStatementAboutEyes(detect_acrid_odors_in_air)
+INF-8: [P8] Choice D is the answer, from FACT-9, INF-7 and RULE-7 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

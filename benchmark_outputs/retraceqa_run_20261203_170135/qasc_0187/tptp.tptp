@@ -1,0 +1,51 @@
+% --- FACTS ---
+fof(fact_1, axiom, choice_text(choice_a, lunar_eclipses)).
+fof(fact_2, axiom, choice_text(choice_b, cold_environment)).
+fof(fact_3, axiom, choice_text(choice_c, differences_in_speed)).
+fof(fact_4, axiom, choice_text(choice_d, rapid_changes_occur)).
+fof(fact_5, axiom, choice_text(choice_e, plate_tectonics)).
+fof(fact_6, axiom, choice_text(choice_f, beach_erosion)).
+fof(fact_7, axiom, choice_text(choice_g, magnetic_storms)).
+fof(fact_8, axiom, choice_text(choice_h, being_over_land)).
+fof(fact_9, axiom, does_not_directly_impact_ocean_navigation(lunar_eclipses)).
+fof(fact_10, axiom, not_most_direct_or_significant_factor(cold_environment)).
+fof(fact_11, axiom, not_specific_condition_or_event(differences_in_speed)).
+fof(fact_12, axiom, can_make_navigation_more_difficult(rapid_changes_occur)).
+fof(fact_13, axiom, not_directly_related_to_navigation_difficulty(plate_tectonics)).
+fof(fact_14, axiom, not_impacting_open_ocean_navigation(beach_erosion)).
+fof(fact_15, axiom, not_most_significant_factor_in_general_ocean_navigation(magnetic_storms)).
+fof(fact_16, axiom, not_over_land_by_definition(being_over_land)).
+fof(fact_17, axiom, directly_impacts_difficulty_of_ocean_navigation(rapid_changes_occur)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (does_not_directly_impact_ocean_navigation(X) => eliminated(X))).
+fof(rule_2, axiom, ! [X] : (not_most_direct_or_significant_factor(X) => eliminated(X))).
+fof(rule_3, axiom, ! [X] : (not_specific_condition_or_event(X) => eliminated(X))).
+fof(rule_4, axiom, ! [X] : (not_directly_related_to_navigation_difficulty(X) => eliminated(X))).
+fof(rule_5, axiom, ! [X] : (not_impacting_open_ocean_navigation(X) => eliminated(X))).
+fof(rule_6, axiom, ! [X] : (not_most_significant_factor_in_general_ocean_navigation(X) => eliminated(X))).
+fof(rule_7, axiom, ! [X] : (not_over_land_by_definition(X) => eliminated(X))).
+fof(rule_8, axiom, ! [X] : (directly_impacts_difficulty_of_ocean_navigation(X) => most_relevant(X))).
+fof(rule_9, axiom, ! [C,X] : ((choice_text(C, X) & most_relevant(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_9, rule_1 by Modus Ponens
+fof(inf_1, axiom, eliminated(lunar_eclipses)).
+% From fact_10, rule_2 by Modus Ponens
+fof(inf_2, axiom, eliminated(cold_environment)).
+% From fact_11, rule_3 by Modus Ponens
+fof(inf_3, axiom, eliminated(differences_in_speed)).
+% From fact_13, rule_4 by Modus Ponens
+fof(inf_4, axiom, eliminated(plate_tectonics)).
+% From fact_14, rule_5 by Modus Ponens
+fof(inf_5, axiom, eliminated(beach_erosion)).
+% From fact_15, rule_6 by Modus Ponens
+fof(inf_6, axiom, eliminated(magnetic_storms)).
+% From fact_16, rule_7 by Modus Ponens
+fof(inf_7, axiom, eliminated(being_over_land)).
+% From fact_17, rule_8 by Modus Ponens
+fof(inf_8, axiom, most_relevant(rapid_changes_occur)).
+% From fact_4, inf_8, rule_9 by Universal Instantiation and Modus Ponens
+fof(inf_9, axiom, answer(choice_d)).

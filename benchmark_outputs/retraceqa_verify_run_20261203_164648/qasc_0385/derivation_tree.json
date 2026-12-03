@@ -1,0 +1,61 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The question asks what changes when sound passes through different materials",
+      "formula": "QuestionAsksWhatChangesWhenSoundPassesThroughMaterials(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] The medium affects how the sound wave vibrates as it propagates",
+      "formula": "MediumAffectsHowSoundWaveVibrates(sound_medium)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Among the options, the phrase \"sound vibrations\" best describes what changes",
+      "formula": "BestDescribesWhatChanges(sound_vibrations)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice G is \"sound vibrations\"",
+      "formula": "ChoiceText(choice_g, sound_vibrations)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] A choice whose content is the phrase that best describes what changes is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 BestDescribesWhatChanges(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] The answer is G, from FACT-4, FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_g)",
+      "premises": [
+        "FACT-4",
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

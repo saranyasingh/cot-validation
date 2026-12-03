@@ -1,0 +1,49 @@
+## VOCABULARY
+Predicates:
+QuestionAsksLocationWhereChromoplastsAreRedYellowOrange(q) — q asks about the location where chromoplasts are red, yellow, or orange
+ChoiceText(c, x) — choice c has the text/content x
+Choice(c) — c is an answer choice
+RefersToPlaceOrContextWhereColorsFoundOrDisplayed(c) — choice c refers to a place or context where these colors are found or displayed
+DoesNotDirectlyRelateToColorOrChromoplastLocation(x) — x doesn't directly relate to the color of an object or the location where chromoplasts are found
+Irrelevant(c) — choice c is an irrelevant choice, eliminated
+RefersToColorOfObject(x) — x refers to the color of an object
+MatchesQuestionContext(c) — choice c matches the question's context
+Constants:
+question, choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, size, rna, food, silk, hue, heat, paintings, eyes
+
+## FACTS
+FACT-1: [P1] The question asks about the location where chromoplasts are red, yellow, or orange :: QuestionAsksLocationWhereChromoplastsAreRedYellowOrange(question)
+FACT-2: [P3] A is size :: ChoiceText(choice_a, size)
+FACT-3: [P3] B is RNA :: ChoiceText(choice_b, rna)
+FACT-4: [P3] C is food :: ChoiceText(choice_c, food)
+FACT-5: [P3] D is silk :: ChoiceText(choice_d, silk)
+FACT-6: [P3] F is heat :: ChoiceText(choice_f, heat)
+FACT-7: [P3] G is paintings :: ChoiceText(choice_g, paintings)
+FACT-8: [P3] H is eyes :: ChoiceText(choice_h, eyes)
+FACT-9: [P3] Size doesn't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(size)
+FACT-10: [P3] RNA doesn't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(rna)
+FACT-11: [P3] Food doesn't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(food)
+FACT-12: [P3] Silk doesn't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(silk)
+FACT-13: [P3] Heat doesn't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(heat)
+FACT-14: [P3] Paintings don't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(paintings)
+FACT-15: [P3] Eyes don't directly relate to the color of an object or the location where chromoplasts are found :: DoesNotDirectlyRelateToColorOrChromoplastLocation(eyes)
+FACT-16: [P4] E is hue :: ChoiceText(choice_e, hue)
+FACT-17: [P4] Hue refers to the color of an object :: RefersToColorOfObject(hue)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Any choice whose content doesn't directly relate to the color of an object or the location where chromoplasts are found is irrelevant (eliminated) :: ∀c∀x (ChoiceText(c, x) ∧ DoesNotDirectlyRelateToColorOrChromoplastLocation(x) → Irrelevant(c))
+RULE-2: [P4] A choice whose content refers to the color of an object matches the question's context :: ∀c∀x (ChoiceText(c, x) ∧ RefersToColorOfObject(x) → MatchesQuestionContext(c))
+RULE-3: [P4] The choice that matches the question's context is the best option (answer) :: ∀c (MatchesQuestionContext(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] A (size) is eliminated, from FACT-2, FACT-9, RULE-1 by Modus Ponens :: Irrelevant(choice_a)
+INF-2: [P3] B (RNA) is eliminated, from FACT-3, FACT-10, RULE-1 by Modus Ponens :: Irrelevant(choice_b)
+INF-3: [P3] C (food) is eliminated, from FACT-4, FACT-11, RULE-1 by Modus Ponens :: Irrelevant(choice_c)
+INF-4: [P3] D (silk) is eliminated, from FACT-5, FACT-12, RULE-1 by Modus Ponens :: Irrelevant(choice_d)
+INF-5: [P3] F (heat) is eliminated, from FACT-6, FACT-13, RULE-1 by Modus Ponens :: Irrelevant(choice_f)
+INF-6: [P3] G (paintings) is eliminated, from FACT-7, FACT-14, RULE-1 by Modus Ponens :: Irrelevant(choice_g)
+INF-7: [P3] H (eyes) is eliminated, from FACT-8, FACT-15, RULE-1 by Modus Ponens :: Irrelevant(choice_h)
+INF-8: [P4] E (hue) matches the question's context, from FACT-16, FACT-17, RULE-2 by Modus Ponens :: MatchesQuestionContext(choice_e)
+INF-9: [P5] The answer is E, from INF-8 and RULE-3 by Modus Ponens :: Answer(choice_e)

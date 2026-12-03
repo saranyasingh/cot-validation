@@ -1,0 +1,64 @@
+{
+  "dataset": "retraceqa-questions (commonsenseqa, openbookqa, qasc, strategyqa)",
+  "run_id": "retraceqa_verify_run_20261203_164648",
+  "total": 25,
+  "errors": 2,
+  "scored": 23,
+  "skip_tptp": false,
+  "reasoning_client": "openai",
+  "verifier_client": "bedrock",
+  "reasoning_model": "gpt-5-nano",
+  "verifier_model": "us.anthropic.claude-sonnet-5-5",
+  "cot": {
+    "correct": 23,
+    "incorrect": 0,
+    "accuracy": 1.0
+  },
+  "verification": {
+    "marked_incorrect": 6,
+    "marked_correct": 17,
+    "failed_fact_rule_check": 5,
+    "failed_arithmetic_check": 0,
+    "failed_tptp_check": 1
+  },
+  "judgment": {
+    "incorrect_marked_incorrect": 0,
+    "correct_marked_correct": 17,
+    "incorrect_marked_correct": 0,
+    "correct_marked_incorrect": 6,
+    "judged_correct": 17,
+    "accuracy": 0.7391
+  },
+  "error_detection": {
+    "true_positives": 0,
+    "false_positives": 6,
+    "false_negatives": 0,
+    "true_negatives": 17,
+    "precision": 0.0,
+    "recall": 0,
+    "f1": 0
+  },
+  "cost": {
+    "calls": 92,
+    "input_tokens": 348101,
+    "output_tokens": 71447,
+    "total_cost_usd": 1.519432,
+    "unpriced_calls": 0,
+    "by_model": {
+      "gpt-5-nano": {
+        "client": "openai",
+        "calls": 25,
+        "input_tokens": 2912,
+        "output_tokens": 40273,
+        "cost_usd": 0.016255
+      },
+      "us.anthropic.claude-sonnet-5-5": {
+        "client": "bedrock",
+        "calls": 67,
+        "input_tokens": 345189,
+        "output_tokens": 31174,
+        "cost_usd": 1.503177
+      }
+    }
+  }
+}

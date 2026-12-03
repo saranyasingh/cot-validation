@@ -1,0 +1,198 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question is asking for a substance that helps plants grow",
+      "formula": "HelpsPlantsGrow(co2) \u2228 HelpsPlantsGrow(c4h4) \u2228 HelpsPlantsGrow(h2o) \u2228 HelpsPlantsGrow(nh4)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] C4H4 is a common substance known to be beneficial for plant growth",
+      "formula": "CommonBeneficialForPlantGrowth(c4h4)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "C4H4 (vinylacetylene) is not known to benefit plant growth.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] CO2 is a common substance known to be beneficial for plant growth",
+      "formula": "CommonBeneficialForPlantGrowth(co2)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] H2O is a common substance known to be beneficial for plant growth",
+      "formula": "CommonBeneficialForPlantGrowth(h2o)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] NH4 is an ammonium ion",
+      "formula": "IsAmmoniumIon(nh4)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] NH4 is not a substance",
+      "formula": "NotASubstance(nh4)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "NH4 (ammonium) is a chemical species and therefore a substance, though it is an ion rather than a neutral compound.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] NH4 is a form of nitrogen, an essential nutrient for plants",
+      "formula": "IsFormOfNitrogen(nh4)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] C4H4 is likely a typo or an incorrect choice",
+      "formula": "LikelyTypoOrIncorrectChoice(c4h4)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] C4H4 is not a known chemical formula",
+      "formula": "NotKnownChemicalFormula(c4h4)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "C4H4 is a valid formula (vinylacetylene, cyclobutadiene).",
+      "error": true
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P5] CO2 is carbon dioxide",
+      "formula": "IsCarbonDioxide(co2)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P5] CO2 is crucial for plant respiration and photosynthesis",
+      "formula": "CrucialForRespirationAndPhotosynthesis(co2)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P6] H2O is water",
+      "formula": "IsWater(h2o)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P6] H2O is essential for plant hydration and nutrient transport",
+      "formula": "EssentialForHydrationAndNutrientTransport(h2o)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P7] Among these choices, CO2 is the only one directly involved in plant growth processes",
+      "formula": "OnlyOneDirectlyInvolved(co2)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "H2O is also directly involved in plant growth processes, and NH4 supplies nitrogen, so CO2 is not the only one.",
+      "error": true
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P8] Choice C is CO2",
+      "formula": "ChoiceText(choice_c, co2)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P7] If x is the only one among the choices directly involved in plant growth processes, then x is directly involved in plant growth processes",
+      "formula": "\u2200x (OnlyOneDirectlyInvolved(x) \u2192 DirectlyInvolvedInPlantGrowthProcesses(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P8] If a choice's content is directly involved in plant growth processes, that choice is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 DirectlyInvolvedInPlantGrowthProcesses(x) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Several choices can be involved in plant growth, so being involved does not make a choice the answer to a \"best\" question.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P7] CO2 is directly involved in plant growth processes, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "DirectlyInvolvedInPlantGrowthProcesses(co2)",
+      "premises": [
+        "FACT-14",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P8] Choice C is the answer, from FACT-15, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-15",
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "C4H4 (vinylacetylene) is not known to benefit plant growth."
+    },
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "NH4 (ammonium) is a chemical species and therefore a substance, though it is an ion rather than a neutral compound."
+    },
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "C4H4 is a valid formula (vinylacetylene, cyclobutadiene)."
+    },
+    {
+      "node": "FACT-14",
+      "stage": "verify",
+      "message": "H2O is also directly involved in plant growth processes, and NH4 supplies nitrogen, so CO2 is not the only one."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "Several choices can be involved in plant growth, so being involved does not make a choice the answer to a \"best\" question."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

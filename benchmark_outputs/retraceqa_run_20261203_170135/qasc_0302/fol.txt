@@ -1,0 +1,67 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+IsNumberOfSecondsInNonLeapYear(x) — x is the number of seconds in a non-leap year
+NotAPeriodOfGrowth(x) — x is not a period of growth
+IsNumber(x) — x is a number
+StageFromBirthToAbout2To3Years(x) — x is the stage of human development from birth to about 2-3 years of age
+PeriodOfGrowth(x) — x is a period of growth
+NotMostRapidlyGrowingStage(x) — x is not the most rapidly growing stage
+StageAfterBirthFrom0To18Years(x) — x is described as the stage of human development after birth, from 0 to 18 years of age
+TypeOfPlant(x) — x is a type of plant
+CompletelyUnrelatedToQuestion(x) — x is completely unrelated to the question
+PeriodFemaleCarriesDevelopingFetus(x) — x is the period of time a female is carrying a developing fetus
+NotPeriodOfRapidGrowth(x) — x is not a period of rapid growth
+MostRapidlyGrowingStageAfterBirth(x) — x is the most rapidly growing stage after birth
+ChildGrowsRapidlyDuring(x) — the child grows rapidly during x
+Eliminated(c) — choice c is eliminated
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, n86400, infancy, adult, a_hosta, pregnancy, adulthood, eight, angiosperm
+
+## FACTS
+FACT-1: [P1] Choice A is 86400 :: ChoiceText(choice_a, n86400)
+FACT-2: [P1] 86400 is the number of seconds in a non-leap year :: IsNumberOfSecondsInNonLeapYear(n86400)
+FACT-3: [P1] 86400 is not a period of growth :: NotAPeriodOfGrowth(n86400)
+FACT-4: [P2] Choice B is infancy :: ChoiceText(choice_b, infancy)
+FACT-5: [P2] Infancy is the stage of human development from birth to about 2-3 years of age :: StageFromBirthToAbout2To3Years(infancy)
+FACT-6: [P2] Infancy is a period of growth :: PeriodOfGrowth(infancy)
+FACT-7: [P2] Infancy is not the most rapidly growing stage :: NotMostRapidlyGrowingStage(infancy)
+FACT-8: [P3] Choice C is adult :: ChoiceText(choice_c, adult)
+FACT-9: [P3] Adult is the stage of human development after birth, from 0 to 18 years of age :: StageAfterBirthFrom0To18Years(adult)
+FACT-10: [P3] Adult is not the most rapidly growing stage :: NotMostRapidlyGrowingStage(adult)
+FACT-11: [P4] Choice D is a hosta :: ChoiceText(choice_d, a_hosta)
+FACT-12: [P4] A hosta is a type of plant :: TypeOfPlant(a_hosta)
+FACT-13: [P4] A hosta is completely unrelated to the question :: CompletelyUnrelatedToQuestion(a_hosta)
+FACT-14: [P5] Choice E is pregnancy :: ChoiceText(choice_e, pregnancy)
+FACT-15: [P5] Pregnancy is the period of time a female is carrying a developing fetus :: PeriodFemaleCarriesDevelopingFetus(pregnancy)
+FACT-16: [P5] Pregnancy is not a period of rapid growth :: NotPeriodOfRapidGrowth(pregnancy)
+FACT-17: [P6] Choice F is adulthood :: ChoiceText(choice_f, adulthood)
+FACT-18: [P6] Adulthood is the stage of human development after birth, from 0 to 18 years of age :: StageAfterBirthFrom0To18Years(adulthood)
+FACT-19: [P6] Adulthood is not the most rapidly growing stage :: NotMostRapidlyGrowingStage(adulthood)
+FACT-20: [P7] Choice G is eight :: ChoiceText(choice_g, eight)
+FACT-21: [P7] Eight is a number :: IsNumber(eight)
+FACT-22: [P7] Eight is not a period of growth :: NotAPeriodOfGrowth(eight)
+FACT-23: [P8] Choice H is angiosperm :: ChoiceText(choice_h, angiosperm)
+FACT-24: [P8] Angiosperm is a type of plant :: TypeOfPlant(angiosperm)
+FACT-25: [P8] Angiosperm is completely unrelated to the question :: CompletelyUnrelatedToQuestion(angiosperm)
+FACT-26: [P9] Infancy is the most rapidly growing stage after birth :: MostRapidlyGrowingStageAfterBirth(infancy)
+FACT-27: [P9] The child grows rapidly during infancy :: ChildGrowsRapidlyDuring(infancy)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] A choice whose content is not a period of growth is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ NotAPeriodOfGrowth(x) → Eliminated(c))
+RULE-2: [P3] A choice whose content is not the most rapidly growing stage is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ NotMostRapidlyGrowingStage(x) → Eliminated(c))
+RULE-3: [P4] A choice whose content is completely unrelated to the question is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ CompletelyUnrelatedToQuestion(x) → Eliminated(c))
+RULE-4: [P5] A choice whose content is not a period of rapid growth is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ NotPeriodOfRapidGrowth(x) → Eliminated(c))
+RULE-5: [P9] A choice whose content is the most rapidly growing stage after birth is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostRapidlyGrowingStageAfterBirth(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] Choice A is eliminated, from FACT-1, FACT-3 and RULE-1 by Modus Ponens :: Eliminated(choice_a)
+INF-2: [P3] Choice C is eliminated, from FACT-8, FACT-10 and RULE-2 by Modus Ponens :: Eliminated(choice_c)
+INF-3: [P4] Choice D is eliminated, from FACT-11, FACT-13 and RULE-3 by Modus Ponens :: Eliminated(choice_d)
+INF-4: [P5] Choice E is eliminated, from FACT-14, FACT-16 and RULE-4 by Modus Ponens :: Eliminated(choice_e)
+INF-5: [P6] Choice F is eliminated, from FACT-17, FACT-19 and RULE-2 by Modus Ponens :: Eliminated(choice_f)
+INF-6: [P7] Choice G is eliminated, from FACT-20, FACT-22 and RULE-1 by Modus Ponens :: Eliminated(choice_g)
+INF-7: [P8] Choice H is eliminated, from FACT-23, FACT-25 and RULE-3 by Modus Ponens :: Eliminated(choice_h)
+INF-8: [P9] Choice B is the answer, from FACT-4, FACT-26 and RULE-5 by Modus Ponens :: Answer(choice_b)

@@ -1,0 +1,49 @@
+## VOCABULARY
+Predicates:
+Propulsion(x) — x is the general concept of propulsion (the force or action that moves an object from one place to another)
+ChoiceText(c, x) — choice c has item x as its content
+NotRelatedToMovementOrForce(x) — x is not related to movement or force
+InvolvesMovement(x) — x involves movement
+MoreRelatedToControllingVehicleMotion(x) — x is more related to controlling a vehicle's motion
+UnrelatedToPropulsion(x) — x is unrelated to propulsion
+NoMovementOrForce(x) — x does not involve movement or force
+CanBeRelatedToPropulsion(x) — x can be related to propulsion
+MoreDirectApplicationOfPropulsion(x) — x is a more direct application of propulsion
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, flying_satellites, fertilization, safe_driving, heated_by_the_sun, stargazing, making_bread, communication, taking_a_nap
+
+## FACTS
+FACT-1: [P2] B is fertilization :: ChoiceText(choice_b, fertilization)
+FACT-2: [P2] F is making bread :: ChoiceText(choice_f, making_bread)
+FACT-3: [P2] G is Communication :: ChoiceText(choice_g, communication)
+FACT-4: [P2] Fertilization is not related to movement or force :: NotRelatedToMovementOrForce(fertilization)
+FACT-5: [P2] Making bread is not related to movement or force :: NotRelatedToMovementOrForce(making_bread)
+FACT-6: [P2] Communication is not related to movement or force :: NotRelatedToMovementOrForce(communication)
+FACT-7: [P3] A is flying satellites :: ChoiceText(choice_a, flying_satellites)
+FACT-8: [P3] C is safe driving :: ChoiceText(choice_c, safe_driving)
+FACT-9: [P3] Flying satellites involves movement :: InvolvesMovement(flying_satellites)
+FACT-10: [P3] Safe driving involves movement :: InvolvesMovement(safe_driving)
+FACT-11: [P3] Safe driving is more related to controlling a vehicle's motion :: MoreRelatedToControllingVehicleMotion(safe_driving)
+FACT-12: [P3] H is taking a nap :: ChoiceText(choice_h, taking_a_nap)
+FACT-13: [P3] Taking a nap is unrelated to propulsion :: UnrelatedToPropulsion(taking_a_nap)
+FACT-14: [P3] D is heated by the sun :: ChoiceText(choice_d, heated_by_the_sun)
+FACT-15: [P3] E is stargazing :: ChoiceText(choice_e, stargazing)
+FACT-16: [P3] Heated by the sun does not involve movement or force :: NoMovementOrForce(heated_by_the_sun)
+FACT-17: [P3] Stargazing does not involve movement or force :: NoMovementOrForce(stargazing)
+FACT-18: [P4] Flying satellites can be related to propulsion :: CanBeRelatedToPropulsion(flying_satellites)
+FACT-19: [P4] Communication can be related to propulsion :: CanBeRelatedToPropulsion(communication)
+FACT-20: [P4] Flying satellites is a more direct application of propulsion, since satellites must be propelled into space :: MoreDirectApplicationOfPropulsion(flying_satellites)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] Choices whose content is not related to movement or force are eliminated :: ∀c∀x (ChoiceText(c, x) ∧ NotRelatedToMovementOrForce(x) → Eliminated(c))
+RULE-2: [P4] Among choices that can be related to propulsion, the one whose content is a more direct application of propulsion is the most appropriate answer :: ∀c∀x (ChoiceText(c, x) ∧ CanBeRelatedToPropulsion(x) ∧ MoreDirectApplicationOfPropulsion(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] B is eliminated, from FACT-1, FACT-4, RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-2: [P2] F is eliminated, from FACT-2, FACT-5, RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_f)
+INF-3: [P2] G is eliminated, from FACT-3, FACT-6, RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_g)
+INF-4: [P5] A (flying satellites) is the answer, from FACT-7, FACT-18, FACT-20, RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_a)

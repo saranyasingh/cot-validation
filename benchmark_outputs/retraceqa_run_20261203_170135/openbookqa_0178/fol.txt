@@ -1,0 +1,31 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content item x
+ChangesShapeWithContainer(x) — x changes shape depending on the container it is placed in
+SolidMaintainsShape(x) — x is a solid material that maintains its shape regardless of the container it is placed in
+IsLiquid(x) — x is a liquid
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, paper, wood, stone, orange_juice
+
+## FACTS
+FACT-1: [P2] Option A is paper :: ChoiceText(choice_a, paper)
+FACT-2: [P3] Option B is wood :: ChoiceText(choice_b, wood)
+FACT-3: [P4] Option C is stone :: ChoiceText(choice_c, stone)
+FACT-4: [P5] Option D is orange juice :: ChoiceText(choice_d, orange_juice)
+FACT-5: [P2] Paper can change shape depending on the container it is placed in :: ChangesShapeWithContainer(paper)
+FACT-6: [P3] Wood is a solid material that maintains its shape regardless of the container it is placed in :: SolidMaintainsShape(wood)
+FACT-7: [P4] Stone is a solid material that maintains its shape regardless of the container it is placed in :: SolidMaintainsShape(stone)
+FACT-8: [P5] Orange juice is a liquid :: IsLiquid(orange_juice)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is a solid material maintaining its shape regardless of container does not change shape based on the container :: ∀x (SolidMaintainsShape(x) → ¬ChangesShapeWithContainer(x))
+RULE-2: [P5] A liquid changes shape based on its container :: ∀x (IsLiquid(x) → ChangesShapeWithContainer(x))
+
+## INFERENCES
+INF-1: [P3] Wood does not change shape based on the container, from FACT-6 and RULE-1 by Modus Ponens :: ¬ChangesShapeWithContainer(wood)
+INF-2: [P4] Stone does not change shape based on the container, from FACT-7 and RULE-1 by Modus Ponens :: ¬ChangesShapeWithContainer(stone)
+INF-3: [P5] Orange juice changes shape based on its container, from FACT-8 and RULE-2 by Modus Ponens :: ChangesShapeWithContainer(orange_juice)

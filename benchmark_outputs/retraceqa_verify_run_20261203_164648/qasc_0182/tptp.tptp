@@ -1,0 +1,16 @@
+% --- FACTS ---
+fof(fact_1, axiom, defined_by_very_strong_winds(hurricanes)).
+fof(fact_2, axiom, measures_wind_speed(anemometers)).
+fof(fact_3, axiom, key_parameter_in_hurricanes(wind_speed)).
+fof(fact_4, axiom, choice_text(choice_g, anemometers)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (defined_by_very_strong_winds(X) => measuring_wind_is_essential_for(X))).
+
+% --- INFERENCES ---
+% From fact_1, rule_1 by Modus Ponens
+fof(inf_1, axiom, measuring_wind_is_essential_for(hurricanes)).
+% From inf_1, fact_2, fact_3, fact_4 by the reasoning's cited steps
+fof(inf_2, axiom, answer(choice_g)).

@@ -1,0 +1,333 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Choice A is lunar eclipses",
+      "formula": "ChoiceText(choice_a, lunar_eclipses)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Choice B is a cold environment",
+      "formula": "ChoiceText(choice_b, cold_environment)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice C is differences in speed",
+      "formula": "ChoiceText(choice_c, differences_in_speed)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Choice D is rapid changes occur",
+      "formula": "ChoiceText(choice_d, rapid_changes_occur)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] Choice E is plate tectonics",
+      "formula": "ChoiceText(choice_e, plate_tectonics)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P6] Choice F is beach erosion",
+      "formula": "ChoiceText(choice_f, beach_erosion)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P7] Choice G is magnetic storms",
+      "formula": "ChoiceText(choice_g, magnetic_storms)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P8] Choice H is being over land",
+      "formula": "ChoiceText(choice_h, being_over_land)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P1] Lunar eclipses don't directly impact ocean navigation",
+      "formula": "DoesNotDirectlyImpactOceanNavigation(lunar_eclipses)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P2] A cold environment is not the most direct or significant factor affecting navigation in the ocean",
+      "formula": "NotMostDirectOrSignificantFactor(cold_environment)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P3] Differences in speed is not a specific condition or event that affects ocean navigation",
+      "formula": "NotSpecificConditionOrEvent(differences_in_speed)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] Rapid changes in the ocean environment can indeed make navigation more difficult",
+      "formula": "CanMakeNavigationMoreDifficult(rapid_changes_occur)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P5] Plate tectonics is not directly related to the difficulty of navigation",
+      "formula": "NotDirectlyRelatedToNavigationDifficulty(plate_tectonics)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P6] Beach erosion doesn't directly impact navigation in the open ocean",
+      "formula": "NotImpactingOpenOceanNavigation(beach_erosion)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P7] Magnetic storms are not the most significant factor in general ocean navigation",
+      "formula": "NotMostSignificantFactorInGeneralOceanNavigation(magnetic_storms)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P8] Navigating the ocean is, by definition, not over land",
+      "formula": "NotOverLandByDefinition(being_over_land)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P9] Rapid changes occur directly impacts the difficulty of navigation in the ocean",
+      "formula": "DirectlyImpactsDifficultyOfOceanNavigation(rapid_changes_occur)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Anything that doesn't directly impact ocean navigation is eliminated",
+      "formula": "\u2200x (DoesNotDirectlyImpactOceanNavigation(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] Anything not the most direct or significant factor affecting ocean navigation is eliminated",
+      "formula": "\u2200x (NotMostDirectOrSignificantFactor(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is not a specific condition or event affecting ocean navigation is eliminated",
+      "formula": "\u2200x (NotSpecificConditionOrEvent(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] Anything not directly related to the difficulty of navigation is eliminated",
+      "formula": "\u2200x (NotDirectlyRelatedToNavigationDifficulty(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P6] Anything that doesn't directly impact navigation in the open ocean is eliminated",
+      "formula": "\u2200x (NotImpactingOpenOceanNavigation(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P7] Anything not the most significant factor in general ocean navigation is eliminated",
+      "formula": "\u2200x (NotMostSignificantFactorInGeneralOceanNavigation(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-7": {
+      "type": "rule",
+      "gloss": "[P8] Anything that ocean navigation is by definition not is eliminated",
+      "formula": "\u2200x (NotOverLandByDefinition(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-8": {
+      "type": "rule",
+      "gloss": "[P9] Something that directly impacts the difficulty of navigation in the ocean is the most relevant answer",
+      "formula": "\u2200x (DirectlyImpactsDifficultyOfOceanNavigation(x) \u2192 MostRelevant(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-9": {
+      "type": "rule",
+      "gloss": "[P9] A choice whose content is the most relevant is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostRelevant(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Lunar eclipses are eliminated, from FACT-9 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(lunar_eclipses)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] A cold environment is eliminated, from FACT-10 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(cold_environment)",
+      "premises": [
+        "FACT-10",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] Differences in speed is eliminated, from FACT-11 and RULE-3 by Modus Ponens",
+      "formula": "Eliminated(differences_in_speed)",
+      "premises": [
+        "FACT-11",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] Plate tectonics is eliminated, from FACT-13 and RULE-4 by Modus Ponens",
+      "formula": "Eliminated(plate_tectonics)",
+      "premises": [
+        "FACT-13",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] Beach erosion is eliminated, from FACT-14 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(beach_erosion)",
+      "premises": [
+        "FACT-14",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P7] Magnetic storms are eliminated, from FACT-15 and RULE-6 by Modus Ponens",
+      "formula": "Eliminated(magnetic_storms)",
+      "premises": [
+        "FACT-15",
+        "RULE-6"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P8] Being over land is eliminated, from FACT-16 and RULE-7 by Modus Ponens",
+      "formula": "Eliminated(being_over_land)",
+      "premises": [
+        "FACT-16",
+        "RULE-7"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P9] Rapid changes occur is the most relevant answer, from FACT-17 and RULE-8 by Modus Ponens",
+      "formula": "MostRelevant(rapid_changes_occur)",
+      "premises": [
+        "FACT-17",
+        "RULE-8"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-9": {
+      "type": "inference",
+      "gloss": "[P9] Choice D is the answer, from FACT-4, INF-8 and RULE-9 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-4",
+        "INF-8",
+        "RULE-9"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-9",
+  "errors": [],
+  "error_stages": []
+}

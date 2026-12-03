@@ -1,0 +1,46 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has the content x
+LargeRetailStore(x) — x is a large retail store selling a wide range of products
+SelfServiceStore(x) — x is typically a self-service store where customers browse and select items from shelves
+CollectionOfShops(x) — x is a type of collection of shops
+ContainsSupermarkets(x) — x is a type that contains supermarkets
+NotMostCommonCollectionWithSupermarket(x) — x is not the most common type of collection of shops where a supermarket is found
+LargerAreaNotSpecificCollectionType(x) — x is a larger area, but the question asks for a specific type of collection of shops
+MostCommonCollectionWithSupermarket(x) — x is the most common type of collection of shops where a supermarket is found
+NotCollectionOfShops(x) — x is not a type of collection of shops
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+supermarket, strip_mall, city_or_town, shopping_centre, boutique, vermont, choice_a, choice_b, choice_c, choice_d, choice_e
+
+## FACTS
+FACT-1: [P1] A supermarket is a large retail store that sells a wide range of products :: LargeRetailStore(supermarket)
+FACT-2: [P1] A supermarket is typically a self-service store where customers browse and select items from shelves :: SelfServiceStore(supermarket)
+FACT-3: [P3] Choice A is strip mall :: ChoiceText(choice_a, strip_mall)
+FACT-4: [P3] A strip mall is a shopping center with small retail stores, often including a supermarket :: ContainsSupermarkets(strip_mall)
+FACT-5: [P3] A strip mall is not the most common type of collection of shops where a supermarket is found :: NotMostCommonCollectionWithSupermarket(strip_mall)
+FACT-6: [P4] Choice B is city or town :: ChoiceText(choice_b, city_or_town)
+FACT-7: [P4] A city or town is a larger area, but the question asks for a specific type of collection of shops :: LargerAreaNotSpecificCollectionType(city_or_town)
+FACT-8: [P5] Choice C is shopping centre :: ChoiceText(choice_c, shopping_centre)
+FACT-9: [P5] A shopping centre contains multiple retail stores, including supermarkets :: ContainsSupermarkets(shopping_centre)
+FACT-10: [P5] A shopping centre is the most common type of collection of shops where a supermarket is found :: MostCommonCollectionWithSupermarket(shopping_centre)
+FACT-11: [P6] Choice D is boutique :: ChoiceText(choice_d, boutique)
+FACT-12: [P6] A boutique is not a type of collection of shops :: NotCollectionOfShops(boutique)
+FACT-13: [P7] Choice E is Vermont :: ChoiceText(choice_e, vermont)
+FACT-14: [P7] Vermont is not a type of collection of shops :: NotCollectionOfShops(vermont)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Any type that is not the most common type of collection of shops where a supermarket is found is eliminated :: ∀x (NotMostCommonCollectionWithSupermarket(x) → Eliminated(x))
+RULE-2: [P4] Any larger area that is not the specific type of collection of shops asked for is eliminated :: ∀x (LargerAreaNotSpecificCollectionType(x) → Eliminated(x))
+RULE-3: [P6] Anything that is not a type of collection of shops is eliminated :: ∀x (NotCollectionOfShops(x) → Eliminated(x))
+RULE-4: [P5] The most common type of collection of shops where a supermarket is found is the correct choice :: ∀c∀x (ChoiceText(c, x) ∧ MostCommonCollectionWithSupermarket(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Strip mall is eliminated, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(strip_mall)
+INF-2: [P4] City or town is eliminated, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(city_or_town)
+INF-3: [P6] Boutique is eliminated, from FACT-12 and RULE-3 by Universal Instantiation and Modus Ponens :: Eliminated(boutique)
+INF-4: [P7] Vermont is eliminated, from FACT-14 and RULE-3 by Universal Instantiation and Modus Ponens :: Eliminated(vermont)
+INF-5: [P9] Choice C is the correct answer, from FACT-8, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

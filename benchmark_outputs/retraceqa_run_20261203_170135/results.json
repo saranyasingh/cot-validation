@@ -1,0 +1,2204 @@
+[
+  {
+    "id": "commonsenseqa_0425",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.1-8B-Instruct",
+    "expected": "C",
+    "trace_answer": "C",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 6,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15967,
+      "output_tokens": 3123,
+      "total_cost_usd": 0.094746,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15967,
+          "output_tokens": 3123,
+          "cost_usd": 0.094746
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0332",
+    "subset": "openbookqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "D",
+    "trace_answer": "B",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "reasoning",
+    "num_paragraphs": 6,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-9"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11664,
+      "output_tokens": 1328,
+      "total_cost_usd": 0.054912,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11664,
+          "output_tokens": 1328,
+          "cost_usd": 0.054912
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0187",
+    "subset": "qasc",
+    "trace_model": "Llama-3.1-8B-Instruct",
+    "expected": "G",
+    "trace_answer": "D",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 7,
+    "error_class": "reasoning",
+    "num_paragraphs": 10,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": false,
+    "outcome": "FN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 17580,
+      "output_tokens": 4624,
+      "total_cost_usd": 0.1221,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 17580,
+          "output_tokens": 4624,
+          "cost_usd": 0.1221
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0045",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "yes",
+    "trace_answer": "yes",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-3",
+      "FACT-4",
+      "FACT-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12087,
+      "output_tokens": 1154,
+      "total_cost_usd": 0.053571,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12087,
+          "output_tokens": 1154,
+          "cost_usd": 0.053571
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0850",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "E",
+    "trace_answer": "E",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-4",
+      "FACT-6",
+      "FACT-16",
+      "FACT-20"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12106,
+      "output_tokens": 3590,
+      "total_cost_usd": 0.090168,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12106,
+          "output_tokens": 3590,
+          "cost_usd": 0.090168
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0368",
+    "subset": "openbookqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "A",
+    "trace_answer": "none",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11873,
+      "output_tokens": 2167,
+      "total_cost_usd": 0.068124,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11873,
+          "output_tokens": 2167,
+          "cost_usd": 0.068124
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0008",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "A",
+    "trace_answer": "D",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2",
+      "FACT-3",
+      "FACT-4",
+      "RULE-1",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11529,
+      "output_tokens": 1285,
+      "total_cost_usd": 0.053862,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11529,
+          "output_tokens": 1285,
+          "cost_usd": 0.053862
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0204",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "no",
+    "trace_answer": "no",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": false,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "RULE-1"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12086,
+      "output_tokens": 1999,
+      "total_cost_usd": 0.066243,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12086,
+          "output_tokens": 1999,
+          "cost_usd": 0.066243
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0463",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "D",
+    "trace_answer": "D",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 4,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-8"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11956,
+      "output_tokens": 2271,
+      "total_cost_usd": 0.069933,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11956,
+          "output_tokens": 2271,
+          "cost_usd": 0.069933
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0250",
+    "subset": "openbookqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "B",
+    "trace_answer": "C",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "hallucination",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 4,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5",
+      "FACT-6",
+      "FACT-8",
+      "FACT-9"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12646,
+      "output_tokens": 1987,
+      "total_cost_usd": 0.067743,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12646,
+          "output_tokens": 1987,
+          "cost_usd": 0.067743
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0137",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "H",
+    "trace_answer": "G",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "reasoning",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-6",
+      "FACT-21",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12204,
+      "output_tokens": 2218,
+      "total_cost_usd": 0.069882,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12204,
+          "output_tokens": 2218,
+          "cost_usd": 0.069882
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0597",
+    "subset": "strategyqa",
+    "trace_model": "Qwen2.5-7B-Instruct",
+    "expected": "no",
+    "trace_answer": "no",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 5,
+    "verify_flagged": true,
+    "predicted_first_error": 1,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11574,
+      "output_tokens": 1106,
+      "total_cost_usd": 0.051312,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11574,
+          "output_tokens": 1106,
+          "cost_usd": 0.051312
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0043",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "A",
+    "trace_answer": "C",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-10",
+      "FACT-12",
+      "RULE-1",
+      "RULE-4"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12294,
+      "output_tokens": 2208,
+      "total_cost_usd": 0.070002,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12294,
+          "output_tokens": 2208,
+          "cost_usd": 0.070002
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0281",
+    "subset": "openbookqa",
+    "trace_model": "Qwen2.5-7B-Instruct",
+    "expected": "B",
+    "trace_answer": "A",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "reasoning",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-7",
+      "RULE-2",
+      "RULE-3",
+      "RULE-4"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12335,
+      "output_tokens": 2055,
+      "total_cost_usd": 0.06783,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12335,
+          "output_tokens": 2055,
+          "cost_usd": 0.06783
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0339",
+    "subset": "qasc",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "A",
+    "trace_answer": "A",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 7,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15913,
+      "output_tokens": 3156,
+      "total_cost_usd": 0.095079,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15913,
+          "output_tokens": 3156,
+          "cost_usd": 0.095079
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0040",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "no",
+    "trace_answer": "yes",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 8,
+    "error_class": "reasoning",
+    "num_paragraphs": 9,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": false,
+    "outcome": "FN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15764,
+      "output_tokens": 3931,
+      "total_cost_usd": 0.106257,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15764,
+          "output_tokens": 3931,
+          "cost_usd": 0.106257
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0283",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "A",
+    "trace_answer": "A",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-7",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12065,
+      "output_tokens": 2211,
+      "total_cost_usd": 0.06936,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12065,
+          "output_tokens": 2211,
+          "cost_usd": 0.06936
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0066",
+    "subset": "openbookqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "D",
+    "trace_answer": "A",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "hallucination",
+    "num_paragraphs": 6,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-11"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11637,
+      "output_tokens": 1416,
+      "total_cost_usd": 0.056151,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11637,
+          "output_tokens": 1416,
+          "cost_usd": 0.056151
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0398",
+    "subset": "qasc",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "E",
+    "trace_answer": "E",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "reasoning",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-3"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12126,
+      "output_tokens": 2446,
+      "total_cost_usd": 0.073068,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12126,
+          "output_tokens": 2446,
+          "cost_usd": 0.073068
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0369",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "yes",
+    "trace_answer": "no",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 6,
+    "verify_flagged": true,
+    "predicted_first_error": 1,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2",
+      "FACT-3",
+      "FACT-5",
+      "FACT-9",
+      "RULE-1"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11889,
+      "output_tokens": 1730,
+      "total_cost_usd": 0.061617,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11889,
+          "output_tokens": 1730,
+          "cost_usd": 0.061617
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0569",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.1-8B-Instruct",
+    "expected": "B",
+    "trace_answer": "B",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 10,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15671,
+      "output_tokens": 2572,
+      "total_cost_usd": 0.085593,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15671,
+          "output_tokens": 2572,
+          "cost_usd": 0.085593
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0159",
+    "subset": "openbookqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "C",
+    "trace_answer": "C",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-3",
+      "FACT-11"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11727,
+      "output_tokens": 1742,
+      "total_cost_usd": 0.061311,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11727,
+          "output_tokens": 1742,
+          "cost_usd": 0.061311
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0100",
+    "subset": "qasc",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "E",
+    "trace_answer": "E",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 6,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": false,
+    "outcome": "FN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 16022,
+      "output_tokens": 3632,
+      "total_cost_usd": 0.102546,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 16022,
+          "output_tokens": 3632,
+          "cost_usd": 0.102546
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0084",
+    "subset": "strategyqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "no",
+    "trace_answer": "no",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "num_paragraphs": 6,
+    "verify_flagged": true,
+    "predicted_first_error": 1,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11498,
+      "output_tokens": 1184,
+      "total_cost_usd": 0.052254,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11498,
+          "output_tokens": 1184,
+          "cost_usd": 0.052254
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0540",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "D",
+    "trace_answer": "E",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5",
+      "FACT-6",
+      "FACT-7",
+      "FACT-8",
+      "FACT-9",
+      "RULE-1",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11801,
+      "output_tokens": 1799,
+      "total_cost_usd": 0.062388,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11801,
+          "output_tokens": 1799,
+          "cost_usd": 0.062388
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0222",
+    "subset": "openbookqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "C",
+    "trace_answer": "A",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-4",
+      "FACT-8",
+      "FACT-11",
+      "RULE-3",
+      "RULE-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12205,
+      "output_tokens": 2344,
+      "total_cost_usd": 0.071775,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12205,
+          "output_tokens": 2344,
+          "cost_usd": 0.071775
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0402",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "C",
+    "trace_answer": "C",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 5,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15068,
+      "output_tokens": 2204,
+      "total_cost_usd": 0.078264,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15068,
+          "output_tokens": 2204,
+          "cost_usd": 0.078264
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0222",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "no",
+    "trace_answer": "no",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 7,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 14782,
+      "output_tokens": 989,
+      "total_cost_usd": 0.059181,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 14782,
+          "output_tokens": 989,
+          "cost_usd": 0.059181
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0446",
+    "subset": "commonsenseqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "D",
+    "trace_answer": "D",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 8,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 16393,
+      "output_tokens": 3582,
+      "total_cost_usd": 0.102909,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 16393,
+          "output_tokens": 3582,
+          "cost_usd": 0.102909
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0178",
+    "subset": "openbookqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "D",
+    "trace_answer": "D",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11639,
+      "output_tokens": 1109,
+      "total_cost_usd": 0.051552,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11639,
+          "output_tokens": 1109,
+          "cost_usd": 0.051552
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0302",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "B",
+    "trace_answer": "B",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-7",
+      "FACT-9",
+      "FACT-16",
+      "FACT-18"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12607,
+      "output_tokens": 3320,
+      "total_cost_usd": 0.087621,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12607,
+          "output_tokens": 3320,
+          "cost_usd": 0.087621
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0530",
+    "subset": "strategyqa",
+    "trace_model": "Qwen2.5-3B-Instruct",
+    "expected": "no",
+    "trace_answer": "no",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 7,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 14306,
+      "output_tokens": 1206,
+      "total_cost_usd": 0.061008,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 14306,
+          "output_tokens": 1206,
+          "cost_usd": 0.061008
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0879",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "E",
+    "trace_answer": "B",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "reasoning",
+    "num_paragraphs": 5,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-1",
+      "FACT-11",
+      "RULE-4"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12055,
+      "output_tokens": 2169,
+      "total_cost_usd": 0.0687,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12055,
+          "output_tokens": 2169,
+          "cost_usd": 0.0687
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0125",
+    "subset": "openbookqa",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "expected": "B",
+    "trace_answer": "D",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-8",
+      "FACT-10",
+      "RULE-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12081,
+      "output_tokens": 2499,
+      "total_cost_usd": 0.073728,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12081,
+          "output_tokens": 2499,
+          "cost_usd": 0.073728
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0455",
+    "subset": "qasc",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "expected": "G",
+    "trace_answer": "G",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2",
+      "FACT-3",
+      "RULE-1"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11901,
+      "output_tokens": 1464,
+      "total_cost_usd": 0.057663,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11901,
+          "output_tokens": 1464,
+          "cost_usd": 0.057663
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0279",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "no",
+    "trace_answer": "yes",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 0,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5",
+      "RULE-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12406,
+      "output_tokens": 2004,
+      "total_cost_usd": 0.067278,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12406,
+          "output_tokens": 2004,
+          "cost_usd": 0.067278
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0332",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.1-8B-Instruct",
+    "expected": "E",
+    "trace_answer": "E",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 10,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": true,
+    "outcome": "TN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 16278,
+      "output_tokens": 3142,
+      "total_cost_usd": 0.095964,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 16278,
+          "output_tokens": 3142,
+          "cost_usd": 0.095964
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0375",
+    "subset": "openbookqa",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "A",
+    "trace_answer": "C",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "hallucination",
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 4,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-6",
+      "FACT-9",
+      "RULE-2",
+      "RULE-4",
+      "RULE-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12167,
+      "output_tokens": 2152,
+      "total_cost_usd": 0.068781,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12167,
+          "output_tokens": 2152,
+          "cost_usd": 0.068781
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0295",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "H",
+    "trace_answer": "F",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "reasoning",
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-9",
+      "FACT-15",
+      "FACT-16"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12345,
+      "output_tokens": 2475,
+      "total_cost_usd": 0.07416,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12345,
+          "output_tokens": 2475,
+          "cost_usd": 0.07416
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0533",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.1-8B-Instruct",
+    "expected": "yes",
+    "trace_answer": "no",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-5",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11784,
+      "output_tokens": 2014,
+      "total_cost_usd": 0.065562,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11784,
+          "output_tokens": 2014,
+          "cost_usd": 0.065562
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0531",
+    "subset": "commonsenseqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "A",
+    "trace_answer": "A",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 8,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-4"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11651,
+      "output_tokens": 1901,
+      "total_cost_usd": 0.063468,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11651,
+          "output_tokens": 1901,
+          "cost_usd": 0.063468
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0054",
+    "subset": "openbookqa",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "expected": "D",
+    "trace_answer": "C",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-2",
+      "FACT-6",
+      "FACT-9",
+      "FACT-14",
+      "RULE-2"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11904,
+      "output_tokens": 2095,
+      "total_cost_usd": 0.067137,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11904,
+          "output_tokens": 2095,
+          "cost_usd": 0.067137
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0334",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "E",
+    "trace_answer": "C",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "reasoning",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-10",
+      "FACT-12",
+      "RULE-1",
+      "RULE-2",
+      "RULE-3"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11782,
+      "output_tokens": 1883,
+      "total_cost_usd": 0.063591,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11782,
+          "output_tokens": 1883,
+          "cost_usd": 0.063591
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0608",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "yes",
+    "trace_answer": "no",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "num_paragraphs": 6,
+    "verify_flagged": true,
+    "predicted_first_error": 1,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-3",
+      "FACT-6",
+      "RULE-1"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11609,
+      "output_tokens": 1102,
+      "total_cost_usd": 0.051357,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11609,
+          "output_tokens": 1102,
+          "cost_usd": 0.051357
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0394",
+    "subset": "commonsenseqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "B",
+    "trace_answer": "D",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 5,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-4",
+      "FACT-5"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11448,
+      "output_tokens": 1113,
+      "total_cost_usd": 0.051039,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11448,
+          "output_tokens": 1113,
+          "cost_usd": 0.051039
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0025",
+    "subset": "openbookqa",
+    "trace_model": "Phi-4-mini-instruct",
+    "expected": "A",
+    "trace_answer": "A",
+    "answer_correct": true,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "misinterpretation",
+    "num_paragraphs": 7,
+    "verify_flagged": false,
+    "predicted_first_error": -1,
+    "step_correct": false,
+    "outcome": "FN",
+    "passed_verify": true,
+    "passed_tptp": true,
+    "flagged_by": {
+      "fact": false,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 15272,
+      "output_tokens": 2211,
+      "total_cost_usd": 0.078981,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 15272,
+          "output_tokens": 2211,
+          "cost_usd": 0.078981
+        }
+      }
+    }
+  },
+  {
+    "id": "qasc_0190",
+    "subset": "qasc",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "expected": "D",
+    "trace_answer": "B",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "num_paragraphs": 10,
+    "verify_flagged": true,
+    "predicted_first_error": 2,
+    "step_correct": true,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-10",
+      "FACT-12",
+      "RULE-2",
+      "RULE-4",
+      "RULE-6"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12656,
+      "output_tokens": 2824,
+      "total_cost_usd": 0.080328,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12656,
+          "output_tokens": 2824,
+          "cost_usd": 0.080328
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0184",
+    "subset": "strategyqa",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "expected": "yes",
+    "trace_answer": "no",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "num_paragraphs": 7,
+    "verify_flagged": true,
+    "predicted_first_error": 4,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": false,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "RULE-1",
+      "RULE-3"
+    ],
+    "cost": {
+      "calls": 4,
+      "input_tokens": 21493,
+      "output_tokens": 2580,
+      "total_cost_usd": 0.103179,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 21493,
+          "output_tokens": 2580,
+          "cost_usd": 0.103179
+        }
+      }
+    }
+  },
+  {
+    "id": "commonsenseqa_0651",
+    "subset": "commonsenseqa",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "expected": "A",
+    "trace_answer": "A",
+    "answer_correct": true,
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 3,
+    "step_correct": false,
+    "outcome": "FP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": false,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-4",
+      "FACT-5",
+      "FACT-11",
+      "FACT-12",
+      "FACT-13",
+      "FACT-14"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11768,
+      "output_tokens": 2002,
+      "total_cost_usd": 0.065334,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 11768,
+          "output_tokens": 2002,
+          "cost_usd": 0.065334
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0045",
+    "subset": "openbookqa",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "expected": "A",
+    "trace_answer": "D",
+    "answer_correct": false,
+    "flawed": true,
+    "first_error": 0,
+    "error_class": "reasoning",
+    "num_paragraphs": 9,
+    "verify_flagged": true,
+    "predicted_first_error": 4,
+    "step_correct": false,
+    "outcome": "TP",
+    "passed_verify": false,
+    "passed_tptp": false,
+    "flagged_by": {
+      "fact": true,
+      "rule": true,
+      "inference": false,
+      "unlocated": false
+    },
+    "flagged_nodes": [
+      "FACT-10",
+      "FACT-11",
+      "RULE-1"
+    ],
+    "cost": {
+      "calls": 3,
+      "input_tokens": 12129,
+      "output_tokens": 2765,
+      "total_cost_usd": 0.077862,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12129,
+          "output_tokens": 2765,
+          "cost_usd": 0.077862
+        }
+      }
+    }
+  }
+]

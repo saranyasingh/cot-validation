@@ -1,0 +1,20 @@
+% --- FACTS ---
+fof(fact_1, axiom, near_sea_level(lunch_on_beach)).
+fof(fact_2, axiom, lower_part_of_circle_blocked(lunch_on_beach)).
+fof(fact_3, axiom, does_not_commonly_provide_height_or_full_mist(lunch_on_beach)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : ((surrounded_by_droplets_in_all_directions(X) & nothing_blocking_circle(X)) => can_see_full_circle_rainbow(X))).
+fof(rule_2, axiom, ! [X] : ((near_sea_level(X) & lower_part_of_circle_blocked(X)) => sees_only_upper_arc(X))).
+fof(rule_3, axiom, ! [X] : (does_not_commonly_provide_height_or_full_mist(X) => not_good_to_spot_full_circle(X))).
+fof(rule_4, axiom, ! [X] : (not_good_to_spot_full_circle(X) => ~good_to_spot_full_circle(X))).
+
+% --- INFERENCES ---
+% From fact_1, fact_2, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, sees_only_upper_arc(lunch_on_beach)).
+% From fact_3, rule_3 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, not_good_to_spot_full_circle(lunch_on_beach)).
+% From inf_2, rule_4 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, ~good_to_spot_full_circle(lunch_on_beach)).

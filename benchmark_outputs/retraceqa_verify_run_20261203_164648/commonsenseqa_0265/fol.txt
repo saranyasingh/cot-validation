@@ -1,0 +1,27 @@
+## VOCABULARY
+Predicates:
+InterpretedAsSexWithManyPartners(x) — the scenario is interpreted as sexual activity with many partners
+IncreasesRiskOfSTI(x) — x can increase the risk of sexually transmitted infections
+ChoiceText(c, i) — choice c has the text i
+AbbreviationForSTD(i) — item i is the abbreviation for sexually transmitted disease
+AlignsWithRisk(i) — item i aligns with the risk of sexually transmitted infections
+DoesNotLogicallyFollow(c) — choice c does not logically follow from procreating with many individuals
+Answer(c) — c is the correct choice
+Constants:
+scenario, sex_with_many_partners, std, choice_d
+
+## FACTS
+FACT-1: [P0] The scenario is interpreted as sexual activity with many partners :: InterpretedAsSexWithManyPartners(scenario)
+FACT-2: [P1] Having sex with many partners can increase the risk of sexually transmitted infections :: IncreasesRiskOfSTI(sex_with_many_partners)
+FACT-3: [P2] Among the choices, "std" is the abbreviation for sexually transmitted disease :: AbbreviationForSTD(std)
+FACT-4: [P2] Choice D is the text "std" :: ChoiceText(choice_d, std)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] The abbreviation for sexually transmitted disease aligns with the risk of sexually transmitted infections :: ∀i (AbbreviationForSTD(i) → AlignsWithRisk(i))
+RULE-2: [P4] A choice whose text aligns with the risk of sexually transmitted infections is the answer :: ∀c∀i (ChoiceText(c, i) ∧ AlignsWithRisk(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] "std" aligns with that risk, from FACT-3 and RULE-1 by Modus Ponens :: AlignsWithRisk(std)
+INF-2: [P4] The answer is choice D, from FACT-4, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

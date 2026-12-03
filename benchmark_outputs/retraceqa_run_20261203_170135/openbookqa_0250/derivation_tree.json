@@ -1,0 +1,204 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P4] Choice A is \"they get low sunlight\"",
+      "formula": "ChoiceText(choice_a, they_get_low_sunlight)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P5] Choice B is \"deserts get surplus sun\"",
+      "formula": "ChoiceText(choice_b, deserts_get_surplus_sun)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P6] Choice C is \"deserts get little sun\"",
+      "formula": "ChoiceText(choice_c, deserts_get_little_sun)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P7] Choice D is \"deserts are always cloudy\"",
+      "formula": "ChoiceText(choice_d, deserts_are_always_cloudy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P4] The statement \"they get low sunlight\" is too absolute and does not capture the essence of what defines a desert",
+      "formula": "TooAbsoluteStatement(they_get_low_sunlight)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Deserts are characterized by high sunshine, so \"they get low sunlight\" is simply false. It is not \"too absolute.\"",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P5] The statement \"deserts get surplus sun\" is incorrect",
+      "formula": "IncorrectStatement(deserts_get_surplus_sun)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Deserts do receive abundant sun, so \"deserts get surplus sun\" is the correct choice, not an incorrect one.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P7] The statement \"deserts are always cloudy\" is incorrect",
+      "formula": "IncorrectStatement(deserts_are_always_cloudy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] \"deserts get little sun\" seems more accurate",
+      "formula": "SeemsMoreAccurate(deserts_get_little_sun)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Deserts get a lot of sun, so \"get little sun\" is not more accurate.",
+      "error": true
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P6] The term \"get little sun\" is more neutral and accurately reflects the relationship between deserts and sunlight",
+      "formula": "NeutralAndAccuratelyReflectsRelationship(deserts_get_little_sun)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"Get little sun\" misstates the relationship, because deserts get abundant sunlight. It is not a neutral or accurate description.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose content is too absolute and does not capture the essence of what defines a desert is not the best answer",
+      "formula": "\u2200c\u2200t (ChoiceText(c, t) \u2227 TooAbsoluteStatement(t) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] A choice whose content is incorrect is not the best answer",
+      "formula": "\u2200c\u2200t (ChoiceText(c, t) \u2227 IncorrectStatement(t) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P8] A choice whose content seems more accurate and is neutral and accurately reflects the relationship between deserts and sunlight is the most accurate answer",
+      "formula": "\u2200c\u2200t (ChoiceText(c, t) \u2227 SeemsMoreAccurate(t) \u2227 NeutralAndAccuratelyReflectsRelationship(t) \u2192 MostAccurateAnswer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P8] The most accurate answer is the correct choice",
+      "formula": "\u2200c (MostAccurateAnswer(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Choice A is not the best answer, from FACT-1, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-1",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] Choice B is not the best answer, from FACT-2, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-2",
+        "FACT-6",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P7] Choice D is not the best answer, from FACT-4, FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-4",
+        "FACT-7",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P8] Choice C is the most accurate answer, from FACT-3, FACT-8, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "MostAccurateAnswer(choice_c)",
+      "premises": [
+        "FACT-3",
+        "FACT-8",
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P9] The answer is choice C, from INF-4 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "INF-4",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Deserts are characterized by high sunshine, so \"they get low sunlight\" is simply false. It is not \"too absolute.\""
+    },
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "Deserts do receive abundant sun, so \"deserts get surplus sun\" is the correct choice, not an incorrect one."
+    },
+    {
+      "node": "FACT-8",
+      "stage": "verify",
+      "message": "Deserts get a lot of sun, so \"get little sun\" is not more accurate."
+    },
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "\"Get little sun\" misstates the relationship, because deserts get abundant sunlight. It is not a neutral or accurate description."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

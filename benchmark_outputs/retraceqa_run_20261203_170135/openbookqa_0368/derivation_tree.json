@@ -1,0 +1,211 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] An octopus is a marine animal",
+      "formula": "MarineAnimal(octopus_1)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] An octopus can swim and escape danger by swimming",
+      "formula": "CanEscapeDangerBySwimming(octopus_1)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] When in danger and unable to swim, the octopus must seek a way to avoid or survive the threat",
+      "formula": "MustSeekWayToAvoidOrSurviveThreat(octopus_1)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Option A is mimicking other things",
+      "formula": "ChoiceMimicOtherThings(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Mimicking other things doesn't relate to an octopus's survival in a dangerous situation",
+      "formula": "DoesNotRelateToSurvivalInDanger(choice_a)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Mimicking other things (camouflage and mimicry) is a real octopus survival tactic, so it does relate to survival in danger.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Option B is melting into sand",
+      "formula": "ChoiceMeltIntoSand(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Melting into sand is not a possible option as octopuses are not able to transform into sand",
+      "formula": "NotPossibleForOctopus(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] Option C is creating new homes",
+      "formula": "ChoiceCreateNewHomes(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] Creating new homes does not address an octopus's immediate response to danger",
+      "formula": "DoesNotAddressImmediateResponseToDanger(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P6] Option D is mocking other fish",
+      "formula": "ChoiceMockOtherFish(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P6] Mocking other fish is not a survival tactic in a dangerous situation",
+      "formula": "NotSurvivalTactic(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] A choice that does not relate to an octopus's survival in danger is ruled out",
+      "formula": "\u2200c (DoesNotRelateToSurvivalInDanger(c) \u2192 Ruled_Out(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A choice that is not possible for an octopus is ruled out",
+      "formula": "\u2200c (NotPossibleForOctopus(c) \u2192 Ruled_Out(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] A choice that does not address an octopus's immediate response to danger is ruled out",
+      "formula": "\u2200c (DoesNotAddressImmediateResponseToDanger(c) \u2192 Ruled_Out(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P6] A choice that is not a survival tactic in danger is ruled out",
+      "formula": "\u2200c (NotSurvivalTactic(c) \u2192 Ruled_Out(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P7] If all four choices are ruled out, none of the choices describe what an octopus may do in danger",
+      "formula": "\u2200x (Ruled_Out(choice_a) \u2227 Ruled_Out(choice_b) \u2227 Ruled_Out(choice_c) \u2227 Ruled_Out(choice_d) \u2192 NoneOfChoicesDescribe(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Option A is ruled out, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Ruled_Out(choice_a)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Option B is ruled out, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Ruled_Out(choice_b)",
+      "premises": [
+        "FACT-7",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] Option C is ruled out, from FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Ruled_Out(choice_c)",
+      "premises": [
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P6] Option D is ruled out, from FACT-11 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Ruled_Out(choice_d)",
+      "premises": [
+        "FACT-11",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P7] None of the choices accurately describe what an octopus may do when in danger and unable to swim, from INF-1, INF-2, INF-3, INF-4 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "NoneOfChoicesDescribe(octopus_1)",
+      "premises": [
+        "INF-1",
+        "INF-2",
+        "INF-3",
+        "INF-4",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Mimicking other things (camouflage and mimicry) is a real octopus survival tactic, so it does relate to survival in danger."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

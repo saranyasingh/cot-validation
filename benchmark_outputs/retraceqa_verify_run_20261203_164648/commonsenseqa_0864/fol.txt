@@ -1,0 +1,45 @@
+## VOCABULARY
+Predicates:
+CanBeSealedAndUsedToStoreItems(x) — x is something that can be sealed and used to store items
+SealedContainerWithClosableDoors(x) — x is a common sealed container with doors that can be closed
+PlausibleForStoringOldFilm(x) — it is plausible to store an old film in x
+IsAWrapNotAPlace(x) — x is a wrap, not a place
+IsALocation(x) — x is a location
+IsANaturalSpace(x) — x is a natural space
+IsAnObjectNotSealedPlace(x) — x is an object, not a sealed place
+DoesNotFitWell(x) — x does not fit well
+ChoiceText(c, x) — choice c has the content x
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, clingfilm, disneyland, cave, movie, cabinet, old_film
+
+## FACTS
+FACT-1: [P0] The phrase "sealed what" suggests looking for something that can be sealed and used to store items (the cabinet is taken as such a thing) :: CanBeSealedAndUsedToStoreItems(cabinet)
+FACT-2: [P1] A cabinet is a common sealed container with doors that can be closed :: SealedContainerWithClosableDoors(cabinet)
+FACT-3: [P2] Clingfilm is a wrap, not a place :: IsAWrapNotAPlace(clingfilm)
+FACT-4: [P2] Disneyland is a location :: IsALocation(disneyland)
+FACT-5: [P2] A cave is a natural space :: IsANaturalSpace(cave)
+FACT-6: [P2] A movie is an object, not a sealed place :: IsAnObjectNotSealedPlace(movie)
+FACT-7: [P3] Choice D is cabinet :: ChoiceText(choice_d, cabinet)
+FACT-8: [P2] Clingfilm is the content of choice A :: ChoiceText(choice_a, clingfilm)
+FACT-9: [P2] Disneyland is the content of choice B :: ChoiceText(choice_b, disneyland)
+FACT-10: [P2] Cave is the content of choice C :: ChoiceText(choice_c, cave)
+FACT-11: [P2] Movie is the content of choice E :: ChoiceText(choice_e, movie)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] A sealed container with closable doors is plausible for storing an old film :: ∀x (SealedContainerWithClosableDoors(x) → PlausibleForStoringOldFilm(x))
+RULE-2: [P2] A wrap, not a place, does not fit well :: ∀x (IsAWrapNotAPlace(x) → DoesNotFitWell(x))
+RULE-3: [P2] A location does not fit well :: ∀x (IsALocation(x) → DoesNotFitWell(x))
+RULE-4: [P2] A natural space does not fit well :: ∀x (IsANaturalSpace(x) → DoesNotFitWell(x))
+RULE-5: [P2] An object, not a sealed place, does not fit well :: ∀x (IsAnObjectNotSealedPlace(x) → DoesNotFitWell(x))
+RULE-6: [P3] A choice whose content is plausible for storing an old film and can be sealed and used to store items is the best choice :: ∀c∀x (ChoiceText(c, x) ∧ PlausibleForStoringOldFilm(x) ∧ CanBeSealedAndUsedToStoreItems(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] A cabinet is plausible for storing an old film, from FACT-2 and RULE-1 by Modus Ponens :: PlausibleForStoringOldFilm(cabinet)
+INF-2: [P2] Clingfilm does not fit well, from FACT-3 and RULE-2 by Modus Ponens :: DoesNotFitWell(clingfilm)
+INF-3: [P2] Disneyland does not fit well, from FACT-4 and RULE-3 by Modus Ponens :: DoesNotFitWell(disneyland)
+INF-4: [P2] A cave does not fit well, from FACT-5 and RULE-4 by Modus Ponens :: DoesNotFitWell(cave)
+INF-5: [P2] A movie does not fit well, from FACT-6 and RULE-5 by Modus Ponens :: DoesNotFitWell(movie)
+INF-6: [P3] Choice D is the answer, from FACT-7, INF-1, FACT-1 and RULE-6 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

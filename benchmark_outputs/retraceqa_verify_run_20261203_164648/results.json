@@ -1,0 +1,2486 @@
+[
+  {
+    "id": "commonsenseqa_0864",
+    "question": "Question: Danny found an old film in a sealed what?\nChoices:\nA. clingfilm\nB. disneyland\nC. cave\nD. cabinet\nE. movie",
+    "expected": "D",
+    "cot_answer": "D",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "D",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 14935,
+      "output_tokens": 4697,
+      "total_cost_usd": 0.088857,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 111,
+          "output_tokens": 1786,
+          "cost_usd": 0.00072
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 14824,
+          "output_tokens": 2911,
+          "cost_usd": 0.088137
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The phrase \"sealed what\" suggests looking for something that can be sealed and used to store items (the cabinet is taken as such a thing)",
+          "formula": "CanBeSealedAndUsedToStoreItems(cabinet)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] A cabinet is a common sealed container with doors that can be closed",
+          "formula": "SealedContainerWithClosableDoors(cabinet)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Clingfilm is a wrap, not a place",
+          "formula": "IsAWrapNotAPlace(clingfilm)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Disneyland is a location",
+          "formula": "IsALocation(disneyland)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P2] A cave is a natural space",
+          "formula": "IsANaturalSpace(cave)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-6": {
+          "type": "fact",
+          "gloss": "[P2] A movie is an object, not a sealed place",
+          "formula": "IsAnObjectNotSealedPlace(movie)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-7": {
+          "type": "fact",
+          "gloss": "[P3] Choice D is cabinet",
+          "formula": "ChoiceText(choice_d, cabinet)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-8": {
+          "type": "fact",
+          "gloss": "[P2] Clingfilm is the content of choice A",
+          "formula": "ChoiceText(choice_a, clingfilm)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-9": {
+          "type": "fact",
+          "gloss": "[P2] Disneyland is the content of choice B",
+          "formula": "ChoiceText(choice_b, disneyland)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-10": {
+          "type": "fact",
+          "gloss": "[P2] Cave is the content of choice C",
+          "formula": "ChoiceText(choice_c, cave)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-11": {
+          "type": "fact",
+          "gloss": "[P2] Movie is the content of choice E",
+          "formula": "ChoiceText(choice_e, movie)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] A sealed container with closable doors is plausible for storing an old film",
+          "formula": "\u2200x (SealedContainerWithClosableDoors(x) \u2192 PlausibleForStoringOldFilm(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P2] A wrap, not a place, does not fit well",
+          "formula": "\u2200x (IsAWrapNotAPlace(x) \u2192 DoesNotFitWell(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-3": {
+          "type": "rule",
+          "gloss": "[P2] A location does not fit well",
+          "formula": "\u2200x (IsALocation(x) \u2192 DoesNotFitWell(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-4": {
+          "type": "rule",
+          "gloss": "[P2] A natural space does not fit well",
+          "formula": "\u2200x (IsANaturalSpace(x) \u2192 DoesNotFitWell(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-5": {
+          "type": "rule",
+          "gloss": "[P2] An object, not a sealed place, does not fit well",
+          "formula": "\u2200x (IsAnObjectNotSealedPlace(x) \u2192 DoesNotFitWell(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-6": {
+          "type": "rule",
+          "gloss": "[P3] A choice whose content is plausible for storing an old film and can be sealed and used to store items is the best choice",
+          "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 PlausibleForStoringOldFilm(x) \u2227 CanBeSealedAndUsedToStoreItems(x) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P1] A cabinet is plausible for storing an old film, from FACT-2 and RULE-1 by Modus Ponens",
+          "formula": "PlausibleForStoringOldFilm(cabinet)",
+          "premises": [
+            "FACT-2",
+            "RULE-1"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P2] Clingfilm does not fit well, from FACT-3 and RULE-2 by Modus Ponens",
+          "formula": "DoesNotFitWell(clingfilm)",
+          "premises": [
+            "FACT-3",
+            "RULE-2"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-3": {
+          "type": "inference",
+          "gloss": "[P2] Disneyland does not fit well, from FACT-4 and RULE-3 by Modus Ponens",
+          "formula": "DoesNotFitWell(disneyland)",
+          "premises": [
+            "FACT-4",
+            "RULE-3"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-4": {
+          "type": "inference",
+          "gloss": "[P2] A cave does not fit well, from FACT-5 and RULE-4 by Modus Ponens",
+          "formula": "DoesNotFitWell(cave)",
+          "premises": [
+            "FACT-5",
+            "RULE-4"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-5": {
+          "type": "inference",
+          "gloss": "[P2] A movie does not fit well, from FACT-6 and RULE-5 by Modus Ponens",
+          "formula": "DoesNotFitWell(movie)",
+          "premises": [
+            "FACT-6",
+            "RULE-5"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-6": {
+          "type": "inference",
+          "gloss": "[P3] Choice D is the answer, from FACT-7, INF-1, FACT-1 and RULE-6 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_d)",
+          "premises": [
+            "FACT-7",
+            "INF-1",
+            "FACT-1",
+            "RULE-6"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-6",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "openbookqa_0227",
+    "question": "Question: Tapping a drumstick to a drum will\nChoices:\nA. reverberate when touched together\nB. vibrate when next to each other\nC. shake around when near\nD. put each other down",
+    "expected": "A",
+    "cot_answer": "A",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "A",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13251,
+      "output_tokens": 2751,
+      "total_cost_usd": 0.049502,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 122,
+          "output_tokens": 2134,
+          "cost_usd": 0.00086
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13129,
+          "output_tokens": 617,
+          "cost_usd": 0.048642
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] A drumstick taps a drum",
+          "formula": "TapsDrum(drumstick)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] When a drumstick taps a drum, the drumhead vibrates",
+          "formula": "DrumheadVibrates(drumstick)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] The vibration of the drumhead produces sound",
+          "formula": "ProducesSound(drumstick)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P1] The sound is heard as reverberation",
+          "formula": "HeardAsReverberation(drumstick)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        }
+      },
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0259",
+    "question": "Question: Where, on the periodic table, is the element type that is less common?\nChoices:\nA. third page\nB. hydrogen\nC. weater\nD. Elemental\nE. top level of pyramid\nF. not included\nG. right corner\nH. mineral",
+    "expected": "G",
+    "outcome": "ERROR",
+    "error": "AdapterParseError('The LM returned an empty or null response.\\n\\nAdapter JSONAdapter failed to parse the LM response. \\n\\nLM Response:  \\n\\nExpected to find output fields in the LM response: [structured_fol] \\n\\n')",
+    "cost": {
+      "calls": 3,
+      "input_tokens": 17641,
+      "output_tokens": 2626,
+      "total_cost_usd": 0.063357,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 135,
+          "output_tokens": 1956,
+          "cost_usd": 0.000789
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 2,
+          "input_tokens": 17506,
+          "output_tokens": 670,
+          "cost_usd": 0.062568
+        }
+      }
+    }
+  },
+  {
+    "id": "strategyqa_0523",
+    "question": "Question: Can you find Bugs Bunny at Space Mountain?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_answer": "no",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": false,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 2,
+      "input_tokens": 8786,
+      "output_tokens": 1314,
+      "total_cost_usd": 0.028031,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 91,
+          "output_tokens": 1217,
+          "cost_usd": 0.000491
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 1,
+          "input_tokens": 8695,
+          "output_tokens": 97,
+          "cost_usd": 0.02754
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {},
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0394",
+    "question": "Question: What do you need to do to use television if it is already turned on?\nChoices:\nA. get wet\nB. open eyes\nC. kill\nD. plug in\nE. first turn on power",
+    "expected": "B",
+    "cot_answer": "B",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "B",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 5,
+      "input_tokens": 22495,
+      "output_tokens": 4483,
+      "total_cost_usd": 0.110692,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 121,
+          "output_tokens": 1622,
+          "cost_usd": 0.000655
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 22374,
+          "output_tokens": 2861,
+          "cost_usd": 0.110037
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] The TV is already turned on",
+          "formula": "AlreadyOn(tv)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] One just needs to see the screen",
+          "formula": "NeedsToSeeScreen(tv)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Choice B is opening one's eyes",
+          "formula": "ChoiceText(choice_b, open_eyes)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] If the TV is already turned on, you don't need to turn it on or plug it in",
+          "formula": "\u2200x (AlreadyOn(x) \u2192 (\u00acNeedsTurningOn(x) \u2227 \u00acNeedsPluggingIn(x)))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P1] Needing to see the screen means opening your eyes",
+          "formula": "\u2200x (NeedsToSeeScreen(x) \u2192 NeedsOpeningEyes(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-3": {
+          "type": "rule",
+          "gloss": "[P2] The choice whose content is what is needed (opening eyes) is the answer",
+          "formula": "\u2200c (ChoiceText(c, open_eyes) \u2227 NeedsOpeningEyes(tv) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P1] One doesn't need to turn the TV on or plug it in, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "\u00acNeedsTurningOn(tv) \u2227 \u00acNeedsPluggingIn(tv)",
+          "premises": [
+            "FACT-1",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P1] One needs to open one's eyes, from FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "NeedsOpeningEyes(tv)",
+          "premises": [
+            "FACT-2",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-3": {
+          "type": "inference",
+          "gloss": "[P2] The answer is choice B, from FACT-3, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_b)",
+          "premises": [
+            "FACT-3",
+            "INF-2",
+            "RULE-3"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-3",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "openbookqa_0153",
+    "question": "Question: Pasta may be cooked in water when\nChoices:\nA. the water is warm\nB. the water is on the stove\nC. water is bubbling from applied warmth\nD. the pasta is very fresh",
+    "expected": "C",
+    "cot_answer": "C",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "C",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13727,
+      "output_tokens": 4426,
+      "total_cost_usd": 0.074031,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 120,
+          "output_tokens": 2273,
+          "cost_usd": 0.000915
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13607,
+          "output_tokens": 2153,
+          "cost_usd": 0.073116
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] Pasta is cooked by immersing it in water that is hot enough to cook it",
+          "formula": "CookedByImmersionInHotEnoughWater(pasta)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] Warm water is not sufficient to cook pasta",
+          "formula": "\u00acSufficientToCookPasta(warm_water)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] The water must reach a high temperature to soften the pasta",
+          "formula": "HighTemperatureNeededToSoften(pasta)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Boiling water shows active bubbling caused by heat",
+          "formula": "ShowsActiveBubblingCausedByHeat(boiling_water)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P3] Among the options, only C describes water bubbling from applied warmth",
+          "formula": "OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(choice_c)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] The only option that describes water bubbling from applied warmth is the correct choice",
+          "formula": "\u2200x (OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(x) \u2192 Answer(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] Choice C is the answer, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_c)",
+          "premises": [
+            "FACT-5",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0182",
+    "question": "Question: What can measure hurricanes?\nChoices:\nA. Cladistics\nB. how they move\nC. lamphreys\nD. tornadoes\nE. rainfall\nF. animals\nG. anemometers\nH. marine",
+    "expected": "G",
+    "cot_answer": "G",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13596,
+      "output_tokens": 2460,
+      "total_cost_usd": 0.057431,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 126,
+          "output_tokens": 1362,
+          "cost_usd": 0.000551
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13470,
+          "output_tokens": 1098,
+          "cost_usd": 0.05688
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] Hurricanes are storms defined by very strong winds",
+          "formula": "DefinedByVeryStrongWinds(hurricanes)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] Anemometers are instruments that measure wind speed",
+          "formula": "MeasuresWindSpeed(anemometers)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] Wind speed is a key parameter in hurricanes",
+          "formula": "KeyParameterInHurricanes(wind_speed)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Choice G is anemometers",
+          "formula": "ChoiceText(choice_g, anemometers)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P0] For anything defined by very strong winds, measuring wind is essential",
+          "formula": "\u2200x (DefinedByVeryStrongWinds(x) \u2192 MeasuringWindIsEssentialFor(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P0] Measuring wind is essential for hurricanes, from FACT-1 and RULE-1 by Modus Ponens",
+          "formula": "MeasuringWindIsEssentialFor(hurricanes)",
+          "premises": [
+            "FACT-1",
+            "RULE-1"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P2] The correct choice is G, from the reasoning's cited steps INF-1, FACT-2, FACT-3 and FACT-4",
+          "formula": "Answer(choice_g)",
+          "premises": [],
+          "inference_rule": null,
+          "tptp_status": "NOT PROVED",
+          "tptp_reason": "inference does not follow from axioms",
+          "error": true
+        }
+      },
+      "root": "INF-2",
+      "errors": [
+        {
+          "node": "INF-2",
+          "stage": "tptp",
+          "message": "inference does not follow from axioms"
+        }
+      ],
+      "error_stages": [
+        "tptp"
+      ]
+    }
+  },
+  {
+    "id": "strategyqa_0221",
+    "question": "Question: Was Snoop Dogg's debut studio album released on the weekend?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_answer": "no",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": false,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 2,
+      "input_tokens": 8765,
+      "output_tokens": 2382,
+      "total_cost_usd": 0.02841,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 96,
+          "output_tokens": 2283,
+          "cost_usd": 0.000918
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 1,
+          "input_tokens": 8669,
+          "output_tokens": 99,
+          "cost_usd": 0.027492
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {},
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0776",
+    "question": "Question: What is the primary purpose of cars?\nChoices:\nA. cost money\nB. slow down\nC. move people\nD. turn right\nE. get girls",
+    "expected": "C",
+    "outcome": "ERROR",
+    "error": "AdapterParseError('The LM returned an empty or null response.\\n\\nAdapter JSONAdapter failed to parse the LM response. \\n\\nLM Response:  \\n\\nExpected to find output fields in the LM response: [structured_fol] \\n\\n')",
+    "cost": {
+      "calls": 3,
+      "input_tokens": 17596,
+      "output_tokens": 2035,
+      "total_cost_usd": 0.065477,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 112,
+          "output_tokens": 1199,
+          "cost_usd": 0.000485
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 2,
+          "input_tokens": 17484,
+          "output_tokens": 836,
+          "cost_usd": 0.064992
+        }
+      }
+    }
+  },
+  {
+    "id": "openbookqa_0073",
+    "question": "Question: What does the respiratory system transfer to the circulatory system?\nChoices:\nA. food\nB. water\nC. nutrients\nD. O",
+    "expected": "D",
+    "cot_answer": "D",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "D",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 5,
+      "input_tokens": 21835,
+      "output_tokens": 2199,
+      "total_cost_usd": 0.076815,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 107,
+          "output_tokens": 1463,
+          "cost_usd": 0.000591
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 21728,
+          "output_tokens": 736,
+          "cost_usd": 0.076224
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] The respiratory system exchanges gases with the blood",
+          "formula": "ExchangesGasesWithBlood(respiratory_system)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] The respiratory system delivers oxygen to the circulatory system",
+          "formula": "DeliversOxygenToCirculatorySystem(respiratory_system)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        }
+      },
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0083",
+    "question": "Question: the Moh's scale of hardness is used by doing what to the materials\nChoices:\nA. heating\nB. tool extensions\nC. protection\nD. classified\nE. scratching\nF. as a base\nG. how they move\nH. Cladistics",
+    "expected": "E",
+    "cot_answer": "E",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "E",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13830,
+      "output_tokens": 2187,
+      "total_cost_usd": 0.058631,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 133,
+          "output_tokens": 1046,
+          "cost_usd": 0.000425
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13697,
+          "output_tokens": 1141,
+          "cost_usd": 0.058206
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The Mohs scale is a method for comparing how hard minerals are, based on their scratch resistance",
+          "formula": "MohsScaleComparesHardness(mohs_scale)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] In testing, you try to scratch a mineral with a reference mineral of known hardness, or see if the mineral can be scratched by the reference",
+          "formula": "TestedByScratching(mohs_scale)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] The result is a relative hardness ordering: harder minerals scratch softer ones, softer minerals are scratched",
+          "formula": "HarderScratchesSofter(mohs_scale)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P3] Among the options, the activity described is scratching",
+          "formula": "ActivityDescribedIsScratching(scratching)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P3] Choice E is scratching",
+          "formula": "ChoiceText(choice_e, scratching)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] If the activity described is scratching and a choice has scratching as its content, that choice is the correct answer",
+          "formula": "\u2200c\u2200x (ActivityDescribedIsScratching(x) \u2227 ChoiceText(c, x) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] Choice E is the answer, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_e)",
+          "premises": [
+            "FACT-4",
+            "FACT-5",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "strategyqa_0547",
+    "question": "Question: Would Temujin hypothetically be jealous of Charlemagne's conquests?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_answer": "no",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": false,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 1,
+      "input_tokens": 97,
+      "output_tokens": 1914,
+      "total_cost_usd": 0.00077,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 97,
+          "output_tokens": 1914,
+          "cost_usd": 0.00077
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {},
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0430",
+    "question": "Question: Where are you if your bieifcase is going through an x-ray machine?\nChoices:\nA. luggage store\nB. courtroom\nC. airport\nD. office building\nE. hand",
+    "expected": "C",
+    "cot_answer": "C",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "C",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13623,
+      "output_tokens": 2087,
+      "total_cost_usd": 0.055871,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 117,
+          "output_tokens": 1093,
+          "cost_usd": 0.000443
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13506,
+          "output_tokens": 994,
+          "cost_usd": 0.055428
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The scene is a briefcase passing through an x-ray machine",
+          "formula": "BriefcaseThroughXRay(scene)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P0] A briefcase passing through an x-ray machine is a common security check",
+          "formula": "CommonSecurityCheck(xray_screening)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] X-ray screening is typically found where people travel with luggage, especially at travel hubs",
+          "formula": "FoundWherePeopleTravelWithLuggage(xray_screening)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Choice C is an airport",
+          "formula": "IsAirport(choice_c)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P2] The airport is the setting that fits this scenario",
+          "formula": "FitsScenario(airport)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] A choice that is an airport and is the setting that fits the scenario is the correct choice, so any choice whose item is an airport is correct",
+          "formula": "\u2200x (IsAirport(x) \u2192 Answer(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] The correct choice is C, from FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_c)",
+          "premises": [
+            "FACT-4",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "openbookqa_0381",
+    "question": "Question: An animal might pant\nChoices:\nA. on a sunny day\nB. during a rain storm\nC. when it is snowing\nD. during the night time",
+    "expected": "A",
+    "cot_answer": "A",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "A",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13652,
+      "output_tokens": 2469,
+      "total_cost_usd": 0.05859,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 113,
+          "output_tokens": 1306,
+          "cost_usd": 0.000528
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13539,
+          "output_tokens": 1163,
+          "cost_usd": 0.058062
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] Panting is a way that many animals cool themselves when they get hot or tired",
+          "formula": "CoolingBehaviorWhenHotOrTired(panting)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] Panting commonly occurs on hot, sunny days",
+          "formula": "CommonlyOccursOn(panting, sunny_day)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] On a rain storm, panting is less necessary",
+          "formula": "LessNecessaryDuring(panting, rain_storm)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] When snowing, panting is less necessary",
+          "formula": "LessNecessaryDuring(panting, snowing)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P2] At night when it's cooler, panting is less necessary",
+          "formula": "LessNecessaryDuring(panting, night_cooler)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-6": {
+          "type": "fact",
+          "gloss": "[P3] Option A is on a sunny day",
+          "formula": "ChoiceText(choice_a, sunny_day)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] Any option whose content is something panting commonly occurs on best fits panting",
+          "formula": "\u2200x\u2200y (ChoiceText(x, y) \u2227 CommonlyOccursOn(panting, y) \u2192 BestFitsPanting(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] Option A, on a sunny day, best fits panting, from FACT-6, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "BestFitsPanting(choice_a)",
+          "premises": [
+            "FACT-6",
+            "FACT-2",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0376",
+    "question": "Question: the work horses of the sponge have tiny hairs that trap what?\nChoices:\nA. tissue\nB. keratin\nC. particles\nD. light\nE. cartilage\nF. as a base\nG. prokaryotes\nH. antigens",
+    "expected": "C",
+    "cot_answer": "C",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "C",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13107,
+      "output_tokens": 1554,
+      "total_cost_usd": 0.045177,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 131,
+          "output_tokens": 1169,
+          "cost_usd": 0.000474
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 12976,
+          "output_tokens": 385,
+          "cost_usd": 0.044703
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] Sponges use choanocytes (collar cells) with microvilli to trap food particles from the water as it flows through the sponge",
+          "formula": "UsesChoanocytesWithMicrovilliToTrapFood(sponges)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        }
+      },
+      "root": null,
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "strategyqa_0409",
+    "question": "Question: Is lunch on the beach a good activity to spot the full circle of a rainbow?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_answer": "no",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "no",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 5,
+      "input_tokens": 23470,
+      "output_tokens": 6856,
+      "total_cost_usd": 0.137933,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 99,
+          "output_tokens": 2399,
+          "cost_usd": 0.000965
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 23371,
+          "output_tokens": 4457,
+          "cost_usd": 0.136968
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P2] On a beach you are typically at near sea level (lunch on the beach)",
+          "formula": "NearSeaLevel(lunch_on_beach)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P2] On a beach the sand and water horizon block the lower part of the circle",
+          "formula": "LowerPartOfCircleBlocked(lunch_on_beach)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P3] The lunch scenario on the beach does not commonly provide the required height or complete 360-degree mist",
+          "formula": "DoesNotCommonlyProvideHeightOrFullMist(lunch_on_beach)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] A full circle rainbow can appear if droplets surround the observer in all directions and nothing blocks the circle",
+          "formula": "\u2200x (SurroundedByDropletsInAllDirections(x) \u2227 NothingBlockingCircle(x) \u2192 CanSeeFullCircleRainbow(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P2] If you are near sea level and the horizon blocks the lower part of the circle, you usually see only the upper arc",
+          "formula": "\u2200x (NearSeaLevel(x) \u2227 LowerPartOfCircleBlocked(x) \u2192 SeesOnlyUpperArc(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-3": {
+          "type": "rule",
+          "gloss": "[P4] A situation that does not commonly provide the required height or complete mist is not a good activity to spot the full circle of a rainbow",
+          "formula": "\u2200x (DoesNotCommonlyProvideHeightOrFullMist(x) \u2192 NotGoodToSpotFullCircle(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-4": {
+          "type": "rule",
+          "gloss": "[P4] Something that is not a good activity to spot the full circle is not a good activity to spot the full circle (answer is no)",
+          "formula": "\u2200x (NotGoodToSpotFullCircle(x) \u2192 \u00acGoodToSpotFullCircle(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P2] On the beach you usually see only the upper arc, from FACT-1, FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "SeesOnlyUpperArc(lunch_on_beach)",
+          "premises": [
+            "FACT-1",
+            "FACT-2",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P4] Lunch on the beach is not a good activity to spot the full circle of a rainbow, from FACT-3 and RULE-3 by Universal Instantiation and Modus Ponens",
+          "formula": "NotGoodToSpotFullCircle(lunch_on_beach)",
+          "premises": [
+            "FACT-3",
+            "RULE-3"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-3": {
+          "type": "inference",
+          "gloss": "[P5] The answer is no: lunch on the beach is not a good activity to spot the full circle, from INF-2 and RULE-4 by Universal Instantiation and Modus Ponens",
+          "formula": "\u00acGoodToSpotFullCircle(lunch_on_beach)",
+          "premises": [
+            "INF-2",
+            "RULE-4"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-3",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0041",
+    "question": "Question: John wanted to clean all of the dust out of his place before settling down to watch his favorite shows.  What might he hardest do dust?\nChoices:\nA. closet\nB. under the bed\nC. television\nD. attic\nE. most buildings",
+    "expected": "D",
+    "cot_answer": "D",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": false,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 3,
+      "input_tokens": 11023,
+      "output_tokens": 3583,
+      "total_cost_usd": 0.063681,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 131,
+          "output_tokens": 1558,
+          "cost_usd": 0.00063
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 2,
+          "input_tokens": 10892,
+          "output_tokens": 2025,
+          "cost_usd": 0.063051
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] The attic is usually far above, accessed by stairs or a ladder",
+          "formula": "FarAboveAccessedByStairsOrLadder(attic)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] The attic tends to be very dusty and cluttered",
+          "formula": "VeryDustyAndCluttered(attic)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Under the bed is a more accessible or smaller area to clean",
+          "formula": "MoreAccessibleOrSmallerAreaToClean(under_bed)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] The closet is a more accessible or smaller area to clean",
+          "formula": "MoreAccessibleOrSmallerAreaToClean(closet)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P2] The TV is a more accessible or smaller area to clean",
+          "formula": "MoreAccessibleOrSmallerAreaToClean(tv)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-6": {
+          "type": "fact",
+          "gloss": "[P2] The choice about buildings isn't a dusting location",
+          "formula": "NotADustingLocation(buildings)",
+          "verify_status": "UNSUPPORTED",
+          "verify_reason": "\"most buildings\" is a choice (E), and buildings can be dusted, though it is a comparatively poor fit for the question.",
+          "error": true
+        },
+        "FACT-7": {
+          "type": "fact",
+          "gloss": "[P3] Choice D is the attic (implicit in the final answer D)",
+          "formula": "ChoiceText(choice_d, attic)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] Anything usually far above, accessed by stairs or a ladder, and very dusty and cluttered is the hardest to dust",
+          "formula": "\u2200x (FarAboveAccessedByStairsOrLadder(x) \u2227 VeryDustyAndCluttered(x) \u2192 HardestToDust(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P3] The choice whose content is the hardest to dust is the answer",
+          "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 HardestToDust(x) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P1] The attic is the hardest to dust, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "HardestToDust(attic)",
+          "premises": [
+            "FACT-1",
+            "FACT-2",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "NOT_CHECKED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P3] Choice D is the answer, from FACT-7, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_d)",
+          "premises": [
+            "FACT-7",
+            "INF-1",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "NOT_CHECKED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-2",
+      "errors": [
+        {
+          "node": "FACT-6",
+          "stage": "verify",
+          "message": "\"most buildings\" is a choice (E), and buildings can be dusted, though it is a comparatively poor fit for the question."
+        }
+      ],
+      "error_stages": [
+        "verify"
+      ]
+    }
+  },
+  {
+    "id": "openbookqa_0253",
+    "question": "Question: I'm an animal with a white fur and a large fluffy tail that lives in arctic regions; what am I?\nChoices:\nA. weasel\nB. snow fox\nC. wolf\nD. polar bear",
+    "expected": "B",
+    "cot_answer": "B",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "B",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13474,
+      "output_tokens": 2514,
+      "total_cost_usd": 0.054926,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 121,
+          "output_tokens": 1565,
+          "cost_usd": 0.000632
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13353,
+          "output_tokens": 949,
+          "cost_usd": 0.054294
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] An arctic fox is known for its white winter fur",
+          "formula": "KnownForWhiteWinterFur(arctic_fox)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] An arctic fox has a large fluffy tail",
+          "formula": "HasLargeFluffyTail(arctic_fox)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] An arctic fox lives in Arctic regions",
+          "formula": "LivesInArcticRegions(arctic_fox)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P1] Option B is snow fox",
+          "formula": "ChoiceText(choice_b, snow_fox)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P1] Among the options, B (snow fox) matches",
+          "formula": "MatchesArcticFox(choice_b)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] The matching option is the answer",
+          "formula": "\u2200c (MatchesArcticFox(c) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P2] The answer is B, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_b)",
+          "premises": [
+            "FACT-5",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0385",
+    "question": "Question: the type of material through which sound passes changes the what?\nChoices:\nA. vibrating mass\nB. occurs over a wide range\nC. passage of time\nD. relationship\nE. rapid changes occur\nF. 70-75 degrees Fahrenheit\nG. sound vibrations\nH. sound of silence",
+    "expected": "G",
+    "cot_answer": "G",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "G",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13609,
+      "output_tokens": 2411,
+      "total_cost_usd": 0.056051,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 140,
+          "output_tokens": 1406,
+          "cost_usd": 0.000569
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13469,
+          "output_tokens": 1005,
+          "cost_usd": 0.055482
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The question asks what changes when sound passes through different materials",
+          "formula": "QuestionAsksWhatChangesWhenSoundPassesThroughMaterials(question)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] The medium affects how the sound wave vibrates as it propagates",
+          "formula": "MediumAffectsHowSoundWaveVibrates(sound_medium)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Among the options, the phrase \"sound vibrations\" best describes what changes",
+          "formula": "BestDescribesWhatChanges(sound_vibrations)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Choice G is \"sound vibrations\"",
+          "formula": "ChoiceText(choice_g, sound_vibrations)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] A choice whose content is the phrase that best describes what changes is the answer",
+          "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 BestDescribesWhatChanges(x) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] The answer is G, from FACT-4, FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_g)",
+          "premises": [
+            "FACT-4",
+            "FACT-3",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "strategyqa_0074",
+    "question": "Question: Is Argon near Neon on the periodic table of elements?\nAnswer yes or no.",
+    "expected": "yes",
+    "cot_answer": "yes",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "yes",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13224,
+      "output_tokens": 3269,
+      "total_cost_usd": 0.051375,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 94,
+          "output_tokens": 2538,
+          "cost_usd": 0.00102
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13130,
+          "output_tokens": 731,
+          "cost_usd": 0.050355
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P1] Neon is in group 18 of the periodic table",
+          "formula": "InGroup(neon, group_18)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] Argon is in group 18 of the periodic table",
+          "formula": "InGroup(argon, group_18)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] Neon is directly above Argon",
+          "formula": "DirectlyAbove(neon, argon)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P1] Elements in the same group are in the same column of the periodic table",
+          "formula": "\u2200x\u2200y\u2200g (InGroup(x, g) \u2227 InGroup(y, g) \u2192 SameColumn(x, y))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P1] Neon and Argon are in the same column, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "SameColumn(neon, argon)",
+          "premises": [
+            "FACT-1",
+            "FACT-2",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0265",
+    "question": "Question: He was trying to procreate with many individuals, this led to a what?\nChoices:\nA. moaning\nB. die\nC. kiss\nD. std\nE. sanity",
+    "expected": "D",
+    "cot_answer": "D",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "D",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13779,
+      "output_tokens": 2658,
+      "total_cost_usd": 0.060439,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 116,
+          "output_tokens": 1399,
+          "cost_usd": 0.000565
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13663,
+          "output_tokens": 1259,
+          "cost_usd": 0.059874
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The scenario is interpreted as sexual activity with many partners",
+          "formula": "InterpretedAsSexWithManyPartners(scenario)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] Having sex with many partners can increase the risk of sexually transmitted infections",
+          "formula": "IncreasesRiskOfSTI(sex_with_many_partners)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Among the choices, \"std\" is the abbreviation for sexually transmitted disease",
+          "formula": "AbbreviationForSTD(std)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Choice D is the text \"std\"",
+          "formula": "ChoiceText(choice_d, std)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P2] The abbreviation for sexually transmitted disease aligns with the risk of sexually transmitted infections",
+          "formula": "\u2200i (AbbreviationForSTD(i) \u2192 AlignsWithRisk(i))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P4] A choice whose text aligns with the risk of sexually transmitted infections is the answer",
+          "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 AlignsWithRisk(i) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P2] \"std\" aligns with that risk, from FACT-3 and RULE-1 by Modus Ponens",
+          "formula": "AlignsWithRisk(std)",
+          "premises": [
+            "FACT-3",
+            "RULE-1"
+          ],
+          "inference_rule": "Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P4] The answer is choice D, from FACT-4, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_d)",
+          "premises": [
+            "FACT-4",
+            "INF-1",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-2",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "openbookqa_0026",
+    "question": "Question: which of these would be most ideal for plant root growth?\nChoices:\nA. a sticky clay soil\nB. soil with worms burrowing around\nC. an arid soil with little looseness\nD. all of these",
+    "expected": "B",
+    "cot_answer": "B",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "B",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 14233,
+      "output_tokens": 2745,
+      "total_cost_usd": 0.066777,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 124,
+          "output_tokens": 1146,
+          "cost_usd": 0.000465
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 14109,
+          "output_tokens": 1599,
+          "cost_usd": 0.066312
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P2] A sticky clay soil tends to compact and drain poorly",
+          "formula": "CompactsAndDrainsPoorly(sticky_clay_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P2] A sticky clay soil makes it hard for roots to access air and penetrate",
+          "formula": "HardForRootsToAccessAirAndPenetrate(sticky_clay_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P3] Soil with worms burrowing around improves aeration, drainage, and nutrient mixing",
+          "formula": "ImprovesAerationDrainageNutrientMixing(worm_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P4] An arid soil with little looseness is dry and hard",
+          "formula": "DryAndHard(arid_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P4] An arid soil with little looseness offers poor conditions for root penetration and growth",
+          "formula": "PoorForRootPenetrationAndGrowth(arid_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-6": {
+          "type": "fact",
+          "gloss": "[P5] Choice B is the soil with worms",
+          "formula": "ChoiceText(choice_b, worm_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-7": {
+          "type": "fact",
+          "gloss": "[P5] The soil with worms provides the most favorable conditions for root growth among the options",
+          "formula": "MostFavorableForRootGrowth(worm_soil)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P5] If an option's soil provides the most favorable conditions for root growth, that option is the answer",
+          "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostFavorableForRootGrowth(x) \u2192 Answer(c))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P5] Choice B is the answer, from FACT-6, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_b)",
+          "premises": [
+            "FACT-6",
+            "FACT-7",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "qasc_0207",
+    "question": "Question: The path between the boat brokerages and dealership locations is measured by a what\nChoices:\nA. backbones\nB. vibration\nC. level\nD. meter stick\nE. eyesight\nF. telescope\nG. Being over land\nH. inches",
+    "expected": "D",
+    "cot_answer": "D",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "D",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13959,
+      "output_tokens": 3213,
+      "total_cost_usd": 0.064355,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 131,
+          "output_tokens": 1735,
+          "cost_usd": 0.000701
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13828,
+          "output_tokens": 1478,
+          "cost_usd": 0.063654
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The problem asks what instrument or unit is used to measure the distance between two locations",
+          "formula": "AsksInstrumentOrUnitForDistance(problem)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P1] The path distance is a length measurement",
+          "formula": "LengthMeasurement(path_distance)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P2] Choice D (meter stick) is a length-related option",
+          "formula": "IsLengthRelatedOption(choice_d)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-4": {
+          "type": "fact",
+          "gloss": "[P2] Choice D is a meter stick",
+          "formula": "IsMeterStick(choice_d)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-5": {
+          "type": "fact",
+          "gloss": "[P2] A meter stick is a tool used to measure length",
+          "formula": "IsToolForMeasuringLength(meter_stick)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-6": {
+          "type": "fact",
+          "gloss": "[P2] The phrase \"a what\" points to a tool",
+          "formula": "PointsToTool(a_what_phrase)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P3] A length-related option that is a meter stick, which is a tool for measuring length, and the phrase \"a what\" points to a tool, is the best choice",
+          "formula": "\u2200x (IsLengthRelatedOption(x) \u2227 IsMeterStick(x) \u2227 IsToolForMeasuringLength(meter_stick) \u2227 PointsToTool(a_what_phrase) \u2192 BestChoice(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P3] The best choice is the answer",
+          "formula": "\u2200x (BestChoice(x) \u2192 Answer(x))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P3] Choice D is the best choice, from FACT-3, FACT-4, FACT-5, FACT-6, and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "BestChoice(choice_d)",
+          "premises": [
+            "FACT-3",
+            "FACT-4",
+            "FACT-5",
+            "FACT-6",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P3] The answer is choice D, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_d)",
+          "premises": [
+            "INF-1",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-2",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "strategyqa_0132",
+    "question": "Question: Did Sugar Ray Robinson win a fight against Canelo Alvarez?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_answer": "no",
+    "cot_correct": true,
+    "verify_flagged": false,
+    "pipeline_answer": "no",
+    "marked": "correct",
+    "judged_correctly": true,
+    "passed_verify": true,
+    "passed_arithmetic": true,
+    "passed_tptp": true,
+    "outcome": "TN",
+    "cost": {
+      "calls": 4,
+      "input_tokens": 13654,
+      "output_tokens": 2762,
+      "total_cost_usd": 0.059499,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 94,
+          "output_tokens": 1549,
+          "cost_usd": 0.000624
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 3,
+          "input_tokens": 13560,
+          "output_tokens": 1213,
+          "cost_usd": 0.058875
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] Sugar Ray Robinson fought mainly in the 1940s through the 1960s",
+          "formula": "FoughtMainlyIn1940sThrough1960s(sugar_ray_robinson)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-2": {
+          "type": "fact",
+          "gloss": "[P0] Canelo Alvarez is a modern fighter",
+          "formula": "ModernFighter(canelo_alvarez)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "FACT-3": {
+          "type": "fact",
+          "gloss": "[P1] There is no record of Robinson and Canelo having fought each other",
+          "formula": "NoRecordOfFighting(sugar_ray_robinson, canelo_alvarez)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P2] If there is no record of x and y having fought each other, then they never faced one another",
+          "formula": "\u2200x\u2200y (NoRecordOfFighting(x, y) \u2192 NeverFaced(x, y))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-2": {
+          "type": "rule",
+          "gloss": "[P2] If x and y never faced one another, then x could not have won a fight against y",
+          "formula": "\u2200x\u2200y (NeverFaced(x, y) \u2192 \u00acWonFightAgainst(x, y))",
+          "verify_status": "PLAUSIBLE",
+          "verify_reason": null,
+          "error": false
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P2] Robinson and Canelo never faced one another, from FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "NeverFaced(sugar_ray_robinson, canelo_alvarez)",
+          "premises": [
+            "FACT-3",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        },
+        "INF-2": {
+          "type": "inference",
+          "gloss": "[P3] Robinson did not win a fight against Canelo, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+          "formula": "\u00acWonFightAgainst(sugar_ray_robinson, canelo_alvarez)",
+          "premises": [
+            "INF-1",
+            "RULE-2"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "PROVED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-2",
+      "errors": [],
+      "error_stages": []
+    }
+  },
+  {
+    "id": "commonsenseqa_0523",
+    "question": "Question: There's some new buying products designed to get you money if you have none. The first step is that it will show you how to declare what?\nChoices:\nA. tax return\nB. bankruptcy\nC. pleasure\nD. debt\nE. spending money",
+    "expected": "B",
+    "cot_answer": "B",
+    "cot_correct": true,
+    "verify_flagged": true,
+    "pipeline_answer": "could not verify the answer",
+    "marked": "incorrect",
+    "judged_correctly": false,
+    "passed_verify": false,
+    "passed_arithmetic": true,
+    "passed_tptp": false,
+    "outcome": "FP",
+    "cost": {
+      "calls": 3,
+      "input_tokens": 10740,
+      "output_tokens": 1852,
+      "total_cost_usd": 0.042753,
+      "unpriced_calls": 0,
+      "by_model": {
+        "gpt-5-nano": {
+          "client": "openai",
+          "calls": 1,
+          "input_tokens": 130,
+          "output_tokens": 1155,
+          "cost_usd": 0.000469
+        },
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 2,
+          "input_tokens": 10610,
+          "output_tokens": 697,
+          "cost_usd": 0.042285
+        }
+      }
+    },
+    "derivation_tree": {
+      "nodes": {
+        "FACT-1": {
+          "type": "fact",
+          "gloss": "[P0] The reasoning states that the answer is B",
+          "formula": "SelectedByReasoning(choice_b)",
+          "verify_status": "SUPPORTED",
+          "verify_reason": null,
+          "error": false
+        },
+        "RULE-1": {
+          "type": "rule",
+          "gloss": "[P0] Whatever choice the reasoning states as the answer is the correct choice",
+          "formula": "\u2200x (SelectedByReasoning(x) \u2192 Answer(x))",
+          "verify_status": "IMPLAUSIBLE",
+          "verify_reason": "A choice is not correct merely because the reasoning states it; correctness depends on the question, not on what the reasoning claims.",
+          "error": true
+        },
+        "INF-1": {
+          "type": "inference",
+          "gloss": "[P0] The answer is B, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens",
+          "formula": "Answer(choice_b)",
+          "premises": [
+            "FACT-1",
+            "RULE-1"
+          ],
+          "inference_rule": "Universal Instantiation and Modus Ponens",
+          "tptp_status": "NOT_CHECKED",
+          "tptp_reason": null,
+          "error": false
+        }
+      },
+      "root": "INF-1",
+      "errors": [
+        {
+          "node": "RULE-1",
+          "stage": "verify",
+          "message": "A choice is not correct merely because the reasoning states it; correctness depends on the question, not on what the reasoning claims."
+        }
+      ],
+      "error_stages": [
+        "verify"
+      ]
+    }
+  }
+]

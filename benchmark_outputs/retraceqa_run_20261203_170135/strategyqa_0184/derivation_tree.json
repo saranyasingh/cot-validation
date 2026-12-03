@@ -1,0 +1,140 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks if the Taco Bell kitchen contains cinnamon",
+      "formula": "AsksWhetherKitchenContains(taco_bell, cinnamon)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Taco Bell is a fast-food chain",
+      "formula": "FastFoodChain(taco_bell)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Taco Bell primarily serves Mexican-inspired food",
+      "formula": "ServesMexicanInspiredFood(taco_bell)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Cinnamon is not a typical ingredient in most Taco Bell menu items",
+      "formula": "NotTypicalIngredientInMostMenuItems(cinnamon, taco_bell)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Taco Bell serves desserts like Cinnamon Twists",
+      "formula": "ServesDessert(taco_bell, cinnamon_twists)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Cinnamon Twists are specifically labeled as a dessert item",
+      "formula": "LabeledAsDessertItem(cinnamon_twists)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Cinnamon is not a standard ingredient in most Taco Bell menu items",
+      "formula": "NotStandardIngredientInMostMenuItems(cinnamon, taco_bell)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] If an ingredient is not a standard ingredient in most of a chain's menu items, it is unlikely to be found in that chain's kitchen for general menu preparation",
+      "formula": "\u2200x\u2200y (NotStandardIngredientInMostMenuItems(x, y) \u2192 UnlikelyInKitchenForGeneralMenuPrep(x, y))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "An ingredient used in only a few items (such as a dessert) can still be stocked in the kitchen. Not being standard in most items does not make it unlikely to be present.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] If an ingredient is unlikely to be found in a chain's kitchen for general menu preparation, then the kitchen does not typically contain it for general use in preparing menu items",
+      "formula": "\u2200x\u2200y (UnlikelyInKitchenForGeneralMenuPrep(x, y) \u2192 NotTypicallyContainedForGeneralUse(x, y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] If the question asks whether a kitchen contains an ingredient and the kitchen does not typically contain it for general use, the answer is No",
+      "formula": "\u2200x\u2200y (AsksWhetherKitchenContains(y, x) \u2227 NotTypicallyContainedForGeneralUse(x, y) \u2192 AnswerNo())",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The question asks whether the kitchen contains cinnamon at all, not whether it is used for general purposes. Not being typically present for general use does not imply the answer is No.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Cinnamon is unlikely to be found in the Taco Bell kitchen for general menu preparation, from FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "UnlikelyInKitchenForGeneralMenuPrep(cinnamon, taco_bell)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] The Taco Bell kitchen does not typically contain cinnamon for general use in preparing menu items, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "NotTypicallyContainedForGeneralUse(cinnamon, taco_bell)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] The final answer is No, from FACT-1, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "AnswerNo()",
+      "premises": [
+        "FACT-1",
+        "INF-2",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "An ingredient used in only a few items (such as a dessert) can still be stocked in the kitchen. Not being standard in most items does not make it unlikely to be present."
+    },
+    {
+      "node": "RULE-3",
+      "stage": "verify",
+      "message": "The question asks whether the kitchen contains cinnamon at all, not whether it is used for general purposes. Not being typically present for general use does not imply the answer is No."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,44 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+DoesNotNecessarilyCorrelateWithSeasonTransition(x) — x does not necessarily correlate with the season transition from warm to cold
+DoesNotTypicallyCauseSeasonalDepression(x) — x does not typically cause seasonal depression
+NotDirectlyRelatedToPsychologicalImpact(x) — x is not directly related to the psychological impact on the woman
+GrowsConstantlyThroughoutYear(x) — x occurs constantly throughout the year, not just during autumn
+DoesNotSpecificallyAddressSeasonalDepression(x) — x does not specifically address the woman's seasonal depression
+DirectlyRelatesToTransitionWarmToCold(x) — x directly relates to the transition from warm to cold seasons
+CommonChangeDuringAutumn(x) — x is a common change during autumn
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, flowers_blooming, grass_turning_brown, trees_growing, blossoms_blooming
+
+## FACTS
+FACT-1: [P1] Option 1 (choice_a) is flowers blooming :: ChoiceText(choice_a, flowers_blooming)
+FACT-2: [P2] Option 2 (choice_b) is grass turning brown :: ChoiceText(choice_b, grass_turning_brown)
+FACT-3: [P3] Option 3 (choice_c) is trees growing :: ChoiceText(choice_c, trees_growing)
+FACT-4: [P4] Option 4 (choice_d) is blossoms blooming :: ChoiceText(choice_d, blossoms_blooming)
+FACT-5: [P1] Flowers blooming doesn't necessarily correlate with the season transition from warm to cold :: DoesNotNecessarilyCorrelateWithSeasonTransition(flowers_blooming)
+FACT-6: [P1] Flowers blooming don't typically cause seasonal depression :: DoesNotTypicallyCauseSeasonalDepression(flowers_blooming)
+FACT-7: [P2] Grass turning brown is a common change during autumn :: CommonChangeDuringAutumn(grass_turning_brown)
+FACT-8: [P2] Grass turning brown is not directly related to the psychological impact on the woman :: NotDirectlyRelatedToPsychologicalImpact(grass_turning_brown)
+FACT-9: [P3] Trees growing happens constantly throughout the year, not just during autumn :: GrowsConstantlyThroughoutYear(trees_growing)
+FACT-10: [P4] Blossoms blooming directly relates to the transition from warm to cold seasons :: DirectlyRelatesToTransitionWarmToCold(blossoms_blooming)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Anything that doesn't necessarily correlate with the season transition and doesn't typically cause seasonal depression is eliminated :: ∀x (DoesNotNecessarilyCorrelateWithSeasonTransition(x) ∧ DoesNotTypicallyCauseSeasonalDepression(x) → DoesNotSpecificallyAddressSeasonalDepression(x))
+RULE-2: [P2] Anything not directly related to the psychological impact on the woman does not specifically address her seasonal depression :: ∀x (NotDirectlyRelatedToPsychologicalImpact(x) → DoesNotSpecificallyAddressSeasonalDepression(x))
+RULE-3: [P3] Anything that happens constantly throughout the year does not specifically address the woman's seasonal depression :: ∀x (GrowsConstantlyThroughoutYear(x) → DoesNotSpecificallyAddressSeasonalDepression(x))
+RULE-4: [P1] An option whose content does not specifically address the woman's seasonal depression is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ DoesNotSpecificallyAddressSeasonalDepression(x) → Eliminated(c))
+RULE-5: [P4] A choice whose content directly relates to the transition from warm to cold seasons is the correct answer :: ∀c∀x (ChoiceText(c, x) ∧ DirectlyRelatesToTransitionWarmToCold(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] Flowers blooming does not specifically address the woman's seasonal depression, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens :: DoesNotSpecificallyAddressSeasonalDepression(flowers_blooming)
+INF-2: [P1] Choice A is eliminated, from FACT-1, INF-1 and RULE-4 by Universal Instantiation and Modus Ponens :: Eliminated(choice_a)
+INF-3: [P2] Grass turning brown does not specifically address the woman's seasonal depression, from FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens :: DoesNotSpecificallyAddressSeasonalDepression(grass_turning_brown)
+INF-4: [P2] Choice B is eliminated, from FACT-2, INF-3 and RULE-4 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-5: [P3] Trees growing does not specifically address the woman's seasonal depression, from FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens :: DoesNotSpecificallyAddressSeasonalDepression(trees_growing)
+INF-6: [P3] Choice C is eliminated, from FACT-3, INF-5 and RULE-4 by Universal Instantiation and Modus Ponens :: Eliminated(choice_c)
+INF-7: [P6] The correct answer is D, from FACT-4, FACT-10 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

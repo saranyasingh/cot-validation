@@ -1,0 +1,68 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] An arctic fox is known for its white winter fur",
+      "formula": "KnownForWhiteWinterFur(arctic_fox)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] An arctic fox has a large fluffy tail",
+      "formula": "HasLargeFluffyTail(arctic_fox)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] An arctic fox lives in Arctic regions",
+      "formula": "LivesInArcticRegions(arctic_fox)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P1] Option B is snow fox",
+      "formula": "ChoiceText(choice_b, snow_fox)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] Among the options, B (snow fox) matches",
+      "formula": "MatchesArcticFox(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] The matching option is the answer",
+      "formula": "\u2200c (MatchesArcticFox(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] The answer is B, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

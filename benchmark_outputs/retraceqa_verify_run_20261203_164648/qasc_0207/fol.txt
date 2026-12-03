@@ -1,0 +1,30 @@
+## VOCABULARY
+Predicates:
+AsksInstrumentOrUnitForDistance(x) — the problem asks what instrument or unit is used to measure the distance between two locations (x is the problem)
+LengthMeasurement(x) — x is a length measurement
+IsMeterStick(x) — choice x is a meter stick
+IsToolForMeasuringLength(x) — x is a tool used to measure length
+IsLengthRelatedOption(x) — x is a length-related option
+PointsToTool(x) — the phrase "a what" points to a tool
+BestChoice(x) — x is the best choice
+Answer(x) — x is the correct choice
+Constants:
+problem, path_distance, meter_stick, choice_d, a_what_phrase
+
+## FACTS
+FACT-1: [P0] The problem asks what instrument or unit is used to measure the distance between two locations :: AsksInstrumentOrUnitForDistance(problem)
+FACT-2: [P1] The path distance is a length measurement :: LengthMeasurement(path_distance)
+FACT-3: [P2] Choice D (meter stick) is a length-related option :: IsLengthRelatedOption(choice_d)
+FACT-4: [P2] Choice D is a meter stick :: IsMeterStick(choice_d)
+FACT-5: [P2] A meter stick is a tool used to measure length :: IsToolForMeasuringLength(meter_stick)
+FACT-6: [P2] The phrase "a what" points to a tool :: PointsToTool(a_what_phrase)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] A length-related option that is a meter stick, which is a tool for measuring length, and the phrase "a what" points to a tool, is the best choice :: ∀x (IsLengthRelatedOption(x) ∧ IsMeterStick(x) ∧ IsToolForMeasuringLength(meter_stick) ∧ PointsToTool(a_what_phrase) → BestChoice(x))
+RULE-2: [P3] The best choice is the answer :: ∀x (BestChoice(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P3] Choice D is the best choice, from FACT-3, FACT-4, FACT-5, FACT-6, and RULE-1 by Universal Instantiation and Modus Ponens :: BestChoice(choice_d)
+INF-2: [P3] The answer is choice D, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

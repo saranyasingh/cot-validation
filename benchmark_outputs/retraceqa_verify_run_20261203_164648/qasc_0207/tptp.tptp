@@ -1,0 +1,19 @@
+% --- FACTS ---
+fof(fact_1, axiom, asks_instrument_or_unit_for_distance(problem)).
+fof(fact_2, axiom, length_measurement(path_distance)).
+fof(fact_3, axiom, is_length_related_option(choice_d)).
+fof(fact_4, axiom, is_meter_stick(choice_d)).
+fof(fact_5, axiom, is_tool_for_measuring_length(meter_stick)).
+fof(fact_6, axiom, points_to_tool(a_what_phrase)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : ((is_length_related_option(X) & is_meter_stick(X) & is_tool_for_measuring_length(meter_stick) & points_to_tool(a_what_phrase)) => best_choice(X))).
+fof(rule_2, axiom, ! [X] : (best_choice(X) => answer(X))).
+
+% --- INFERENCES ---
+% From fact_3, fact_4, fact_5, fact_6, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, best_choice(choice_d)).
+% From inf_1, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, answer(choice_d)).

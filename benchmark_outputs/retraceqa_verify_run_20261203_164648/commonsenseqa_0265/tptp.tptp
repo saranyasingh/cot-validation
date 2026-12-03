@@ -1,0 +1,17 @@
+% --- FACTS ---
+fof(fact_1, axiom, interpreted_as_sex_with_many_partners(scenario)).
+fof(fact_2, axiom, increases_risk_of_sti(sex_with_many_partners)).
+fof(fact_3, axiom, abbreviation_for_std(std)).
+fof(fact_4, axiom, choice_text(choice_d, std)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [I] : (abbreviation_for_std(I) => aligns_with_risk(I))).
+fof(rule_2, axiom, ! [C,I] : ((choice_text(C, I) & aligns_with_risk(I)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_3, rule_1 by Modus Ponens
+fof(inf_1, axiom, aligns_with_risk(std)).
+% From fact_4, inf_1, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, answer(choice_d)).

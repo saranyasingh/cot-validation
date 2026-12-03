@@ -1,0 +1,279 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] A hurricane is a powerful storm that forms over warm tropical oceans",
+      "formula": "Hurricane(hurricane_in_question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] A hurricane reaching the ground is typically weakened",
+      "formula": "WeakenedOnReachingGround(hurricane_in_question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] A hurricane reaching the ground loses its source of energy, warm water and the Coriolis effect",
+      "formula": "LosesEnergySourceOnLand(hurricane_in_question)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The Coriolis effect is not an energy source that a hurricane loses on landfall. It still exists over land. The hurricane loses its warm-water energy source.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] The question is asking about the effects of a hurricane reaching the ground",
+      "formula": "QuestionAsksEffectOfHurricaneReachingGround(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Choice A does not directly relate to this event",
+      "formula": "DoesNotDirectlyRelateToEvent(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Choice B does not directly relate to this event",
+      "formula": "DoesNotDirectlyRelateToEvent(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Choice D does not directly relate to this event",
+      "formula": "DoesNotDirectlyRelateToEvent(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Choice F does not directly relate to this event",
+      "formula": "DoesNotDirectlyRelateToEvent(choice_f)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Choice H does not directly relate to this event",
+      "formula": "DoesNotDirectlyRelateToEvent(choice_h)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is divide and intensify",
+      "formula": "ChoiceText(choice_c, divide_and_intensify)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Choice C could be possible",
+      "formula": "CouldBePossible(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] Choice C does not fully describe the primary effect",
+      "formula": "DoesNotFullyDescribePrimaryEffect(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P5] Choice G is gas spreads in the air",
+      "formula": "ChoiceText(choice_g, gas_spreads_in_the_air)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P5] Choice G is not directly related to the hurricane reaching the ground",
+      "formula": "NotDirectlyRelatedToHurricaneReachingGround(choice_g)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P6] Choice E is decrease strength",
+      "formula": "ChoiceText(choice_e, decrease_strength)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P6] Choice E accurately describes the primary effect of a hurricane reaching the ground",
+      "formula": "AccuratelyDescribesPrimaryEffect(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Choices that do not directly relate to the event are eliminated",
+      "formula": "\u2200c (DoesNotDirectlyRelateToEvent(c) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A choice that does not fully describe the primary effect is eliminated",
+      "formula": "\u2200c (DoesNotFullyDescribePrimaryEffect(c) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] A choice not directly related to the hurricane reaching the ground is eliminated",
+      "formula": "\u2200c (NotDirectlyRelatedToHurricaneReachingGround(c) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P6] The choice that accurately describes the primary effect is the answer",
+      "formula": "\u2200c (AccuratelyDescribesPrimaryEffect(c) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice A is eliminated, from FACT-5 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Choice B is eliminated, from FACT-6 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] Choice D is eliminated, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P3] Choice F is eliminated, from FACT-8 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_f)",
+      "premises": [
+        "FACT-8",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P3] Choice H is eliminated, from FACT-9 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_h)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P4] Choice C is eliminated, from FACT-12 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-12",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P5] Choice G is eliminated, from FACT-14 and RULE-3 by Modus Ponens",
+      "formula": "Eliminated(choice_g)",
+      "premises": [
+        "FACT-14",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P6] Choice E is the answer, from FACT-16 and RULE-4 by Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "FACT-16",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-8",
+  "errors": [
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "The Coriolis effect is not an energy source that a hurricane loses on landfall. It still exists over land. The hurricane loses its warm-water energy source."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

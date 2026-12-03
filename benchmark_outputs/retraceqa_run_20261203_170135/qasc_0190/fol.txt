@@ -1,0 +1,55 @@
+## VOCABULARY
+Predicates:
+Choice(x) — x is an answer choice
+ChoiceText(c, i) — choice c has content item i
+NectarTypicallyFoundInPlantsNotHere(x) — nectar is typically found in plants, not in x
+PossiblePlaceForNectarStorage(x) — x is a possible place for nectar to be stored
+NotASinglePlaceWhereBeesStoreHoney(x) — bees use honeycombs to store honey, not a single x
+NotPlaceWhereNectarConvertedToHoney(x) — x is not a place where nectar is converted into honey
+NectarNotStoredIn(x) — nectar is not stored in x
+HasNothingToDoWithNectar(x) — x has nothing to do with nectar
+BeesStoreHoneyInHoneycombsNotIn(x) — bees store honey in honeycombs, not inside x
+IncorrectOption(x) — item x is an incorrect option
+CorrectAnswerItem(x) — the reasoning says x is the correct answer
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, underwater, underground, tubular_organ, apiary, eukaryotic_cells, male_gametes, hosta, cocoon
+
+## FACTS
+FACT-1: [P1] Option A is underwater :: ChoiceText(choice_a, underwater)
+FACT-2: [P2] Option B is underground :: ChoiceText(choice_b, underground)
+FACT-3: [P3] Option C is tubular organ :: ChoiceText(choice_c, tubular_organ)
+FACT-4: [P4] Option D is in an apiary :: ChoiceText(choice_d, apiary)
+FACT-5: [P5] Option E is eukaryotic cells :: ChoiceText(choice_e, eukaryotic_cells)
+FACT-6: [P6] Option F is male gametes :: ChoiceText(choice_f, male_gametes)
+FACT-7: [P7] Option G is a hosta :: ChoiceText(choice_g, hosta)
+FACT-8: [P8] Option H is inside a cocoon :: ChoiceText(choice_h, cocoon)
+FACT-9: [P1] Nectar is typically found in plants, not underwater :: NectarTypicallyFoundInPlantsNotHere(underwater)
+FACT-10: [P2] Underground is a possible place for nectar to be stored :: PossiblePlaceForNectarStorage(underground)
+FACT-11: [P3] Bees use honeycombs to store honey, not a single tubular organ :: NotASinglePlaceWhereBeesStoreHoney(tubular_organ)
+FACT-12: [P4] An apiary is not a place where nectar is converted into honey :: NotPlaceWhereNectarConvertedToHoney(apiary)
+FACT-13: [P5] Nectar is not stored in eukaryotic cells :: NectarNotStoredIn(eukaryotic_cells)
+FACT-14: [P6] Male gametes have nothing to do with nectar :: HasNothingToDoWithNectar(male_gametes)
+FACT-15: [P7] A hosta is not a place where nectar is converted into honey :: NotPlaceWhereNectarConvertedToHoney(hosta)
+FACT-16: [P8] Bees store honey in honeycombs, not inside cocoons :: BeesStoreHoneyInHoneycombsNotIn(cocoon)
+FACT-17: [P9] The reasoning states the correct answer is B, underground :: CorrectAnswerItem(underground)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Items where nectar is typically found in plants and not there are incorrect options :: ∀x (NectarTypicallyFoundInPlantsNotHere(x) → IncorrectOption(x))
+RULE-2: [P3] Items that are not a single place where bees store honey are incorrect options :: ∀x (NotASinglePlaceWhereBeesStoreHoney(x) → IncorrectOption(x))
+RULE-3: [P4] Items that are not a place where nectar is converted into honey are incorrect options :: ∀x (NotPlaceWhereNectarConvertedToHoney(x) → IncorrectOption(x))
+RULE-4: [P5] Items in which nectar is not stored are incorrect options :: ∀x (NectarNotStoredIn(x) → IncorrectOption(x))
+RULE-5: [P6] Items that have nothing to do with nectar are incorrect options :: ∀x (HasNothingToDoWithNectar(x) → IncorrectOption(x))
+RULE-6: [P8] Items inside which bees do not store honey (they use honeycombs) are incorrect options :: ∀x (BeesStoreHoneyInHoneycombsNotIn(x) → IncorrectOption(x))
+RULE-7: [P9] A choice whose content is the item the reasoning identifies as correct is the answer :: ∀c∀i (ChoiceText(c, i) ∧ CorrectAnswerItem(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] Underwater is an incorrect option, from FACT-9 and RULE-1 by Modus Ponens :: IncorrectOption(underwater)
+INF-2: [P3] Tubular organ is an incorrect option, from FACT-11 and RULE-2 by Modus Ponens :: IncorrectOption(tubular_organ)
+INF-3: [P4] Apiary is an incorrect option, from FACT-12 and RULE-3 by Modus Ponens :: IncorrectOption(apiary)
+INF-4: [P5] Eukaryotic cells is an incorrect option, from FACT-13 and RULE-4 by Modus Ponens :: IncorrectOption(eukaryotic_cells)
+INF-5: [P6] Male gametes is an incorrect option, from FACT-14 and RULE-5 by Modus Ponens :: IncorrectOption(male_gametes)
+INF-6: [P7] Hosta is an incorrect option, from FACT-15 and RULE-3 by Modus Ponens :: IncorrectOption(hosta)
+INF-7: [P8] Cocoon is an incorrect option, from FACT-16 and RULE-6 by Modus Ponens :: IncorrectOption(cocoon)
+INF-8: [P9] Choice B is the answer, from FACT-2, FACT-17 and RULE-7 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

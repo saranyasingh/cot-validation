@@ -1,0 +1,115 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The attic is usually far above, accessed by stairs or a ladder",
+      "formula": "FarAboveAccessedByStairsOrLadder(attic)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] The attic tends to be very dusty and cluttered",
+      "formula": "VeryDustyAndCluttered(attic)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Under the bed is a more accessible or smaller area to clean",
+      "formula": "MoreAccessibleOrSmallerAreaToClean(under_bed)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] The closet is a more accessible or smaller area to clean",
+      "formula": "MoreAccessibleOrSmallerAreaToClean(closet)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] The TV is a more accessible or smaller area to clean",
+      "formula": "MoreAccessibleOrSmallerAreaToClean(tv)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] The choice about buildings isn't a dusting location",
+      "formula": "NotADustingLocation(buildings)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"most buildings\" is a choice (E), and buildings can be dusted, though it is a comparatively poor fit for the question.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Choice D is the attic (implicit in the final answer D)",
+      "formula": "ChoiceText(choice_d, attic)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Anything usually far above, accessed by stairs or a ladder, and very dusty and cluttered is the hardest to dust",
+      "formula": "\u2200x (FarAboveAccessedByStairsOrLadder(x) \u2227 VeryDustyAndCluttered(x) \u2192 HardestToDust(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] The choice whose content is the hardest to dust is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 HardestToDust(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] The attic is the hardest to dust, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "HardestToDust(attic)",
+      "premises": [
+        "FACT-1",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Choice D is the answer, from FACT-7, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-7",
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "\"most buildings\" is a choice (E), and buildings can be dusted, though it is a comparatively poor fit for the question."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

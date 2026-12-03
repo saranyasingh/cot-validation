@@ -1,0 +1,42 @@
+## VOCABULARY
+Predicates:
+SmallFlyingAnimalPicksUpString(x) — x is described in the question as a small flying animal picking up a string
+CanPickUpStrings(x) — x is a small flying animal that can pick up strings
+MostLikelyPlaceToPickUpStrings(x) — x is among the most likely places for birds to pick up strings
+OpenSpaceWhereBirdsOftenNest(x) — x is an open space where birds often nest
+IsInstrumentNotPlaceBirdsPickUpStrings(x) — x is an instrument, not a place where birds can pick up strings
+IsSubatomicParticleNotLivingCreature(x) — x is a subatomic particle, not a living creature that can pick up strings
+IsObjectPickedUpByBirdNotPlace(x) — x is an object that can be picked up by a bird, but is not a place
+ChoiceText(c, x) — choice c has the content x
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+small_flying_animal, bird, insect, nest, tree, park, guitar, quark, kite, bird_nest, choice_a, choice_b, choice_c, choice_d, choice_e
+
+## FACTS
+FACT-1: [P1] The question describes a small flying animal picking up a string :: SmallFlyingAnimalPicksUpString(small_flying_animal)
+FACT-2: [P2] Birds are small flying animals that can pick up strings :: CanPickUpStrings(bird)
+FACT-3: [P2] Insects are small flying animals that can pick up strings :: CanPickUpStrings(insect)
+FACT-4: [P3] Nests are among the most likely places for birds to pick up strings :: MostLikelyPlaceToPickUpStrings(nest)
+FACT-5: [P3] Trees are among the most likely places for birds to pick up strings :: MostLikelyPlaceToPickUpStrings(tree)
+FACT-6: [P4] Parks are open spaces where birds often nest :: OpenSpaceWhereBirdsOftenNest(park)
+FACT-7: [P5] A guitar is an instrument, not a place where birds can pick up strings :: IsInstrumentNotPlaceBirdsPickUpStrings(guitar)
+FACT-8: [P6] Quarks are subatomic particles, not living creatures that can pick up strings :: IsSubatomicParticleNotLivingCreature(quark)
+FACT-9: [P7] A kite is an object that can be picked up by a bird, but it's not a place :: IsObjectPickedUpByBirdNotPlace(kite)
+FACT-10: [P8] Choice A is bird's nest :: ChoiceText(choice_a, bird_nest)
+FACT-11: [P5] The guitar option is choice B :: ChoiceText(choice_b, guitar)
+FACT-12: [P6] The quark option is choice D :: ChoiceText(choice_d, quark)
+FACT-13: [P7] The kite option is choice E :: ChoiceText(choice_e, kite)
+FACT-14: [P4] The park option is choice C :: ChoiceText(choice_c, park)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] Anything that is an instrument, not a place where birds can pick up strings, is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ IsInstrumentNotPlaceBirdsPickUpStrings(x) → Eliminated(c))
+RULE-2: [P6] Anything that is a subatomic particle, not a living creature that can pick up strings, is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ IsSubatomicParticleNotLivingCreature(x) → Eliminated(c))
+RULE-3: [P7] Anything that is an object picked up by a bird but is not a place is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ IsObjectPickedUpByBirdNotPlace(x) → Eliminated(c))
+
+## INFERENCES
+INF-1: [P5] Choice B (guitar) is eliminated, from FACT-11, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-2: [P6] Choice D (quark) is eliminated, from FACT-12, FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-3: [P7] Choice E (kite) is eliminated, from FACT-13, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens :: Eliminated(choice_e)

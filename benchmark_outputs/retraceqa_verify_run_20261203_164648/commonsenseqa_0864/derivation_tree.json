@@ -1,0 +1,223 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The phrase \"sealed what\" suggests looking for something that can be sealed and used to store items (the cabinet is taken as such a thing)",
+      "formula": "CanBeSealedAndUsedToStoreItems(cabinet)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] A cabinet is a common sealed container with doors that can be closed",
+      "formula": "SealedContainerWithClosableDoors(cabinet)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Clingfilm is a wrap, not a place",
+      "formula": "IsAWrapNotAPlace(clingfilm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Disneyland is a location",
+      "formula": "IsALocation(disneyland)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] A cave is a natural space",
+      "formula": "IsANaturalSpace(cave)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] A movie is an object, not a sealed place",
+      "formula": "IsAnObjectNotSealedPlace(movie)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Choice D is cabinet",
+      "formula": "ChoiceText(choice_d, cabinet)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P2] Clingfilm is the content of choice A",
+      "formula": "ChoiceText(choice_a, clingfilm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P2] Disneyland is the content of choice B",
+      "formula": "ChoiceText(choice_b, disneyland)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P2] Cave is the content of choice C",
+      "formula": "ChoiceText(choice_c, cave)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P2] Movie is the content of choice E",
+      "formula": "ChoiceText(choice_e, movie)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] A sealed container with closable doors is plausible for storing an old film",
+      "formula": "\u2200x (SealedContainerWithClosableDoors(x) \u2192 PlausibleForStoringOldFilm(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] A wrap, not a place, does not fit well",
+      "formula": "\u2200x (IsAWrapNotAPlace(x) \u2192 DoesNotFitWell(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P2] A location does not fit well",
+      "formula": "\u2200x (IsALocation(x) \u2192 DoesNotFitWell(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P2] A natural space does not fit well",
+      "formula": "\u2200x (IsANaturalSpace(x) \u2192 DoesNotFitWell(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P2] An object, not a sealed place, does not fit well",
+      "formula": "\u2200x (IsAnObjectNotSealedPlace(x) \u2192 DoesNotFitWell(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P3] A choice whose content is plausible for storing an old film and can be sealed and used to store items is the best choice",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 PlausibleForStoringOldFilm(x) \u2227 CanBeSealedAndUsedToStoreItems(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] A cabinet is plausible for storing an old film, from FACT-2 and RULE-1 by Modus Ponens",
+      "formula": "PlausibleForStoringOldFilm(cabinet)",
+      "premises": [
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] Clingfilm does not fit well, from FACT-3 and RULE-2 by Modus Ponens",
+      "formula": "DoesNotFitWell(clingfilm)",
+      "premises": [
+        "FACT-3",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P2] Disneyland does not fit well, from FACT-4 and RULE-3 by Modus Ponens",
+      "formula": "DoesNotFitWell(disneyland)",
+      "premises": [
+        "FACT-4",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P2] A cave does not fit well, from FACT-5 and RULE-4 by Modus Ponens",
+      "formula": "DoesNotFitWell(cave)",
+      "premises": [
+        "FACT-5",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P2] A movie does not fit well, from FACT-6 and RULE-5 by Modus Ponens",
+      "formula": "DoesNotFitWell(movie)",
+      "premises": [
+        "FACT-6",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P3] Choice D is the answer, from FACT-7, INF-1, FACT-1 and RULE-6 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-7",
+        "INF-1",
+        "FACT-1",
+        "RULE-6"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-6",
+  "errors": [],
+  "error_stages": []
+}

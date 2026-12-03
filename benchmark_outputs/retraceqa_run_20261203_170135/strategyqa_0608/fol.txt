@@ -1,0 +1,27 @@
+## VOCABULARY
+Predicates:
+CWShow(x) — x is a CW show
+DebutedIn(x, y) — show x debuted in year y
+QuestionPremiseMatchesFacts(x) — the question's premise about x matches the facts (the debut year fits the 2001 timeframe)
+NoEvidenceFoundForClaim(x) — no evidence was found supporting the claim about x
+QuestionLikelyIncorrect(x) — the question is likely incorrect or based on incorrect information
+SupernaturalBrokeRecordClaim(x) — x is the claim that Supernatural broke the record for most seasons of a CW show that debuted in 2001
+Answer(x) — x is the correct answer
+Constants:
+supernatural, 2001, 2005, question_claim, answer_no
+
+## FACTS
+FACT-1: [P1] Supernatural is a CW show :: CWShow(supernatural)
+FACT-2: [P1] Supernatural debuted in 2005 :: DebutedIn(supernatural, 2005)
+FACT-3: [P1] The question's claim is that Supernatural broke the record for most seasons of a CW show that debuted in 2001 :: SupernaturalBrokeRecordClaim(question_claim)
+FACT-4: [P2] Supernatural did not debut in 2001 :: ¬DebutedIn(supernatural, 2001)
+FACT-5: [P3] Supernatural's debut year does not match the 2001 timeframe in the question :: ¬QuestionPremiseMatchesFacts(supernatural)
+FACT-6: [P4] No evidence was found to support the claim that Supernatural broke the record :: NoEvidenceFoundForClaim(question_claim)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] If the debut year of a show does not match the timeframe in the question, then the question is likely incorrect or based on incorrect information :: ∀x (¬QuestionPremiseMatchesFacts(x) → QuestionLikelyIncorrect(x))
+
+## INFERENCES
+INF-1: [P3] The question is likely incorrect or based on incorrect information, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: QuestionLikelyIncorrect(supernatural)

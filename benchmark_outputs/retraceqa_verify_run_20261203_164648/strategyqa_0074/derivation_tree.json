@@ -1,0 +1,53 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Neon is in group 18 of the periodic table",
+      "formula": "InGroup(neon, group_18)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Argon is in group 18 of the periodic table",
+      "formula": "InGroup(argon, group_18)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] Neon is directly above Argon",
+      "formula": "DirectlyAbove(neon, argon)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Elements in the same group are in the same column of the periodic table",
+      "formula": "\u2200x\u2200y\u2200g (InGroup(x, g) \u2227 InGroup(y, g) \u2192 SameColumn(x, y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Neon and Argon are in the same column, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "SameColumn(neon, argon)",
+      "premises": [
+        "FACT-1",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

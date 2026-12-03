@@ -1,0 +1,282 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] Eyes are visual organs that allow us to see objects and perceive light",
+      "formula": "EyesPrimarilyDesignedToSeeAndPerceiveLight()",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Eyes are not designed to detect other senses such as smell, taste, or sound",
+      "formula": "EyesNotDesignedToDetectOtherSenses()",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Choice A is \"To detect when a traffic light changes\"",
+      "formula": "ChoiceText(choice_a, detect_traffic_light_change)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Detecting when a traffic light changes could be a use of eyes but is not their primary function",
+      "formula": "CouldBeUseOfEyesButNotPrimaryFunction(detect_traffic_light_change)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] Choice B is \"To detect sour flavors in candy\"",
+      "formula": "ChoiceText(choice_b, detect_sour_flavors_in_candy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P5] Detecting sour flavors in candy is related to taste, not vision",
+      "formula": "RelatedToTasteNotVision(detect_sour_flavors_in_candy)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P6] Choice C is \"To hear music at concerts\"",
+      "formula": "ChoiceText(choice_c, hear_music_at_concerts)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] Hearing music at concerts is related to sound, not vision",
+      "formula": "RelatedToSoundNotVision(hear_music_at_concerts)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P7] Choice D is \"To detect acrid odors in the air\"",
+      "formula": "ChoiceText(choice_d, detect_acrid_odors_in_air)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P7] Detecting acrid odors in the air is directly related to vision",
+      "formula": "DirectlyRelatedToVision(detect_acrid_odors_in_air)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Detecting odors is related to smell, not vision.",
+      "error": true
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P7] Our eyes are designed to detect light, which includes various odors that are visible to our eyes",
+      "formula": "EyesDetectLightIncludingVisibleOdors()",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Odors are not visible to the eyes; eyes detect light, not smells.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] Anything that is not the primary function of eyes is eliminated",
+      "formula": "\u2200x (NotPrimaryFunctionOfEyes(x) \u2192 Eliminated(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "A use of eyes that is not the primary function is not thereby wrong; seeing a traffic light change is a valid use of eyes.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A use of eyes that could be a use but is not their primary function is not the primary function of eyes",
+      "formula": "\u2200x (CouldBeUseOfEyesButNotPrimaryFunction(x) \u2192 NotPrimaryFunctionOfEyes(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] Anything related to taste, not vision, is not related to vision",
+      "formula": "\u2200x (RelatedToTasteNotVision(x) \u2192 NotRelatedToVision(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P6] Anything related to sound, not vision, is not related to vision",
+      "formula": "\u2200x (RelatedToSoundNotVision(x) \u2192 NotRelatedToVision(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P5] Anything not related to vision is eliminated",
+      "formula": "\u2200x (NotRelatedToVision(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P7] Anything directly related to vision is the most accurate statement about what eyes allow humans to do",
+      "formula": "\u2200x (DirectlyRelatedToVision(x) \u2192 MostAccurateStatementAboutEyes(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-7": {
+      "type": "rule",
+      "gloss": "[P8] A choice whose content is the most accurate statement about what eyes allow is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostAccurateStatementAboutEyes(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-8": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose content is eliminated is eliminated",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 Eliminated(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Detecting a traffic light change is not the primary function of eyes, from FACT-4 and RULE-2 by Modus Ponens",
+      "formula": "NotPrimaryFunctionOfEyes(detect_traffic_light_change)",
+      "premises": [
+        "FACT-4",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Detecting a traffic light change is eliminated, from INF-1 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(detect_traffic_light_change)",
+      "premises": [
+        "INF-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] Detecting sour flavors in candy is not related to vision, from FACT-6 and RULE-3 by Modus Ponens",
+      "formula": "NotRelatedToVision(detect_sour_flavors_in_candy)",
+      "premises": [
+        "FACT-6",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] Detecting sour flavors in candy is eliminated, from INF-3 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(detect_sour_flavors_in_candy)",
+      "premises": [
+        "INF-3",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] Hearing music at concerts is not related to vision, from FACT-8 and RULE-4 by Modus Ponens",
+      "formula": "NotRelatedToVision(hear_music_at_concerts)",
+      "premises": [
+        "FACT-8",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P6] Hearing music at concerts is eliminated, from INF-5 and RULE-5 by Modus Ponens",
+      "formula": "Eliminated(hear_music_at_concerts)",
+      "premises": [
+        "INF-5",
+        "RULE-5"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P7] Detecting acrid odors in the air is the most accurate statement about what eyes allow humans to do, from FACT-10 and RULE-6 by Modus Ponens",
+      "formula": "MostAccurateStatementAboutEyes(detect_acrid_odors_in_air)",
+      "premises": [
+        "FACT-10",
+        "RULE-6"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P8] Choice D is the answer, from FACT-9, INF-7 and RULE-7 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-9",
+        "INF-7",
+        "RULE-7"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-8",
+  "errors": [
+    {
+      "node": "FACT-10",
+      "stage": "verify",
+      "message": "Detecting odors is related to smell, not vision."
+    },
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "Odors are not visible to the eyes; eyes detect light, not smells."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "A use of eyes that is not the primary function is not thereby wrong; seeing a traffic light change is a valid use of eyes."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

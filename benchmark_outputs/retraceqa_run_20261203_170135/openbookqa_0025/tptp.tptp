@@ -1,0 +1,26 @@
+% --- FACTS ---
+fof(fact_1, axiom, looking_for_water_conductor_situation(question)).
+fof(fact_2, axiom, choice_text(choice_a, lightning_hitting_water)).
+fof(fact_3, axiom, involves_water_conducting_electricity(lightning_hitting_water)).
+fof(fact_4, axiom, choice_text(choice_b, standing_in_puddle)).
+fof(fact_5, axiom, ~involves_water_conducting_electricity(standing_in_puddle)).
+fof(fact_6, axiom, choice_text(choice_c, standing_in_field)).
+fof(fact_7, axiom, ~involves_water_conducting_electricity(standing_in_field)).
+fof(fact_8, axiom, choice_text(choice_d, grabbing_fence)).
+fof(fact_9, axiom, ~involves_water_conducting_electricity(grabbing_fence)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,X] : ((choice_text(C, X) & ~involves_water_conducting_electricity(X)) => eliminated(C))).
+fof(rule_2, axiom, ! [C,X] : ((looking_for_water_conductor_situation(question) & choice_text(C, X) & involves_water_conducting_electricity(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_4, fact_5, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, eliminated(choice_b)).
+% From fact_6, fact_7, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, eliminated(choice_c)).
+% From fact_8, fact_9, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, eliminated(choice_d)).
+% From fact_1, fact_2, fact_3, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_4, axiom, answer(choice_a)).

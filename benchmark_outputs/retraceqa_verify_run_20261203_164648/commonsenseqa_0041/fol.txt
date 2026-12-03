@@ -1,0 +1,30 @@
+## VOCABULARY
+Predicates:
+FarAboveAccessedByStairsOrLadder(x) — x is usually far above, accessed by stairs or a ladder
+VeryDustyAndCluttered(x) — x tends to be very dusty and cluttered
+HardestToDust(x) — x is the hardest to dust
+MoreAccessibleOrSmallerAreaToClean(x) — x is a more accessible or smaller area to clean
+NotADustingLocation(x) — x is not a dusting location
+ChoiceText(c, x) — choice c has content x
+Answer(c) — c is the correct choice
+Constants:
+attic, under_bed, closet, tv, buildings, choice_d
+
+## FACTS
+FACT-1: [P1] The attic is usually far above, accessed by stairs or a ladder :: FarAboveAccessedByStairsOrLadder(attic)
+FACT-2: [P1] The attic tends to be very dusty and cluttered :: VeryDustyAndCluttered(attic)
+FACT-3: [P2] Under the bed is a more accessible or smaller area to clean :: MoreAccessibleOrSmallerAreaToClean(under_bed)
+FACT-4: [P2] The closet is a more accessible or smaller area to clean :: MoreAccessibleOrSmallerAreaToClean(closet)
+FACT-5: [P2] The TV is a more accessible or smaller area to clean :: MoreAccessibleOrSmallerAreaToClean(tv)
+FACT-6: [P2] The choice about buildings isn't a dusting location :: NotADustingLocation(buildings)
+FACT-7: [P3] Choice D is the attic (implicit in the final answer D) :: ChoiceText(choice_d, attic)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Anything usually far above, accessed by stairs or a ladder, and very dusty and cluttered is the hardest to dust :: ∀x (FarAboveAccessedByStairsOrLadder(x) ∧ VeryDustyAndCluttered(x) → HardestToDust(x))
+RULE-2: [P3] The choice whose content is the hardest to dust is the answer :: ∀c∀x (ChoiceText(c, x) ∧ HardestToDust(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] The attic is the hardest to dust, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: HardestToDust(attic)
+INF-2: [P3] Choice D is the answer, from FACT-7, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

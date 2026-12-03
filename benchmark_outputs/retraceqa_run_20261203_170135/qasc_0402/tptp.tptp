@@ -1,0 +1,29 @@
+% --- FACTS ---
+fof(fact_1, axiom, does_not_directly_relate_to_safety_goggle_use(choice_b)).
+fof(fact_2, axiom, does_not_directly_relate_to_safety_goggle_use(choice_d)).
+fof(fact_3, axiom, does_not_directly_relate_to_safety_goggle_use(choice_f)).
+fof(fact_4, axiom, does_not_directly_relate_to_safety_goggle_use(choice_g)).
+fof(fact_5, axiom, does_not_directly_relate_to_safety_goggle_use(choice_h)).
+fof(fact_6, axiom, refers_to_stopping_vehicle(choice_a)).
+fof(fact_7, axiom, protect_eyes_in_lab(choice_c)).
+fof(fact_8, axiom, is_most_relevant_and_accurate_answer(choice_c)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (does_not_directly_relate_to_safety_goggle_use(X) => eliminated(X))).
+fof(rule_2, axiom, ! [X] : (is_most_relevant_and_accurate_answer(X) => answer(X))).
+
+% --- INFERENCES ---
+% From fact_1, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, eliminated(choice_b)).
+% From fact_2, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, eliminated(choice_d)).
+% From fact_3, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, eliminated(choice_f)).
+% From fact_4, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_4, axiom, eliminated(choice_g)).
+% From fact_5, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_5, axiom, eliminated(choice_h)).
+% From fact_8, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_6, axiom, answer(choice_c)).

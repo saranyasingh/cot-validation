@@ -1,0 +1,196 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks about measuring the \"what\" of minerals",
+      "formula": "QuestionAsksAboutMeasuringAspectOfMinerals(minerals)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Measuring minerals is often done to understand their properties",
+      "formula": "MeasuringMineralsOftenDoneToUnderstandProperties(minerals)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Hardness is a property",
+      "formula": "IsProperty(hardness)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Weight is a property",
+      "formula": "IsProperty(weight)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Shape is a property",
+      "formula": "IsProperty(shape)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Key element is a general term",
+      "formula": "IsGeneralTerm(key_element)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Size is a general term",
+      "formula": "IsGeneralTerm(size)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Deposits is related to the way minerals are found or used",
+      "formula": "RelatedToHowMineralsAreFoundOrUsed(deposits)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] Chipping is typically used to break down or alter the structure of minerals",
+      "formula": "TypicallyUsedToBreakDownOrAlter(chipping)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P5] Measuring the size of a mineral is one of the common ways to assess its properties",
+      "formula": "CommonWayToAssessProperties(size)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Size is not a common way to assess mineral properties. Hardness is the property measured by chipping or scratching.",
+      "error": true
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P5] Chipping can be used to change the size of a mineral",
+      "formula": "CanBeUsedToChangeSize(chipping)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P6] The choice chipping has the content chipping",
+      "formula": "ChoiceText(choice_chipping, chipping)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"Chipping\" is not one of the answer choices.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If measuring the size of a mineral is a common way to assess properties and x can be used to change the size of a mineral, then the connection between x and measuring size is the most relevant",
+      "formula": "\u2200x (CommonWayToAssessProperties(size) \u2227 CanBeUsedToChangeSize(x) \u2192 MostRelevantConnection(x, size))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Being able to change a mineral's size does not make size the most relevant property to measure. The rule is a non sequitur.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] If the connection between x and measuring size is the most relevant, then x is the most logical answer",
+      "formula": "\u2200x (MostRelevantConnection(x, size) \u2192 MostLogicalAnswer(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "\"Most relevant connection\" does not by itself make something the most logical answer, and the rule is too vague to hold.",
+      "error": true
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] If the content of a choice is the most logical answer, then that choice is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostLogicalAnswer(x) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The rule is vague and does not hold in general, since a choice's content being \"most logical\" does not follow from the premise.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] The connection between chipping and measuring the size of minerals is the most relevant, from FACT-10, FACT-11, and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "MostRelevantConnection(chipping, size)",
+      "premises": [
+        "FACT-10",
+        "FACT-11",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P6] Chipping is the most logical answer, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "MostLogicalAnswer(chipping)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] The choice chipping is the answer, from FACT-12, INF-2, and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_chipping)",
+      "premises": [
+        "FACT-12",
+        "INF-2",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-10",
+      "stage": "verify",
+      "message": "Size is not a common way to assess mineral properties. Hardness is the property measured by chipping or scratching."
+    },
+    {
+      "node": "FACT-12",
+      "stage": "verify",
+      "message": "\"Chipping\" is not one of the answer choices."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "Being able to change a mineral's size does not make size the most relevant property to measure. The rule is a non sequitur."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "\"Most relevant connection\" does not by itself make something the most logical answer, and the rule is too vague to hold."
+    },
+    {
+      "node": "RULE-3",
+      "stage": "verify",
+      "message": "The rule is vague and does not hold in general, since a choice's content being \"most logical\" does not follow from the premise."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

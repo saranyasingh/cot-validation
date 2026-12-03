@@ -1,0 +1,15 @@
+% --- FACTS ---
+fof(fact_1, axiom, cooked_by_immersion_in_hot_enough_water(pasta)).
+fof(fact_2, axiom, ~sufficient_to_cook_pasta(warm_water)).
+fof(fact_3, axiom, high_temperature_needed_to_soften(pasta)).
+fof(fact_4, axiom, shows_active_bubbling_caused_by_heat(boiling_water)).
+fof(fact_5, axiom, only_choice_describing_water_bubbling_from_applied_warmth(choice_c)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (only_choice_describing_water_bubbling_from_applied_warmth(X) => answer(X))).
+
+% --- INFERENCES ---
+% From fact_5, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, answer(choice_c)).

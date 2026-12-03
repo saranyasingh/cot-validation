@@ -1,0 +1,36 @@
+% --- FACTS ---
+fof(fact_1, axiom, can_be_sealed_and_used_to_store_items(cabinet)).
+fof(fact_2, axiom, sealed_container_with_closable_doors(cabinet)).
+fof(fact_3, axiom, is_a_wrap_not_a_place(clingfilm)).
+fof(fact_4, axiom, is_a_location(disneyland)).
+fof(fact_5, axiom, is_a_natural_space(cave)).
+fof(fact_6, axiom, is_an_object_not_sealed_place(movie)).
+fof(fact_7, axiom, choice_text(choice_d, cabinet)).
+fof(fact_8, axiom, choice_text(choice_a, clingfilm)).
+fof(fact_9, axiom, choice_text(choice_b, disneyland)).
+fof(fact_10, axiom, choice_text(choice_c, cave)).
+fof(fact_11, axiom, choice_text(choice_e, movie)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (sealed_container_with_closable_doors(X) => plausible_for_storing_old_film(X))).
+fof(rule_2, axiom, ! [X] : (is_a_wrap_not_a_place(X) => does_not_fit_well(X))).
+fof(rule_3, axiom, ! [X] : (is_a_location(X) => does_not_fit_well(X))).
+fof(rule_4, axiom, ! [X] : (is_a_natural_space(X) => does_not_fit_well(X))).
+fof(rule_5, axiom, ! [X] : (is_an_object_not_sealed_place(X) => does_not_fit_well(X))).
+fof(rule_6, axiom, ! [C,X] : ((choice_text(C, X) & plausible_for_storing_old_film(X) & can_be_sealed_and_used_to_store_items(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_2, rule_1 by Modus Ponens
+fof(inf_1, axiom, plausible_for_storing_old_film(cabinet)).
+% From fact_3, rule_2 by Modus Ponens
+fof(inf_2, axiom, does_not_fit_well(clingfilm)).
+% From fact_4, rule_3 by Modus Ponens
+fof(inf_3, axiom, does_not_fit_well(disneyland)).
+% From fact_5, rule_4 by Modus Ponens
+fof(inf_4, axiom, does_not_fit_well(cave)).
+% From fact_6, rule_5 by Modus Ponens
+fof(inf_5, axiom, does_not_fit_well(movie)).
+% From fact_7, inf_1, fact_1, rule_6 by Universal Instantiation and Modus Ponens
+fof(inf_6, axiom, answer(choice_d)).

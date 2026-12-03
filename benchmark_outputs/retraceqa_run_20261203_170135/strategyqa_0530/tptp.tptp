@@ -1,0 +1,15 @@
+% --- FACTS ---
+fof(fact_1, axiom, train_service_in_us(amtrak)).
+fof(fact_2, axiom, located_on(moai, easter_island)).
+fof(fact_3, axiom, far_from_us(easter_island)).
+fof(fact_4, axiom, no_direct_route(amtrak, new_york_city, easter_island)).
+fof(fact_5, axiom, requires_extensive_travel(new_york_city, easter_island)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X,Y,Z,W] : ((no_direct_route(X, Y, Z) & located_on(W, Z)) => ~runs_directly(X, Y, W))).
+
+% --- INFERENCES ---
+% From fact_4, fact_2, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, ~runs_directly(amtrak, new_york_city, moai)).

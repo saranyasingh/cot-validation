@@ -1,0 +1,45 @@
+% --- FACTS ---
+fof(fact_1, axiom, question_asks_location_where_chromoplasts_are_red_yellow_or_orange(question)).
+fof(fact_2, axiom, choice_text(choice_a, size)).
+fof(fact_3, axiom, choice_text(choice_b, rna)).
+fof(fact_4, axiom, choice_text(choice_c, food)).
+fof(fact_5, axiom, choice_text(choice_d, silk)).
+fof(fact_6, axiom, choice_text(choice_f, heat)).
+fof(fact_7, axiom, choice_text(choice_g, paintings)).
+fof(fact_8, axiom, choice_text(choice_h, eyes)).
+fof(fact_9, axiom, does_not_directly_relate_to_color_or_chromoplast_location(size)).
+fof(fact_10, axiom, does_not_directly_relate_to_color_or_chromoplast_location(rna)).
+fof(fact_11, axiom, does_not_directly_relate_to_color_or_chromoplast_location(food)).
+fof(fact_12, axiom, does_not_directly_relate_to_color_or_chromoplast_location(silk)).
+fof(fact_13, axiom, does_not_directly_relate_to_color_or_chromoplast_location(heat)).
+fof(fact_14, axiom, does_not_directly_relate_to_color_or_chromoplast_location(paintings)).
+fof(fact_15, axiom, does_not_directly_relate_to_color_or_chromoplast_location(eyes)).
+fof(fact_16, axiom, choice_text(choice_e, hue)).
+fof(fact_17, axiom, refers_to_color_of_object(hue)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,X] : ((choice_text(C, X) & does_not_directly_relate_to_color_or_chromoplast_location(X)) => irrelevant(C))).
+fof(rule_2, axiom, ! [C,X] : ((choice_text(C, X) & refers_to_color_of_object(X)) => matches_question_context(C))).
+fof(rule_3, axiom, ! [C] : (matches_question_context(C) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_2, fact_9, rule_1 by Modus Ponens
+fof(inf_1, axiom, irrelevant(choice_a)).
+% From fact_3, fact_10, rule_1 by Modus Ponens
+fof(inf_2, axiom, irrelevant(choice_b)).
+% From fact_4, fact_11, rule_1 by Modus Ponens
+fof(inf_3, axiom, irrelevant(choice_c)).
+% From fact_5, fact_12, rule_1 by Modus Ponens
+fof(inf_4, axiom, irrelevant(choice_d)).
+% From fact_6, fact_13, rule_1 by Modus Ponens
+fof(inf_5, axiom, irrelevant(choice_f)).
+% From fact_7, fact_14, rule_1 by Modus Ponens
+fof(inf_6, axiom, irrelevant(choice_g)).
+% From fact_8, fact_15, rule_1 by Modus Ponens
+fof(inf_7, axiom, irrelevant(choice_h)).
+% From fact_16, fact_17, rule_2 by Modus Ponens
+fof(inf_8, axiom, matches_question_context(choice_e)).
+% From inf_8, rule_3 by Modus Ponens
+fof(inf_9, axiom, answer(choice_e)).

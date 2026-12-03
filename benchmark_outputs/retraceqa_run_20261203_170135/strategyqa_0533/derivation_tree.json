@@ -1,0 +1,127 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The creator of Futurama is Matt Groening",
+      "formula": "CreatorOfFuturama(matt_groening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Matt Groening is an American cartoonist and writer",
+      "formula": "AmericanCartoonistAndWriter(matt_groening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Matt Groening is a contemporary American cartoonist",
+      "formula": "ContemporaryAmericanCartoonist(matt_groening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Matt Groening is best known for creating The Simpsons",
+      "formula": "BestKnownForCreatingTheSimpsons(matt_groening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] There is no credible information that suggests Matt Groening has lived in multiple centuries",
+      "formula": "\u00acCredibleInfoLivedInMultipleCenturies(matt_groening)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Matt Groening was born in 1954, so he has lived in both the 20th and 21st centuries. That is ordinary, well-known information that he has lived in multiple centuries.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] There is no credible evidence of Matt Groening time traveling or living in different time periods",
+      "formula": "\u00acCredibleEvidenceOfTimeTravelOrDifferentPeriods(matt_groening)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] There might be instances in the show where characters travel through time",
+      "formula": "CharactersTravelThroughTimeInShow(futurama)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] Time travel by characters in the show is not a reference to the creator himself",
+      "formula": "\u00acReferenceToCreator(futurama)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If there is no credible information that someone has lived in multiple centuries and no credible evidence of time traveling or living in different periods, then there is no credible evidence to suggest he has lived in multiple centuries",
+      "formula": "\u2200x (\u00acCredibleInfoLivedInMultipleCenturies(x) \u2227 \u00acCredibleEvidenceOfTimeTravelOrDifferentPeriods(x) \u2192 \u00acCredibleEvidenceLivedInMultipleCenturies(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] If there is no credible evidence to suggest someone has lived in multiple centuries, the answer is that he has not lived in multiple centuries",
+      "formula": "\u2200x (\u00acCredibleEvidenceLivedInMultipleCenturies(x) \u2192 \u00acLivedInMultipleCenturies(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "This is an argument from ignorance. Lack of evidence in the reasoning does not show that someone has not lived in multiple centuries, and a person born in the late 20th century who is still alive has done so.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] There is no credible evidence to suggest Matt Groening has lived in multiple centuries, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acCredibleEvidenceLivedInMultipleCenturies(matt_groening)",
+      "premises": [
+        "FACT-5",
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P6] Matt Groening, the creator of Futurama, has not lived in multiple centuries (final answer: no), from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acLivedInMultipleCenturies(matt_groening)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Matt Groening was born in 1954, so he has lived in both the 20th and 21st centuries. That is ordinary, well-known information that he has lived in multiple centuries."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "This is an argument from ignorance. Lack of evidence in the reasoning does not show that someone has not lived in multiple centuries, and a person born in the late 20th century who is still alive has done so."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks about young boys and their activities on the ice in the winter",
+      "formula": "QuestionAsksAboutBoysActivityOnIceInWinter(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] This suggests a seasonal and age-specific activity",
+      "formula": "SeasonalAndAgeSpecificActivity(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice A is skiing",
+      "formula": "IsSkiing(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Skiing is a winter sport, but typically done on snow-covered slopes, not necessarily on ice",
+      "formula": "WinterSportTypicallyOnSnowSlopesNotNecessarilyIce(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P4] Choice B is playing hockey",
+      "formula": "IsPlayHockey(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Playing hockey is a common winter activity that takes place on ice",
+      "formula": "CommonWinterActivityOnIce(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P5] Choice C is summer",
+      "formula": "IsSummer(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] Summer is a season, not an activity",
+      "formula": "SeasonNotActivity(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P6] Choice D is knitting",
+      "formula": "IsKnitting(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P6] Knitting is a hobby that can be done in any season, but is not typically associated with ice or winter",
+      "formula": "HobbyAnySeasonNotTypicallyAssociatedWithIceOrWinter(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P7] Choice E is warm",
+      "formula": "IsWarm(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P7] Warm is an adjective describing a temperature, not an activity",
+      "formula": "AdjectiveDescribingTemperatureNotActivity(choice_e)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P8] Playing hockey is the most likely and relevant activity given the context",
+      "formula": "MostLikelyAndRelevantActivity(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] Anything that is a season, not an activity, can be eliminated",
+      "formula": "\u2200x (SeasonNotActivity(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P7] Anything that is an adjective describing a temperature, not an activity, is eliminated (the reasoning implicitly treats this as grounds for elimination)",
+      "formula": "\u2200x (AdjectiveDescribingTemperatureNotActivity(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P8] The most likely and relevant activity given the context is the answer",
+      "formula": "\u2200x (MostLikelyAndRelevantActivity(x) \u2192 Answer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] Summer is eliminated, from FACT-8 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-8",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P7] Warm is eliminated, from FACT-12 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-12",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P9] The answer is B, play hockey, from FACT-13 and RULE-3 by Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-13",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [],
+  "error_stages": []
+}

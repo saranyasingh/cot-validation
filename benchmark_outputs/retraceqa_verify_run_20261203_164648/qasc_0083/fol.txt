@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+MohsScaleComparesHardness(x) — x is a method for comparing how hard minerals are, based on their scratch resistance
+TestedByScratching(x) — x's hardness is tested by trying to scratch a mineral with a reference mineral of known hardness, or by seeing if it can be scratched by the reference
+HarderScratchesSofter(x) — in the result, harder minerals scratch softer ones and softer minerals are scratched
+ActivityDescribedIsScratching(x) — the activity described among the options is scratching
+ChoiceText(c, x) — choice c has content x
+Answer(c) — c is the correct choice
+Constants:
+mohs_scale, scratching, choice_e
+
+## FACTS
+FACT-1: [P0] The Mohs scale is a method for comparing how hard minerals are, based on their scratch resistance :: MohsScaleComparesHardness(mohs_scale)
+FACT-2: [P1] In testing, you try to scratch a mineral with a reference mineral of known hardness, or see if the mineral can be scratched by the reference :: TestedByScratching(mohs_scale)
+FACT-3: [P2] The result is a relative hardness ordering: harder minerals scratch softer ones, softer minerals are scratched :: HarderScratchesSofter(mohs_scale)
+FACT-4: [P3] Among the options, the activity described is scratching :: ActivityDescribedIsScratching(scratching)
+FACT-5: [P3] Choice E is scratching :: ChoiceText(choice_e, scratching)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] If the activity described is scratching and a choice has scratching as its content, that choice is the correct answer :: ∀c∀x (ActivityDescribedIsScratching(x) ∧ ChoiceText(c, x) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Choice E is the answer, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_e)

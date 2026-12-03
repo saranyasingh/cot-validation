@@ -1,0 +1,49 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+AskedWhatScaleMeasures() — the question asks what a scale is used for measuring
+NotDirectlyRelatedToScale(x) — x is not directly related to the concept of a scale
+RelatedToMeasurementOrQuantification(x) — x is related to measurement or quantification
+CommonlyUsedToMeasureWeightOrMass(x) — x (a scale) is commonly used to measure weight or mass
+StrongCandidate(x) — x is a strong candidate
+StrengthQuantifiedUsingScale(x) — x can be quantified using a scale to measure its magnitude
+MoreGeneralTermEncompassingMeasurement(x) — x is a more general term that encompasses various forms of measurement, including weight or mass
+Eliminated(c) — choice c is eliminated as an irrelevant option
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h, waves, hardness, si_units, measures, intensity, fat, strength, pounds, scale
+
+## FACTS
+FACT-1: [P1] The question asks what a scale is used for measuring :: AskedWhatScaleMeasures()
+FACT-2: [P3] Option A is waves :: ChoiceText(choice_a, waves)
+FACT-3: [P3] Option E is intensity :: ChoiceText(choice_e, intensity)
+FACT-4: [P3] Option F is fat :: ChoiceText(choice_f, fat)
+FACT-5: [P3] Options A (waves) is not directly related to the concept of a scale :: NotDirectlyRelatedToScale(choice_a)
+FACT-6: [P3] Option E (intensity) is not directly related to the concept of a scale :: NotDirectlyRelatedToScale(choice_e)
+FACT-7: [P3] Option F (fat) is not directly related to the concept of a scale :: NotDirectlyRelatedToScale(choice_f)
+FACT-8: [P4] Option B is hardness :: ChoiceText(choice_b, hardness)
+FACT-9: [P4] Option C is SI units :: ChoiceText(choice_c, si_units)
+FACT-10: [P4] Option D is measures :: ChoiceText(choice_d, measures)
+FACT-11: [P4] Option G is strength :: ChoiceText(choice_g, strength)
+FACT-12: [P4] Option H is pounds :: ChoiceText(choice_h, pounds)
+FACT-13: [P4] Option B (hardness) is related to measurement or quantification :: RelatedToMeasurementOrQuantification(choice_b)
+FACT-14: [P4] Option C (SI units) is related to measurement or quantification :: RelatedToMeasurementOrQuantification(choice_c)
+FACT-15: [P4] Option D (measures) is related to measurement or quantification :: RelatedToMeasurementOrQuantification(choice_d)
+FACT-16: [P4] Option G (strength) is related to measurement or quantification :: RelatedToMeasurementOrQuantification(choice_g)
+FACT-17: [P4] Option H (pounds) is related to measurement or quantification :: RelatedToMeasurementOrQuantification(choice_h)
+FACT-18: [P5] A scale is commonly used to measure weight or mass :: CommonlyUsedToMeasureWeightOrMass(scale)
+FACT-19: [P5] Option H (pounds) is a strong candidate :: StrongCandidate(choice_h)
+FACT-20: [P5] Strength can be quantified using a scale to measure its magnitude :: StrengthQuantifiedUsingScale(choice_g)
+FACT-21: [P6] Option G (strength) is a more general term that encompasses various forms of measurement, including weight or mass :: MoreGeneralTermEncompassingMeasurement(choice_g)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Options not directly related to the concept of a scale are eliminated as irrelevant :: ∀x (NotDirectlyRelatedToScale(x) → Eliminated(x))
+RULE-2: [P6] An option that is a more general term encompassing various forms of measurement, including weight or mass, is chosen as the answer :: ∀x (MoreGeneralTermEncompassingMeasurement(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P3] Option A (waves) is eliminated, from FACT-5 and RULE-1 by Modus Ponens :: Eliminated(choice_a)
+INF-2: [P3] Option E (intensity) is eliminated, from FACT-6 and RULE-1 by Modus Ponens :: Eliminated(choice_e)
+INF-3: [P3] Option F (fat) is eliminated, from FACT-7 and RULE-1 by Modus Ponens :: Eliminated(choice_f)
+INF-4: [P6] Option G is the answer, from FACT-21 and RULE-2 by Modus Ponens :: Answer(choice_g)

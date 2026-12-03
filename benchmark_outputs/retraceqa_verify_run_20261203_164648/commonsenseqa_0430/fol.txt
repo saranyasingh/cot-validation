@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+BriefcaseThroughXRay(x) — x is a scene where a briefcase passes through an x-ray machine
+CommonSecurityCheck(x) — x is a common security check
+FoundWherePeopleTravelWithLuggage(x) — x is a place where x-ray screening is typically found, i.e. where people travel with luggage, especially at travel hubs
+FitsScenario(x) — x is a setting that fits the scenario
+IsAirport(x) — x is an airport
+Answer(x) — x is the correct choice
+Constants:
+scene, xray_screening, choice_c, airport
+
+## FACTS
+FACT-1: [P0] The scene is a briefcase passing through an x-ray machine :: BriefcaseThroughXRay(scene)
+FACT-2: [P0] A briefcase passing through an x-ray machine is a common security check :: CommonSecurityCheck(xray_screening)
+FACT-3: [P1] X-ray screening is typically found where people travel with luggage, especially at travel hubs :: FoundWherePeopleTravelWithLuggage(xray_screening)
+FACT-4: [P2] Choice C is an airport :: IsAirport(choice_c)
+FACT-5: [P2] The airport is the setting that fits this scenario :: FitsScenario(airport)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] A choice that is an airport and is the setting that fits the scenario is the correct choice, so any choice whose item is an airport is correct :: ∀x (IsAirport(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P3] The correct choice is C, from FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

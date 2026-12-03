@@ -1,0 +1,20 @@
+## VOCABULARY
+Predicates:
+InGroup(x, g) — x is in group g of the periodic table
+DirectlyAbove(x, y) — x is directly above y in the periodic table
+SameColumn(x, y) — x and y are in the same column of the periodic table
+Constants:
+neon, argon, group_18
+
+## FACTS
+FACT-1: [P1] Neon is in group 18 of the periodic table :: InGroup(neon, group_18)
+FACT-2: [P1] Argon is in group 18 of the periodic table :: InGroup(argon, group_18)
+FACT-3: [P1] Neon is directly above Argon :: DirectlyAbove(neon, argon)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Elements in the same group are in the same column of the periodic table :: ∀x∀y∀g (InGroup(x, g) ∧ InGroup(y, g) → SameColumn(x, y))
+
+## INFERENCES
+INF-1: [P1] Neon and Argon are in the same column, from FACT-1, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: SameColumn(neon, argon)

@@ -1,0 +1,32 @@
+## VOCABULARY
+Predicates:
+InvolvesWaterConductingElectricity(x) — x is a situation that involves water conducting electricity
+LookingForWaterConductorSituation(q) — the question asks for a situation where water is an electrical conductor, meaning it can carry an electrical current
+ChoiceText(c, x) — choice c has the content x
+Eliminated(c) — choice c is eliminated
+Answer(c) — c is the correct choice
+Constants:
+question, choice_a, choice_b, choice_c, choice_d, lightning_hitting_water, standing_in_puddle, standing_in_field, grabbing_fence
+
+## FACTS
+FACT-1: [P1] The question asks for a situation where water is an electrical conductor, which means it can carry an electrical current :: LookingForWaterConductorSituation(question)
+FACT-2: [P2] Choice A is lightening hitting water and organisms inside dying :: ChoiceText(choice_a, lightning_hitting_water)
+FACT-3: [P2] Lightening hitting water and organisms inside dying involves water conducting electricity from the lightning strike :: InvolvesWaterConductingElectricity(lightning_hitting_water)
+FACT-4: [P3] Choice B is standing in a puddle and avoiding being struck by lightening :: ChoiceText(choice_b, standing_in_puddle)
+FACT-5: [P3] Standing in a puddle and avoiding being struck by lightening doesn't involve water conducting electricity :: ¬InvolvesWaterConductingElectricity(standing_in_puddle)
+FACT-6: [P4] Choice C is standing in a field and getting struck by lightening :: ChoiceText(choice_c, standing_in_field)
+FACT-7: [P4] Standing in a field and getting struck by lightening involves lightning but not water's electrical conductivity :: ¬InvolvesWaterConductingElectricity(standing_in_field)
+FACT-8: [P5] Choice D is grabbing a fence and being shocked :: ChoiceText(choice_d, grabbing_fence)
+FACT-9: [P5] Grabbing a fence and being shocked involves electricity but not water's conductivity :: ¬InvolvesWaterConductingElectricity(grabbing_fence)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Choices whose content does not involve water's electrical conductivity are eliminated :: ∀c∀x (ChoiceText(c, x) ∧ ¬InvolvesWaterConductingElectricity(x) → Eliminated(c))
+RULE-2: [P6] If the question looks for a situation involving water conducting electricity, a choice whose content involves water conducting electricity is the answer :: ∀c∀x (LookingForWaterConductorSituation(question) ∧ ChoiceText(c, x) ∧ InvolvesWaterConductingElectricity(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Choice B is eliminated, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-2: [P4] Choice C is eliminated, from FACT-6, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_c)
+INF-3: [P5] Choice D is eliminated, from FACT-8, FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-4: [P6] Choice A is the answer, from FACT-1, FACT-2, FACT-3 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_a)

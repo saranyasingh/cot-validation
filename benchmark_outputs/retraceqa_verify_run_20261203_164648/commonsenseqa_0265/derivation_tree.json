@@ -1,0 +1,82 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The scenario is interpreted as sexual activity with many partners",
+      "formula": "InterpretedAsSexWithManyPartners(scenario)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Having sex with many partners can increase the risk of sexually transmitted infections",
+      "formula": "IncreasesRiskOfSTI(sex_with_many_partners)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Among the choices, \"std\" is the abbreviation for sexually transmitted disease",
+      "formula": "AbbreviationForSTD(std)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice D is the text \"std\"",
+      "formula": "ChoiceText(choice_d, std)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] The abbreviation for sexually transmitted disease aligns with the risk of sexually transmitted infections",
+      "formula": "\u2200i (AbbreviationForSTD(i) \u2192 AlignsWithRisk(i))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose text aligns with the risk of sexually transmitted infections is the answer",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 AlignsWithRisk(i) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] \"std\" aligns with that risk, from FACT-3 and RULE-1 by Modus Ponens",
+      "formula": "AlignsWithRisk(std)",
+      "premises": [
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] The answer is choice D, from FACT-4, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-4",
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [],
+  "error_stages": []
+}

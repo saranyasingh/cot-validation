@@ -1,0 +1,134 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] Option A is paper",
+      "formula": "ChoiceText(choice_a, paper)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Option B is wood",
+      "formula": "ChoiceText(choice_b, wood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Option C is stone",
+      "formula": "ChoiceText(choice_c, stone)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P5] Option D is orange juice",
+      "formula": "ChoiceText(choice_d, orange_juice)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] Paper can change shape depending on the container it is placed in",
+      "formula": "ChangesShapeWithContainer(paper)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Paper is a solid whose shape does not depend on its container. It can be folded or crumpled, but that is not the same as taking the shape of a container.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Wood is a solid material that maintains its shape regardless of the container it is placed in",
+      "formula": "SolidMaintainsShape(wood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Stone is a solid material that maintains its shape regardless of the container it is placed in",
+      "formula": "SolidMaintainsShape(stone)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] Orange juice is a liquid",
+      "formula": "IsLiquid(orange_juice)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is a solid material maintaining its shape regardless of container does not change shape based on the container",
+      "formula": "\u2200x (SolidMaintainsShape(x) \u2192 \u00acChangesShapeWithContainer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] A liquid changes shape based on its container",
+      "formula": "\u2200x (IsLiquid(x) \u2192 ChangesShapeWithContainer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Wood does not change shape based on the container, from FACT-6 and RULE-1 by Modus Ponens",
+      "formula": "\u00acChangesShapeWithContainer(wood)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] Stone does not change shape based on the container, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "\u00acChangesShapeWithContainer(stone)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] Orange juice changes shape based on its container, from FACT-8 and RULE-2 by Modus Ponens",
+      "formula": "ChangesShapeWithContainer(orange_juice)",
+      "premises": [
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Paper is a solid whose shape does not depend on its container. It can be folded or crumpled, but that is not the same as taking the shape of a container."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

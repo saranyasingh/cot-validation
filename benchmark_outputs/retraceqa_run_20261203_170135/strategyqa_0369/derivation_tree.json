@@ -1,0 +1,129 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Glycol is commonly used as a solvent in various industrial and laboratory applications",
+      "formula": "CommonlyUsedAsSolventInIndustrialAndLabApplications(glycol)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Glycol is often used in the production of ethylene glycol, a clear, colorless liquid used as a coolant in many industrial processes",
+      "formula": "UsedInProductionOfEthyleneGlycol(glycol)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Glycol is a class of chemicals, and ethylene glycol is itself a glycol. It is not \"used in the production of\" ethylene glycol in the sense stated, so the claim is garbled.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] United Airlines is a major airline that operates a fleet of aircraft, primarily Boeing 737s",
+      "formula": "MajorAirlineWithFleet(united_airlines)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "United operates a large mixed fleet that includes many wide-body aircraft, not primarily Boeing 737s.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] United Airlines would not typically be involved in the production or sale of chemicals like glycol",
+      "formula": "NotTypicallyInvolvedInChemicalProductionOrSale(united_airlines)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] The use of glycol in the airline industry is unlikely",
+      "formula": "UseInAirlineIndustryUnlikely(glycol)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Airlines clearly use glycol (propylene or ethylene glycol) for aircraft de-icing and anti-icing fluids, so its use in the airline industry is not unlikely.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Airplanes rely on traditional fuels like jet fuel",
+      "formula": "RelyOnTraditionalFuels(airplanes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Glycol is not a critical component of fuel systems",
+      "formula": "NotCriticalComponentOfFuelSystems(glycol)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] Glycol could be used as a coolant in some industrial applications",
+      "formula": "CouldBeUsedAsCoolantInSomeIndustrialApplications(glycol)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] Glycol is not commonly used in airline operations",
+      "formula": "NotCommonlyUsedInAirlineOperations(glycol)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Glycol-based de-icing fluid is a common airline operational purchase.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If an airline is not typically involved in the production or sale of chemicals like glycol, and the use of glycol in the airline industry is unlikely, then that airline is unlikely to buy glycol",
+      "formula": "\u2200x (NotTypicallyInvolvedInChemicalProductionOrSale(x) \u2227 UseInAirlineIndustryUnlikely(glycol) \u2192 UnlikelyToBuy(x, glycol))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The premise that the airline industry rarely uses glycol is false, and not producing or selling a chemical does not mean an airline would not buy it.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] United Airlines is unlikely to buy glycol, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "UnlikelyToBuy(united_airlines, glycol)",
+      "premises": [
+        "FACT-4",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "Glycol is a class of chemicals, and ethylene glycol is itself a glycol. It is not \"used in the production of\" ethylene glycol in the sense stated, so the claim is garbled."
+    },
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "United operates a large mixed fleet that includes many wide-body aircraft, not primarily Boeing 737s."
+    },
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Airlines clearly use glycol (propylene or ethylene glycol) for aircraft de-icing and anti-icing fluids, so its use in the airline industry is not unlikely."
+    },
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "Glycol-based de-icing fluid is a common airline operational purchase."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "The premise that the airline industry rarely uses glycol is false, and not producing or selling a chemical does not mean an airline would not buy it."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

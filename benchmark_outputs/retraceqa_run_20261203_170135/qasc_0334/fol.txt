@@ -1,0 +1,42 @@
+## VOCABULARY
+Predicates:
+QuestionAsksAboutMeasuringAspectOfMinerals(x) — the question asks about measuring the "what" of x
+MeasuringMineralsOftenDoneToUnderstandProperties(x) — measuring x is often done to understand their properties
+IsProperty(x) — x is a property
+IsGeneralTerm(x) — x is a general term
+RelatedToHowMineralsAreFoundOrUsed(x) — x is related to the way minerals are found or used
+TypicallyUsedToBreakDownOrAlter(x) — x is typically used to break down or alter the structure of minerals
+CommonWayToAssessProperties(x) — measuring x of a mineral is one of the common ways to assess its properties
+CanBeUsedToChangeSize(x) — x can be used to change the size of a mineral
+MostRelevantConnection(x, y) — the connection between x and measuring y of minerals is the most relevant
+MostLogicalAnswer(x) — x is the most logical answer
+ChoiceText(c, x) — choice c has content x
+Answer(c) — c is the correct choice
+Constants:
+minerals, hardness, weight, shape, key_element, size, deposits, chipping, choice_chipping
+
+## FACTS
+FACT-1: [P1] The question asks about measuring the "what" of minerals :: QuestionAsksAboutMeasuringAspectOfMinerals(minerals)
+FACT-2: [P2] Measuring minerals is often done to understand their properties :: MeasuringMineralsOftenDoneToUnderstandProperties(minerals)
+FACT-3: [P3] Hardness is a property :: IsProperty(hardness)
+FACT-4: [P3] Weight is a property :: IsProperty(weight)
+FACT-5: [P3] Shape is a property :: IsProperty(shape)
+FACT-6: [P3] Key element is a general term :: IsGeneralTerm(key_element)
+FACT-7: [P3] Size is a general term :: IsGeneralTerm(size)
+FACT-8: [P3] Deposits is related to the way minerals are found or used :: RelatedToHowMineralsAreFoundOrUsed(deposits)
+FACT-9: [P4] Chipping is typically used to break down or alter the structure of minerals :: TypicallyUsedToBreakDownOrAlter(chipping)
+FACT-10: [P5] Measuring the size of a mineral is one of the common ways to assess its properties :: CommonWayToAssessProperties(size)
+FACT-11: [P5] Chipping can be used to change the size of a mineral :: CanBeUsedToChangeSize(chipping)
+FACT-12: [P6] The choice chipping has the content chipping :: ChoiceText(choice_chipping, chipping)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If measuring the size of a mineral is a common way to assess properties and x can be used to change the size of a mineral, then the connection between x and measuring size is the most relevant :: ∀x (CommonWayToAssessProperties(size) ∧ CanBeUsedToChangeSize(x) → MostRelevantConnection(x, size))
+RULE-2: [P6] If the connection between x and measuring size is the most relevant, then x is the most logical answer :: ∀x (MostRelevantConnection(x, size) → MostLogicalAnswer(x))
+RULE-3: [P6] If the content of a choice is the most logical answer, then that choice is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostLogicalAnswer(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P5] The connection between chipping and measuring the size of minerals is the most relevant, from FACT-10, FACT-11, and RULE-1 by Universal Instantiation and Modus Ponens :: MostRelevantConnection(chipping, size)
+INF-2: [P6] Chipping is the most logical answer, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: MostLogicalAnswer(chipping)
+INF-3: [P6] The choice chipping is the answer, from FACT-12, INF-2, and RULE-3 by Universal Instantiation and Modus Ponens :: Answer(choice_chipping)

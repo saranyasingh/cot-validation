@@ -1,0 +1,14 @@
+% --- FACTS ---
+fof(fact_1, axiom, question_asks_what_changes_when_sound_passes_through_materials(question)).
+fof(fact_2, axiom, medium_affects_how_sound_wave_vibrates(sound_medium)).
+fof(fact_3, axiom, best_describes_what_changes(sound_vibrations)).
+fof(fact_4, axiom, choice_text(choice_g, sound_vibrations)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,X] : ((choice_text(C, X) & best_describes_what_changes(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_4, fact_3, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, answer(choice_g)).

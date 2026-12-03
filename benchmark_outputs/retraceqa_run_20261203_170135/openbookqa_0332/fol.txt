@@ -1,0 +1,32 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+NotPrimaryReasonForFirstLanguage(x) — x is not the primary reason for someone speaking English as their first language
+StrongPossibility(x) — x is a strong possibility as the reason for speaking English as a first language
+MostLikelyReason(x) — x is the most likely reason for a person speaking English as their first language
+Eliminated(c) — choice c is eliminated as not the primary reason
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, media_in_english, school_in_english, genetic_predisposition, watched_parents_speak
+
+## FACTS
+FACT-1: [P1] Choice A is "media is mainly in English" :: ChoiceText(choice_a, media_in_english)
+FACT-2: [P2] Choice B is "school is in English" :: ChoiceText(choice_b, school_in_english)
+FACT-3: [P3] Choice C is "she was genetically predisposed" :: ChoiceText(choice_c, genetic_predisposition)
+FACT-4: [P4] Choice D is "she watched her parents speak" :: ChoiceText(choice_d, watched_parents_speak)
+FACT-5: [P1] Media being mainly in English is not the primary reason for someone speaking English as their first language :: NotPrimaryReasonForFirstLanguage(media_in_english)
+FACT-6: [P2] School being in English is a strong possibility :: StrongPossibility(school_in_english)
+FACT-7: [P3] Genetic predisposition is not the primary reason for someone speaking English as their first language :: NotPrimaryReasonForFirstLanguage(genetic_predisposition)
+FACT-8: [P4] Watching her parents speak is a strong possibility :: StrongPossibility(watched_parents_speak)
+FACT-9: [P5] School being in English is the most likely reason for a person speaking English as their first language :: MostLikelyReason(school_in_english)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Anything that is not the primary reason for someone speaking English as their first language is eliminated (choice level) :: ∀c∀x (ChoiceText(c, x) ∧ NotPrimaryReasonForFirstLanguage(x) → Eliminated(c))
+RULE-2: [P5] The choice whose content is the most likely reason is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostLikelyReason(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] Choice A is eliminated, from FACT-1, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_a)
+INF-2: [P3] Choice C is eliminated, from FACT-3, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_c)
+INF-3: [P5] Choice B is the answer, from FACT-2, FACT-9 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

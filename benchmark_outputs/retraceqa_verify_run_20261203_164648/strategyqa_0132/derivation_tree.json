@@ -1,0 +1,73 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] Sugar Ray Robinson fought mainly in the 1940s through the 1960s",
+      "formula": "FoughtMainlyIn1940sThrough1960s(sugar_ray_robinson)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P0] Canelo Alvarez is a modern fighter",
+      "formula": "ModernFighter(canelo_alvarez)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] There is no record of Robinson and Canelo having fought each other",
+      "formula": "NoRecordOfFighting(sugar_ray_robinson, canelo_alvarez)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] If there is no record of x and y having fought each other, then they never faced one another",
+      "formula": "\u2200x\u2200y (NoRecordOfFighting(x, y) \u2192 NeverFaced(x, y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] If x and y never faced one another, then x could not have won a fight against y",
+      "formula": "\u2200x\u2200y (NeverFaced(x, y) \u2192 \u00acWonFightAgainst(x, y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] Robinson and Canelo never faced one another, from FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "NeverFaced(sugar_ray_robinson, canelo_alvarez)",
+      "premises": [
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Robinson did not win a fight against Canelo, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acWonFightAgainst(sugar_ray_robinson, canelo_alvarez)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [],
+  "error_stages": []
+}

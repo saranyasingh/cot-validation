@@ -1,0 +1,39 @@
+## VOCABULARY
+Predicates:
+Desert(x) — x is a desert (a region that receives very little precipitation and has limited vegetation and water sources)
+ChoiceText(c, t) — choice c has the content t
+TooAbsoluteStatement(x) — the statement x is too absolute and does not capture the essence of what defines a desert
+IncorrectStatement(x) — the reasoning calls the statement x incorrect
+SeemsMoreAccurate(x) — the reasoning says x seems more accurate
+NeutralAndAccuratelyReflectsRelationship(x) — the statement x is more neutral and accurately reflects the relationship between deserts and sunlight
+Eliminated(c) — choice c is not the best answer
+MostAccurateAnswer(c) — c is the most accurate answer according to the reasoning
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, they_get_low_sunlight, deserts_get_surplus_sun, deserts_get_little_sun, deserts_are_always_cloudy
+
+## FACTS
+FACT-1: [P4] Choice A is "they get low sunlight" :: ChoiceText(choice_a, they_get_low_sunlight)
+FACT-2: [P5] Choice B is "deserts get surplus sun" :: ChoiceText(choice_b, deserts_get_surplus_sun)
+FACT-3: [P6] Choice C is "deserts get little sun" :: ChoiceText(choice_c, deserts_get_little_sun)
+FACT-4: [P7] Choice D is "deserts are always cloudy" :: ChoiceText(choice_d, deserts_are_always_cloudy)
+FACT-5: [P4] The statement "they get low sunlight" is too absolute and does not capture the essence of what defines a desert :: TooAbsoluteStatement(they_get_low_sunlight)
+FACT-6: [P5] The statement "deserts get surplus sun" is incorrect :: IncorrectStatement(deserts_get_surplus_sun)
+FACT-7: [P7] The statement "deserts are always cloudy" is incorrect :: IncorrectStatement(deserts_are_always_cloudy)
+FACT-8: [P6] "deserts get little sun" seems more accurate :: SeemsMoreAccurate(deserts_get_little_sun)
+FACT-9: [P6] The term "get little sun" is more neutral and accurately reflects the relationship between deserts and sunlight :: NeutralAndAccuratelyReflectsRelationship(deserts_get_little_sun)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] A choice whose content is too absolute and does not capture the essence of what defines a desert is not the best answer :: ∀c∀t (ChoiceText(c, t) ∧ TooAbsoluteStatement(t) → Eliminated(c))
+RULE-2: [P5] A choice whose content is incorrect is not the best answer :: ∀c∀t (ChoiceText(c, t) ∧ IncorrectStatement(t) → Eliminated(c))
+RULE-3: [P8] A choice whose content seems more accurate and is neutral and accurately reflects the relationship between deserts and sunlight is the most accurate answer :: ∀c∀t (ChoiceText(c, t) ∧ SeemsMoreAccurate(t) ∧ NeutralAndAccuratelyReflectsRelationship(t) → MostAccurateAnswer(c))
+RULE-4: [P8] The most accurate answer is the correct choice :: ∀c (MostAccurateAnswer(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P4] Choice A is not the best answer, from FACT-1, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_a)
+INF-2: [P5] Choice B is not the best answer, from FACT-2, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-3: [P7] Choice D is not the best answer, from FACT-4, FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-4: [P8] Choice C is the most accurate answer, from FACT-3, FACT-8, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens :: MostAccurateAnswer(choice_c)
+INF-5: [P9] The answer is choice C, from INF-4 and RULE-4 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

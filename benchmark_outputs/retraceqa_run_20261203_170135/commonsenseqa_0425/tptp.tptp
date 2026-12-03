@@ -1,0 +1,35 @@
+% --- FACTS ---
+fof(fact_1, axiom, related_to_gaming_or_wagering(activity_after_gambling)).
+fof(fact_2, axiom, place_where_gambling_typically_happens(casino)).
+fof(fact_3, axiom, choice_text(choice_a, bottle)).
+fof(fact_4, axiom, choice_text(choice_b, grocery_store)).
+fof(fact_5, axiom, choice_text(choice_d, spaceship)).
+fof(fact_6, axiom, choice_text(choice_e, hockey_game)).
+fof(fact_7, axiom, is_object_not_location(bottle)).
+fof(fact_8, axiom, not_typically_associated_with_gambling(grocery_store)).
+fof(fact_9, axiom, unlikely_location_for_gambling(spaceship)).
+fof(fact_10, axiom, not_as_directly_associated_with_gambling(hockey_game)).
+fof(fact_11, axiom, choice_text(choice_c, casino)).
+fof(fact_12, axiom, offers_games_of_chance(casino)).
+fof(fact_13, axiom, most_logical_choice(choice_c)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,I] : ((choice_text(C, I) & is_object_not_location(I)) => eliminated(C))).
+fof(rule_2, axiom, ! [C,I] : ((choice_text(C, I) & not_typically_associated_with_gambling(I)) => eliminated(C))).
+fof(rule_3, axiom, ! [C,I] : ((choice_text(C, I) & unlikely_location_for_gambling(I)) => eliminated(C))).
+fof(rule_4, axiom, ! [C,I] : ((choice_text(C, I) & not_as_directly_associated_with_gambling(I)) => eliminated(C))).
+fof(rule_5, axiom, ! [C] : (most_logical_choice(C) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_3, fact_7, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, eliminated(choice_a)).
+% From fact_4, fact_8, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, eliminated(choice_b)).
+% From fact_5, fact_9, rule_3 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, eliminated(choice_d)).
+% From fact_6, fact_10, rule_4 by Universal Instantiation and Modus Ponens
+fof(inf_4, axiom, eliminated(choice_e)).
+% From fact_13, rule_5 by Universal Instantiation and Modus Ponens
+fof(inf_5, axiom, answer(choice_c)).

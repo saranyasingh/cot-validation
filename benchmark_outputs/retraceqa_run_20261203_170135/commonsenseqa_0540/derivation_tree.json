@@ -1,0 +1,169 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question starts with \"She asked her little boy why...\"",
+      "formula": "StartsWithSheAskedHerLittleBoyWhy(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] This indicates that someone is asking a question and the speaker is responding to that question",
+      "formula": "IndicatesSomeoneAsking(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] The speaker replies that he doesn't know the reason",
+      "formula": "SpeakerReplies\u200bDoesNotKnowReason(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] This implies the question is related to a specific reason or explanation",
+      "formula": "RelatedToSpecificReason(question)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] The word \"just what\" is used in the context of providing an answer to the question",
+      "formula": "JustWhatUsedInProvidingAnswer(question)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"just what\" is not a phrase being used to give an answer. The blank is \"it was just what ___\", and the boy is saying the thing he can't explain is just \"because\".",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] This suggests the speaker is trying to give a specific example or illustration of what the reason is",
+      "formula": "SpeakerGivesSpecificExample(question)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "the speaker is not giving a specific example or illustration. He says he doesn't know.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] The speaker is using \"just what\" to indicate that the answer is a specific example or instance of the reason",
+      "formula": "JustWhatIndicatesSpecificExample(question)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"just what\" does not indicate a specific example or instance of the reason.",
+      "error": true
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] The phrase \"just what\" is commonly used to refer to a specific example or illustration",
+      "formula": "CommonlyReferToSpecificExample(just_what)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"just what\" is not commonly used to refer to a specific example or illustration.",
+      "error": true
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] A specific example or illustration is exactly what an answer is",
+      "formula": "IsExactlyWhatAnAnswerIs(just_what)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "an answer is a response to a question, not a specific example or illustration.",
+      "error": true
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P6] Choice E is \"answer\"",
+      "formula": "ChoiceText(choice_e, answer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If the phrase \"just what\" is commonly used to refer to a specific example or illustration, and that is exactly what an answer is, then \"answer\" is the most likely answer word",
+      "formula": "\u2200p (CommonlyReferToSpecificExample(p) \u2227 IsExactlyWhatAnAnswerIs(p) \u2192 MostLikelyAnswerWord(answer))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "its premises are false, and it draws a connection that does not hold between \"just what\" and examples or illustrations.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] If a word is the most likely answer word, then the choice with that text is the correct choice",
+      "formula": "\u2200c\u2200w (MostLikelyAnswerWord(w) \u2227 ChoiceText(c, w) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "the most likely answer word is not automatically the correct choice. The choice also has to fit the sentence.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] \"answer\" is the most likely answer, from FACT-8, FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "MostLikelyAnswerWord(answer)",
+      "premises": [
+        "FACT-8",
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P6] The correct answer is choice E, from INF-1, FACT-10 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_e)",
+      "premises": [
+        "INF-1",
+        "FACT-10",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "\"just what\" is not a phrase being used to give an answer. The blank is \"it was just what ___\", and the boy is saying the thing he can't explain is just \"because\"."
+    },
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "the speaker is not giving a specific example or illustration. He says he doesn't know."
+    },
+    {
+      "node": "FACT-7",
+      "stage": "verify",
+      "message": "\"just what\" does not indicate a specific example or instance of the reason."
+    },
+    {
+      "node": "FACT-8",
+      "stage": "verify",
+      "message": "\"just what\" is not commonly used to refer to a specific example or illustration."
+    },
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "an answer is a response to a question, not a specific example or illustration."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "its premises are false, and it draws a connection that does not hold between \"just what\" and examples or illustrations."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "the most likely answer word is not automatically the correct choice. The choice also has to fit the sentence."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,45 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+QuestionAsksFacilitiesUsedBeforeLiftingWeights() — the question asks about the facilities the person liked to use before lifting weights
+SuggestsLookingForExercisePlace() — this suggests the person is looking for a place where they can exercise or work out
+HasFacilitiesForPhysicalActivity(x) — x is a place that typically has facilities for physical activity
+NotNecessarilyAssociatedWithWeightlifting(x) — x is not necessarily associated with weightlifting
+MostLikelyAssociatedWithWeightlifting(x) — x is the most likely place to be associated with weightlifting
+NotTypicallyAssociatedWithWeightliftingOrExercise(x) — x is not typically associated with weightlifting or exercise
+Eliminated(x) — x is eliminated
+MostLogicalChoice(x) — x is the most logical choice
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, swimming_pool, rich_persons_house, country_club, park, fitness_center
+
+## FACTS
+FACT-1: [P1] The question asks about the facilities the person liked to use before lifting weights :: QuestionAsksFacilitiesUsedBeforeLiftingWeights()
+FACT-2: [P1] This suggests the person is looking for a place where they can exercise or work out :: SuggestsLookingForExercisePlace()
+FACT-3: [P2] The options are all places that typically have facilities for physical activity :: HasFacilitiesForPhysicalActivity(swimming_pool) ∧ HasFacilitiesForPhysicalActivity(rich_persons_house) ∧ HasFacilitiesForPhysicalActivity(country_club) ∧ HasFacilitiesForPhysicalActivity(park) ∧ HasFacilitiesForPhysicalActivity(fitness_center)
+FACT-4: [P2] The options are not necessarily associated with weightlifting :: NotNecessarilyAssociatedWithWeightlifting(swimming_pool) ∧ NotNecessarilyAssociatedWithWeightlifting(rich_persons_house) ∧ NotNecessarilyAssociatedWithWeightlifting(country_club) ∧ NotNecessarilyAssociatedWithWeightlifting(park) ∧ NotNecessarilyAssociatedWithWeightlifting(fitness_center)
+FACT-5: [P3] The most likely place associated with weightlifting is a gym or fitness center :: MostLikelyAssociatedWithWeightlifting(fitness_center)
+FACT-6: [P4] A swimming pool is not typically associated with weightlifting or exercise :: NotTypicallyAssociatedWithWeightliftingOrExercise(swimming_pool)
+FACT-7: [P4] A rich person's house is not typically associated with weightlifting or exercise :: NotTypicallyAssociatedWithWeightliftingOrExercise(rich_persons_house)
+FACT-8: [P4] A country club is not typically associated with weightlifting or exercise :: NotTypicallyAssociatedWithWeightliftingOrExercise(country_club)
+FACT-9: [P4] A park is not typically associated with weightlifting or exercise :: NotTypicallyAssociatedWithWeightliftingOrExercise(park)
+FACT-10: [P6] Choice D is fitness center :: ChoiceText(choice_d, fitness_center)
+FACT-11: [P4] Choice A is swimming pool :: ChoiceText(choice_a, swimming_pool)
+FACT-12: [P4] Choice B is rich person's house :: ChoiceText(choice_b, rich_persons_house)
+FACT-13: [P4] Choice C is country club :: ChoiceText(choice_c, country_club)
+FACT-14: [P4] Choice E is park :: ChoiceText(choice_e, park)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] Anything not typically associated with weightlifting or exercise can be eliminated :: ∀x (NotTypicallyAssociatedWithWeightliftingOrExercise(x) → Eliminated(x))
+RULE-2: [P5] The most likely place associated with weightlifting is the most logical choice :: ∀x (MostLikelyAssociatedWithWeightlifting(x) → MostLogicalChoice(x))
+RULE-3: [P5] The most logical choice's choice is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostLogicalChoice(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P4] The swimming pool is eliminated, from FACT-6 and RULE-1 by Modus Ponens :: Eliminated(swimming_pool)
+INF-2: [P4] The rich person's house is eliminated, from FACT-7 and RULE-1 by Modus Ponens :: Eliminated(rich_persons_house)
+INF-3: [P4] The country club is eliminated, from FACT-8 and RULE-1 by Modus Ponens :: Eliminated(country_club)
+INF-4: [P4] The park is eliminated, from FACT-9 and RULE-1 by Modus Ponens :: Eliminated(park)
+INF-5: [P5] The fitness center is the most logical choice, from FACT-5 and RULE-2 by Modus Ponens :: MostLogicalChoice(fitness_center)
+INF-6: [P6] The answer is choice D, from FACT-10, INF-5 and RULE-3 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

@@ -1,0 +1,44 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, w) — choice c has the word w as its content
+SuggestsSurprisedOrStartled(x) — the phrase x suggests the person was surprised or startled
+ShockIsStrongEmotionalResponse(x) — the word x is a strong emotional response, often associated with surprise or astonishment
+OppositeOfExpectedGivenShock(x) — the word x is the opposite of what we would expect, as the person was shocked, not expecting something
+DoesNotQuiteFit(x) — the word x does not quite fit, as it relates to desire or longing rather than an emotional response to a situation
+UnlikelyBecauseOppositeOfShocked(x) — the word x is unlikely because being shocked is the opposite of being it
+DoesNotFitContext(x) — the word x does not fit the context of the situation
+FitsPerfectly(x) — the word x fits perfectly as a common emotional response to an unexpected situation, matching the phrase "had a great shock"
+Unsuitable(c) — choice c is unsuitable (ruled out)
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, expected, wanting, calm, thundershock, surprised, had_a_great_shock
+
+## FACTS
+FACT-1: [P1] The phrase "had a great shock" suggests that the person was surprised or startled :: SuggestsSurprisedOrStartled(had_a_great_shock)
+FACT-2: [P2] "Shock" is a strong emotional response, often associated with surprise or astonishment :: ShockIsStrongEmotionalResponse(had_a_great_shock)
+FACT-3: [P4] Choice A is "expected" :: ChoiceText(choice_a, expected)
+FACT-4: [P4] "Expected" is the opposite of what we would expect, as the person was shocked, not expecting something :: OppositeOfExpectedGivenShock(expected)
+FACT-5: [P5] Choice B is "wanting" :: ChoiceText(choice_b, wanting)
+FACT-6: [P5] "Wanting" does not quite fit, as it is more related to desire or longing rather than an emotional response to a situation :: DoesNotQuiteFit(wanting)
+FACT-7: [P6] Choice C is "calm" :: ChoiceText(choice_c, calm)
+FACT-8: [P6] "Calm" is unlikely, as being shocked is the opposite of being calm :: UnlikelyBecauseOppositeOfShocked(calm)
+FACT-9: [P7] Choice D is "thundershock" :: ChoiceText(choice_d, thundershock)
+FACT-10: [P7] "Thundershock" does not fit the context of the situation :: DoesNotFitContext(thundershock)
+FACT-11: [P8] Choice E is "surprised" :: ChoiceText(choice_e, surprised)
+FACT-12: [P8] "Surprised" fits perfectly, as being surprised is a common emotional response to an unexpected situation matching the phrase "had a great shock" :: FitsPerfectly(surprised)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] Any choice whose word is the opposite of what we would expect given the shock is unsuitable :: ∀c∀w (ChoiceText(c,w) ∧ OppositeOfExpectedGivenShock(w) → Unsuitable(c))
+RULE-2: [P5] Any choice whose word does not quite fit is unsuitable :: ∀c∀w (ChoiceText(c,w) ∧ DoesNotQuiteFit(w) → Unsuitable(c))
+RULE-3: [P6] Any choice whose word is unlikely because being shocked is the opposite of it is unsuitable :: ∀c∀w (ChoiceText(c,w) ∧ UnlikelyBecauseOppositeOfShocked(w) → Unsuitable(c))
+RULE-4: [P7] Any choice whose word does not fit the context of the situation is unsuitable :: ∀c∀w (ChoiceText(c,w) ∧ DoesNotFitContext(w) → Unsuitable(c))
+RULE-5: [P8] Any choice whose word fits perfectly is the answer :: ∀c∀w (ChoiceText(c,w) ∧ FitsPerfectly(w) → Answer(c))
+
+## INFERENCES
+INF-1: [P4] Choice A is unsuitable, from FACT-3, FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens :: Unsuitable(choice_a)
+INF-2: [P5] Choice B is unsuitable, from FACT-5, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens :: Unsuitable(choice_b)
+INF-3: [P6] Choice C is unsuitable, from FACT-7, FACT-8 and RULE-3 by Universal Instantiation and Modus Ponens :: Unsuitable(choice_c)
+INF-4: [P7] Choice D is unsuitable, from FACT-9, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens :: Unsuitable(choice_d)
+INF-5: [P9] Choice E is the answer, from FACT-11, FACT-12 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_e)

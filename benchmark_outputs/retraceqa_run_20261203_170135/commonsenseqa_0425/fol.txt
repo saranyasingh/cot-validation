@@ -1,0 +1,46 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, i) — choice c has text item i
+RelatedToGamingOrWagering(x) — x is related to gaming or wagering (the activity referred to by "after a bit of gambling")
+PlaceWhereGamblingTypicallyHappens(x) — x is a place where people typically engage in gambling
+IsObjectNotLocation(x) — x is an object, not a location
+NotTypicallyAssociatedWithGambling(x) — x is not typically associated with gambling
+UnlikelyLocationForGambling(x) — x is an unlikely location for gambling, as it's not a common or practical setting
+NotAsDirectlyAssociatedWithGambling(x) — x could be a place where people gamble, but is not as directly associated with the activity as some other options
+Eliminated(c) — choice c is eliminated
+OffersGamesOfChance(x) — x is well known for offering a variety of games of chance
+MostLogicalChoice(c) — c is the most logical choice based on the association with gaming and wagering
+Answer(c) — c is the correct choice
+Constants:
+activity_after_gambling, casino, bottle, grocery_store, spaceship, hockey_game, choice_a, choice_b, choice_c, choice_d, choice_e
+
+## FACTS
+FACT-1: [P1] The activity referred to by "after a bit of gambling" is related to gaming or wagering :: RelatedToGamingOrWagering(activity_after_gambling)
+FACT-2: [P2] Casinos are places where people typically engage in gambling :: PlaceWhereGamblingTypicallyHappens(casino)
+FACT-3: [P3] Choice A is bottle :: ChoiceText(choice_a, bottle)
+FACT-4: [P3] Choice B is grocery store :: ChoiceText(choice_b, grocery_store)
+FACT-5: [P3] Choice D is spaceship :: ChoiceText(choice_d, spaceship)
+FACT-6: [P3] Choice E is hockey game :: ChoiceText(choice_e, hockey_game)
+FACT-7: [P3] Bottle is an object, not a location :: IsObjectNotLocation(bottle)
+FACT-8: [P3] Grocery store is not typically associated with gambling :: NotTypicallyAssociatedWithGambling(grocery_store)
+FACT-9: [P3] Spaceship is an unlikely location for gambling, as it's not a common or practical setting :: UnlikelyLocationForGambling(spaceship)
+FACT-10: [P3] Hockey game could be a place where people gamble, but it's not as directly associated with the activity as some other options :: NotAsDirectlyAssociatedWithGambling(hockey_game)
+FACT-11: [P4] Choice C is casino :: ChoiceText(choice_c, casino)
+FACT-12: [P4] Casinos are well known for offering a variety of games of chance :: OffersGamesOfChance(casino)
+FACT-13: [P4] Based on the association with gaming and wagering, casino (C) is the most logical choice :: MostLogicalChoice(choice_c)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is an object, not a location, is eliminated :: ∀c∀i (ChoiceText(c, i) ∧ IsObjectNotLocation(i) → Eliminated(c))
+RULE-2: [P3] Anything not typically associated with gambling is eliminated :: ∀c∀i (ChoiceText(c, i) ∧ NotTypicallyAssociatedWithGambling(i) → Eliminated(c))
+RULE-3: [P3] Anything that is an unlikely location for gambling is eliminated :: ∀c∀i (ChoiceText(c, i) ∧ UnlikelyLocationForGambling(i) → Eliminated(c))
+RULE-4: [P3] Anything not as directly associated with gambling as other options is eliminated :: ∀c∀i (ChoiceText(c, i) ∧ NotAsDirectlyAssociatedWithGambling(i) → Eliminated(c))
+RULE-5: [P4] The most logical choice is the answer :: ∀c (MostLogicalChoice(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Choice A (bottle) is eliminated, from FACT-3, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_a)
+INF-2: [P3] Choice B (grocery store) is eliminated, from FACT-4, FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-3: [P3] Choice D (spaceship) is eliminated, from FACT-5, FACT-9 and RULE-3 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-4: [P3] Choice E (hockey game) is eliminated, from FACT-6, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens :: Eliminated(choice_e)
+INF-5: [P4] Choice C (casino) is the answer, from FACT-13 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

@@ -1,0 +1,111 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks what needs to be done to use a television that is already turned on",
+      "formula": "QuestionAsksWhatToDoToUseTurnedOnTelevision(television)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] The television is already turned on",
+      "formula": "TurnedOn(television)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] The purpose of a television is to display video and audio signals",
+      "formula": "PurposeIsDisplayVideoAndAudio(television)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P5] Plugging in the television is necessary to provide it with power and allow it to function",
+      "formula": "PlugInProvidesPower(television)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The TV is already turned on, so it is already powered and plugging it in is not what is needed. The claim is true in general but does not apply to this question.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] The only option that aligns with the requirement is \"plug in\"",
+      "formula": "AlignsWithRequirement(plug_in)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "\"Plug in\" is not the option that fits. A TV that is already on has to be watched, so \"open eyes\" is the fitting choice.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P6] Choice D is \"plug in\"",
+      "formula": "ChoiceText(choice_d, plug_in)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] If a television is already turned on, it implies that it is functioning and ready to display content",
+      "formula": "\u2200x (TurnedOn(x) \u2192 FunctioningAndReadyToDisplayContent(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] The choice whose content is the only option aligning with the requirement is the correct answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 AlignsWithRequirement(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] The television is functioning and ready to display content, from FACT-2 and RULE-1 by Modus Ponens",
+      "formula": "FunctioningAndReadyToDisplayContent(television)",
+      "premises": [
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P6] The correct answer is D, from FACT-6, FACT-5 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-6",
+        "FACT-5",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "The TV is already turned on, so it is already powered and plugging it in is not what is needed. The claim is true in general but does not apply to this question."
+    },
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "\"Plug in\" is not the option that fits. A TV that is already on has to be watched, so \"open eyes\" is the fitting choice."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

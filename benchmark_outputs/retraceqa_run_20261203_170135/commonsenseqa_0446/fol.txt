@@ -1,0 +1,45 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+MightNotBeConvenientOrSuitableForTeacherToKeepInstrument(x) — x might not be the most convenient or suitable place for a teacher to keep a musical instrument
+MightNotBeIdealForTeacherToKeepClavichord(x) — x might not be the most ideal place for a teacher to keep her clavichord
+NotTypicalPlaceForTeacherToStorePersonalInstrument(x) — x is not a typical place for a teacher to store her personal musical instrument
+TeacherWouldNotUsuallyKeepPersonalInstrumentIn(x) — a teacher wouldn't usually keep her personal musical instrument in x
+MostSuitablePlaceForTeacherToKeepClavichord(x) — x seems like the most suitable place for a teacher to keep her clavichord
+NotMostSuitablePlace(x) — x is not the most suitable place for a teacher to keep her clavichord (as the reasoning means it)
+Eliminated(c) — choice c is eliminated
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, living_room, parlor, music_hall, music_room, museum
+
+## FACTS
+FACT-1: [P2] Choice A is living room :: ChoiceText(choice_a, living_room)
+FACT-2: [P3] Choice B is parlor :: ChoiceText(choice_b, parlor)
+FACT-3: [P4] Choice C is music hall :: ChoiceText(choice_c, music_hall)
+FACT-4: [P5] Choice D is music room :: ChoiceText(choice_d, music_room)
+FACT-5: [P6] Choice E is museum :: ChoiceText(choice_e, museum)
+FACT-6: [P2] A living room, while possible, might not be the most convenient or suitable place for a teacher to keep a musical instrument :: MightNotBeConvenientOrSuitableForTeacherToKeepInstrument(living_room)
+FACT-7: [P3] A parlor might not be the most ideal place for a teacher to keep her clavichord :: MightNotBeIdealForTeacherToKeepClavichord(parlor)
+FACT-8: [P4] A music hall is not a typical place for a teacher to store her personal musical instrument :: NotTypicalPlaceForTeacherToStorePersonalInstrument(music_hall)
+FACT-9: [P5] A music room seems like the most suitable place for a teacher to keep her clavichord :: MostSuitablePlaceForTeacherToKeepClavichord(music_room)
+FACT-10: [P6] A teacher wouldn't usually keep her personal musical instrument in a museum :: TeacherWouldNotUsuallyKeepPersonalInstrumentIn(museum)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] A place that might not be the most convenient or suitable for a teacher to keep a musical instrument is not the most suitable place :: ∀x (MightNotBeConvenientOrSuitableForTeacherToKeepInstrument(x) → NotMostSuitablePlace(x))
+RULE-2: [P3] A place that might not be the most ideal for a teacher to keep her clavichord is not the most suitable place :: ∀x (MightNotBeIdealForTeacherToKeepClavichord(x) → NotMostSuitablePlace(x))
+RULE-3: [P4] A place that is not a typical place for a teacher to store her personal instrument is not the most suitable place :: ∀x (NotTypicalPlaceForTeacherToStorePersonalInstrument(x) → NotMostSuitablePlace(x))
+RULE-4: [P6] A place where a teacher wouldn't usually keep her personal instrument is not the most suitable place :: ∀x (TeacherWouldNotUsuallyKeepPersonalInstrumentIn(x) → NotMostSuitablePlace(x))
+RULE-5: [P2] A choice whose content is not the most suitable place is eliminated :: ∀c∀x (ChoiceText(c, x) ∧ NotMostSuitablePlace(x) → Eliminated(c))
+RULE-6: [P5] A choice whose content is the most suitable place for a teacher to keep her clavichord is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostSuitablePlaceForTeacherToKeepClavichord(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P2] The living room is not the most suitable place, from FACT-6 and RULE-1 by Modus Ponens :: NotMostSuitablePlace(living_room)
+INF-2: [P2] Choice A is eliminated, from FACT-1, INF-1 and RULE-5 by Modus Ponens :: Eliminated(choice_a)
+INF-3: [P3] The parlor is not the most suitable place, from FACT-7 and RULE-2 by Modus Ponens :: NotMostSuitablePlace(parlor)
+INF-4: [P3] Choice B is eliminated, from FACT-2, INF-3 and RULE-5 by Modus Ponens :: Eliminated(choice_b)
+INF-5: [P4] The music hall is not the most suitable place, from FACT-8 and RULE-3 by Modus Ponens :: NotMostSuitablePlace(music_hall)
+INF-6: [P4] Choice C is eliminated, from FACT-3, INF-5 and RULE-5 by Modus Ponens :: Eliminated(choice_c)
+INF-7: [P6] The museum is not the most suitable place, from FACT-10 and RULE-4 by Modus Ponens :: NotMostSuitablePlace(museum)
+INF-8: [P6] Choice E is eliminated, from FACT-5, INF-7 and RULE-5 by Modus Ponens :: Eliminated(choice_e)
+INF-9: [P7] The answer is choice D, from FACT-4, FACT-9 and RULE-6 by Modus Ponens :: Answer(choice_d)

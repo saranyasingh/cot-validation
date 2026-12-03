@@ -1,0 +1,26 @@
+## VOCABULARY
+Predicates:
+Antidepressant(x) — x is an antidepressant
+CitrusFruit(x) — x is a citrus fruit
+CertainSSRI(x) — x is a certain SSRI (selective serotonin reuptake inhibitor)
+ReportedToInteractWith(x, y) — x has been reported to interact with y (due to high vitamin C content)
+CanInteractWithHighVitaminC(x, y) — x can interact with the high levels of vitamin C in y
+MayCauseIncreasedSideEffects(x, y) — interaction of x with y may lead to increased side effects like nausea, stomach upset, or allergic reactions
+ShouldBeCautiousOf(x, y) — someone on x should be cautious of y
+Constants:
+antidepressants, ssris, citrus_fruits, lemons, oranges
+
+## FACTS
+FACT-1: [P2] Antidepressants are a type of medication that can interact with certain foods or substances :: Antidepressant(antidepressants)
+FACT-2: [P3] Certain SSRIs are antidepressants :: CertainSSRI(ssris)
+FACT-3: [P3] Certain SSRIs have been reported to interact with citrus fruits like lemons or oranges due to their high vitamin C content :: ReportedToInteractWith(ssris, citrus_fruits)
+FACT-4: [P8] Certain SSRIs can interact with high levels of vitamin C in citrus fruits :: CanInteractWithHighVitaminC(ssris, citrus_fruits)
+FACT-5: [P8] The interaction of certain SSRIs with citrus fruits may lead to increased side effects like nausea, stomach upset, or allergic reactions :: MayCauseIncreasedSideEffects(ssris, citrus_fruits)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P8] If some SSRIs can interact with high vitamin C levels in citrus fruits and this may lead to increased side effects, then someone on antidepressants should be cautious of citrus fruits :: ∀x∀y (CertainSSRI(x) ∧ CanInteractWithHighVitaminC(x, y) ∧ MayCauseIncreasedSideEffects(x, y) → ShouldBeCautiousOf(antidepressants, y))
+
+## INFERENCES
+INF-1: [P8] Someone on antidepressants should be cautious of citrus fruits, from FACT-2, FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: ShouldBeCautiousOf(antidepressants, citrus_fruits)

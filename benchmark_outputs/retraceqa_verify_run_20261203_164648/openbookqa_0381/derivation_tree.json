@@ -1,0 +1,77 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] Panting is a way that many animals cool themselves when they get hot or tired",
+      "formula": "CoolingBehaviorWhenHotOrTired(panting)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Panting commonly occurs on hot, sunny days",
+      "formula": "CommonlyOccursOn(panting, sunny_day)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] On a rain storm, panting is less necessary",
+      "formula": "LessNecessaryDuring(panting, rain_storm)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] When snowing, panting is less necessary",
+      "formula": "LessNecessaryDuring(panting, snowing)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] At night when it's cooler, panting is less necessary",
+      "formula": "LessNecessaryDuring(panting, night_cooler)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Option A is on a sunny day",
+      "formula": "ChoiceText(choice_a, sunny_day)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Any option whose content is something panting commonly occurs on best fits panting",
+      "formula": "\u2200x\u2200y (ChoiceText(x, y) \u2227 CommonlyOccursOn(panting, y) \u2192 BestFitsPanting(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Option A, on a sunny day, best fits panting, from FACT-6, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "BestFitsPanting(choice_a)",
+      "premises": [
+        "FACT-6",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

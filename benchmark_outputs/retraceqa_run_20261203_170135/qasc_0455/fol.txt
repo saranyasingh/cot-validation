@@ -1,0 +1,30 @@
+## VOCABULARY
+Predicates:
+QuestionAsksEarliestAncestorsOfParasiticJawlessFish(x) — the question asks about the earliest ancestors of x, a parasitic jawless fish
+EvolvedFromJawedFish(x) — x (jawless fish) evolved from jawed fish
+EarliestJawedFishAreEarliestVertebrates(x) — the earliest jawed fish were the earliest vertebrates
+VertebratesAreAnimalsWithBackbones(x) — x are animals with backbones
+EarliestKnownVertebratesEvolvedFromJawlessFish(x) — the earliest known vertebrates are the fish that evolved from jawless fish
+EarliestAncestorsAreEarliestVertebrates(x) — the earliest ancestors of x would be the earliest vertebrates
+ChoiceText(c, i) — choice c has the text i
+Answer(c) — c is the correct choice
+Constants:
+parasitic_jawless_fish, jawless_fish, jawed_fish, vertebrates, choice_g
+
+## FACTS
+FACT-1: [P1] The question asks about the earliest ancestors of a jawless fish that is parasitic :: QuestionAsksEarliestAncestorsOfParasiticJawlessFish(parasitic_jawless_fish)
+FACT-2: [P3] Jawless fish are known to have evolved from jawed fish :: EvolvedFromJawedFish(jawless_fish)
+FACT-3: [P4] The earliest jawed fish were the earliest vertebrates :: EarliestJawedFishAreEarliestVertebrates(jawed_fish)
+FACT-4: [P5] Vertebrates are animals with backbones :: VertebratesAreAnimalsWithBackbones(vertebrates)
+FACT-5: [P7] The earliest known vertebrates are the fish that have evolved from jawless fish :: EarliestKnownVertebratesEvolvedFromJawlessFish(vertebrates)
+FACT-6: [P9] Choice G is vertebrates :: ChoiceText(choice_g, vertebrates)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P8] If the question asks about the earliest ancestors of a parasitic jawless fish, and the earliest jawed fish were the earliest vertebrates, then the earliest ancestors of that fish would be the earliest vertebrates :: ∀x∀y (QuestionAsksEarliestAncestorsOfParasiticJawlessFish(x) ∧ EarliestJawedFishAreEarliestVertebrates(y) → EarliestAncestorsAreEarliestVertebrates(x))
+RULE-2: [P9] If the earliest ancestors of x would be the earliest vertebrates, and choice c is vertebrates, then c is the answer :: ∀x∀c (EarliestAncestorsAreEarliestVertebrates(x) ∧ ChoiceText(c, vertebrates) → Answer(c))
+
+## INFERENCES
+INF-1: [P8] The earliest ancestors of a jawless fish that is parasitic would be the earliest vertebrates, from FACT-1, FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens :: EarliestAncestorsAreEarliestVertebrates(parasitic_jawless_fish)
+INF-2: [P9] The answer is choice G, from INF-1, FACT-6 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_g)

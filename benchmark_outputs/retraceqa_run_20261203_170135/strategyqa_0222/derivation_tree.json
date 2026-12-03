@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks whether all cancer patients automatically receive disability benefits",
+      "formula": "AskedByQuestion(all_cancer_patients_claim)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P4] The availability and extent of disability benefits depend on individual circumstances, such as the type and stage of cancer, the effectiveness of treatment, and the patient's overall health",
+      "formula": "AvailabilityDependsOnIndividualCircumstances(cancer_patients_group)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If whether benefits are received depends on individual circumstances for a group, it is unlikely that all of that group automatically qualify for disability benefits",
+      "formula": "\u2200x (AvailabilityDependsOnIndividualCircumstances(x) \u2192 UnlikelyAutomaticallyQualifies(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] It is unlikely that all cancer patients automatically qualify for disability benefits, from FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "UnlikelyAutomaticallyQualifies(cancer_patients_group)",
+      "premises": [
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

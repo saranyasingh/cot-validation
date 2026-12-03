@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+CoolingBehaviorWhenHotOrTired(x) — x is a way many animals cool themselves when they get hot or tired
+CommonlyOccursOn(x, y) — x commonly occurs on y
+LessNecessaryDuring(x, y) — x is less necessary during y
+BestFitsPanting(x) — option x best fits panting
+ChoiceText(x, y) — choice x has content y
+Constants:
+panting, sunny_day, rain_storm, snowing, night_cooler, choice_a
+
+## FACTS
+FACT-1: [P0] Panting is a way that many animals cool themselves when they get hot or tired :: CoolingBehaviorWhenHotOrTired(panting)
+FACT-2: [P1] Panting commonly occurs on hot, sunny days :: CommonlyOccursOn(panting, sunny_day)
+FACT-3: [P2] On a rain storm, panting is less necessary :: LessNecessaryDuring(panting, rain_storm)
+FACT-4: [P2] When snowing, panting is less necessary :: LessNecessaryDuring(panting, snowing)
+FACT-5: [P2] At night when it's cooler, panting is less necessary :: LessNecessaryDuring(panting, night_cooler)
+FACT-6: [P3] Option A is on a sunny day :: ChoiceText(choice_a, sunny_day)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Any option whose content is something panting commonly occurs on best fits panting :: ∀x∀y (ChoiceText(x, y) ∧ CommonlyOccursOn(panting, y) → BestFitsPanting(x))
+
+## INFERENCES
+INF-1: [P3] Option A, on a sunny day, best fits panting, from FACT-6, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: BestFitsPanting(choice_a)

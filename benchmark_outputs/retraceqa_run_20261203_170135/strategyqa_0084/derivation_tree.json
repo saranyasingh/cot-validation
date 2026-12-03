@@ -1,0 +1,92 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] A rabbi is a Jewish religious leader",
+      "formula": "IsJewishReligiousLeader(rabbi)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Ranavalona I refers to a historical figure who was killed as a martyr",
+      "formula": "IsHistoricalFigureKilledAsMartyr(ranavalona_i)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Ranavalona I was a queen of Madagascar who persecuted Christians. She was not herself killed as a martyr; the martyrs are the people she killed.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Judaism does not have the concept of worshipping individuals who were killed, especially not as martyrs",
+      "formula": "\u00acJudaismHasConceptOfWorshippingKilledIndividuals(judaism)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Ranavalona I was a queen of Madagascar",
+      "formula": "QueenOfMadagascar(ranavalona_i)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Ranavalona I's death was not related to Jewish beliefs or practices",
+      "formula": "\u00acDeathRelatedToJewishBeliefsOrPractices(ranavalona_i)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Judaism does not involve worshiping individuals who were killed",
+      "formula": "\u00acWorshipsIndividualsWhoWereKilled(judaism)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Judaism focuses on the worship of God",
+      "formula": "FocusesOnWorshipOfGod(judaism)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] If a religion does not involve worshiping individuals who were killed, then worship of martyrs is not compatible with its beliefs",
+      "formula": "\u2200x (\u00acWorshipsIndividualsWhoWereKilled(x) \u2192 \u00acWorshipOfMartyrsCompatibleWithBeliefs(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] Worship of martyrs is not compatible with Jewish beliefs, from FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acWorshipOfMartyrsCompatibleWithBeliefs(judaism)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "Ranavalona I was a queen of Madagascar who persecuted Christians. She was not herself killed as a martyr; the martyrs are the people she killed."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

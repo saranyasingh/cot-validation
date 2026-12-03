@@ -1,0 +1,27 @@
+## VOCABULARY
+Predicates:
+Hurricane(x) — x is a hurricane
+DefinedByVeryStrongWinds(x) — x is a storm defined by very strong winds
+MeasuringWindIsEssentialFor(x) — measuring wind is essential for x
+Anemometer(x) — x is an anemometer
+MeasuresWindSpeed(x) — x is an instrument that measures wind speed
+KeyParameterInHurricanes(x) — x is a key parameter in hurricanes
+ChoiceText(c, x) — choice c has the content x
+Answer(c) — c is the correct choice
+Constants:
+hurricanes, anemometers, wind_speed, choice_g
+
+## FACTS
+FACT-1: [P0] Hurricanes are storms defined by very strong winds :: DefinedByVeryStrongWinds(hurricanes)
+FACT-2: [P1] Anemometers are instruments that measure wind speed :: MeasuresWindSpeed(anemometers)
+FACT-3: [P1] Wind speed is a key parameter in hurricanes :: KeyParameterInHurricanes(wind_speed)
+FACT-4: [P2] Choice G is anemometers :: ChoiceText(choice_g, anemometers)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P0] For anything defined by very strong winds, measuring wind is essential :: ∀x (DefinedByVeryStrongWinds(x) → MeasuringWindIsEssentialFor(x))
+
+## INFERENCES
+INF-1: [P0] Measuring wind is essential for hurricanes, from FACT-1 and RULE-1 by Modus Ponens :: MeasuringWindIsEssentialFor(hurricanes)
+INF-2: [P2] The correct choice is G, from the reasoning's cited steps INF-1, FACT-2, FACT-3 and FACT-4 :: Answer(choice_g)

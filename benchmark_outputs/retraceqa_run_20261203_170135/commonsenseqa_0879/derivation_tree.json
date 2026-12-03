@@ -1,0 +1,219 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] The options given in the choices are emotions",
+      "formula": "IsEmotion(working_hard) \u2227 IsEmotion(frustration) \u2227 IsEmotion(rejection) \u2227 IsEmotion(defeat) \u2227 IsEmotion(stress)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Not all of the choices are emotions; \"working hard\" is not an emotion, and rejection is an event rather than an emotion.",
+      "error": true
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Choice A is working hard",
+      "formula": "ChoiceText(choice_a, working_hard)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Choice B is frustration",
+      "formula": "ChoiceText(choice_b, frustration)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Choice C is rejection",
+      "formula": "ChoiceText(choice_c, rejection)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Choice D is defeat",
+      "formula": "ChoiceText(choice_d, defeat)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Choice E is stress",
+      "formula": "ChoiceText(choice_e, stress)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Working hard is not an emotion",
+      "formula": "NotAnEmotion(working_hard)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Rejection is more of a negative event rather than an emotional response",
+      "formula": "NegativeEventRatherThanEmotionalResponse(rejection)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Defeat is a strong word that implies a sense of loss or failure",
+      "formula": "StrongWordImplyingLossOrFailure(defeat)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P3] Stress is a common emotional response to the uncertainty and pressure of applying for a job, but not the most direct emotional response",
+      "formula": "CommonEmotionalResponseButNotMostDirect(stress)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Frustration is the emotion that best describes the typical experience of applying for a job",
+      "formula": "BestDescribesTypicalExperienceOfApplyingForJob(frustration)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Stress is the best fit for the emotion felt when applying for a job even if you get it; frustration does not fit the \"even if they get it\" condition.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is not an emotion is not the emotion that best describes the typical experience of applying for a job",
+      "formula": "\u2200x (NotAnEmotion(x) \u2192 NotBestDescribesTypicalExperience(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is more of a negative event rather than an emotional response is not the emotion that best describes the typical experience",
+      "formula": "\u2200x (NegativeEventRatherThanEmotionalResponse(x) \u2192 NotBestDescribesTypicalExperience(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is a strong word implying a sense of loss or failure is not the emotion that best describes the typical experience",
+      "formula": "\u2200x (StrongWordImplyingLossOrFailure(x) \u2192 NotBestDescribesTypicalExperience(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is a common emotional response but not the most direct one is not the emotion that best describes the typical experience",
+      "formula": "\u2200x (CommonEmotionalResponseButNotMostDirect(x) \u2192 NotBestDescribesTypicalExperience(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "A common emotional response is not ruled out merely for being less direct; this rule would wrongly exclude stress, the intended answer.",
+      "error": true
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P4] The choice whose content is the emotion that best describes the typical experience is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 BestDescribesTypicalExperienceOfApplyingForJob(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Working hard is not the emotion that best describes the typical experience, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "NotBestDescribesTypicalExperience(working_hard)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Rejection is not the emotion that best describes the typical experience, from FACT-8 and RULE-2 by Modus Ponens",
+      "formula": "NotBestDescribesTypicalExperience(rejection)",
+      "premises": [
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] Defeat is not the emotion that best describes the typical experience, from FACT-9 and RULE-3 by Modus Ponens",
+      "formula": "NotBestDescribesTypicalExperience(defeat)",
+      "premises": [
+        "FACT-9",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P3] Stress is not the emotion that best describes the typical experience, from FACT-10 and RULE-4 by Modus Ponens",
+      "formula": "NotBestDescribesTypicalExperience(stress)",
+      "premises": [
+        "FACT-10",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P4] Choice B is the answer, from FACT-3, FACT-11 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-3",
+        "FACT-11",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-1",
+      "stage": "verify",
+      "message": "Not all of the choices are emotions; \"working hard\" is not an emotion, and rejection is an event rather than an emotion."
+    },
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "Stress is the best fit for the emotion felt when applying for a job even if you get it; frustration does not fit the \"even if they get it\" condition."
+    },
+    {
+      "node": "RULE-4",
+      "stage": "verify",
+      "message": "A common emotional response is not ruled out merely for being less direct; this rule would wrongly exclude stress, the intended answer."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

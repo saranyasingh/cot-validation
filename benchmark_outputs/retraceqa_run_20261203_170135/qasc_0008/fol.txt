@@ -1,0 +1,29 @@
+## VOCABULARY
+Predicates:
+AskedFunctionOfTinyHairsInCollarCells(x) — x is what the question asks about: the function of tiny hairs in collar cells
+CollarCellFoundInSkinHairFollicle(x) — x (collar cells) are a type of cell found in the skin, specifically in the hair follicle
+KnownAsTrichocytes(x, y) — the tiny hairs in x are known as y (trichocytes or hair follicle cells)
+TrapsForeignParticles(x) — x has the function of trapping or capturing foreign particles, such as allergens
+RelatedToAllergens(x) — x is related to allergens
+ChoiceText(c, i) — choice c has text item i
+Answer(c) — c is the correct choice
+Constants:
+tiny_hairs_function, collar_cells, trichocytes, choice_d, allergen
+
+## FACTS
+FACT-1: [P1] The question is asking about the function of tiny hairs in collar cells :: AskedFunctionOfTinyHairsInCollarCells(tiny_hairs_function)
+FACT-2: [P2] Collar cells are a type of cell found in the skin, specifically in the hair follicle :: CollarCellFoundInSkinHairFollicle(collar_cells)
+FACT-3: [P3] The tiny hairs in collar cells are known as trichocytes or hair follicle cells :: KnownAsTrichocytes(collar_cells, trichocytes)
+FACT-4: [P4] Trichocytes have a function to trap or capture foreign particles, such as allergens :: TrapsForeignParticles(trichocytes)
+FACT-5: [P7] Choice D is "allergen" :: ChoiceText(choice_d, allergen)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] Anything whose function is to trap or capture foreign particles such as allergens is related to allergens :: ∀x (TrapsForeignParticles(x) → RelatedToAllergens(x))
+RULE-2: [P5] The choice whose text is related to allergens is the most likely choice, taken as the answer :: ∀c∀i (ChoiceText(c, i) ∧ RelatedToAllergens(trichocytes) ∧ RelatedToAllergens(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P5] The function of trichocytes is related to allergens, from FACT-4 and RULE-1 by Modus Ponens :: RelatedToAllergens(trichocytes)
+INF-2: [P5] Allergen is related to allergens, taken as the function-related choice; no derivation is given by the cited premises. :: RelatedToAllergens(allergen)
+INF-3: [P7] Choice D is the answer, from FACT-5, INF-1, INF-2 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_d)

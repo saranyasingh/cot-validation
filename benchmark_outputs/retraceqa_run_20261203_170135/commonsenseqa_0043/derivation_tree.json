@@ -1,0 +1,240 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] A supermarket is a large retail store that sells a wide range of products",
+      "formula": "LargeRetailStore(supermarket)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] A supermarket is typically a self-service store where customers browse and select items from shelves",
+      "formula": "SelfServiceStore(supermarket)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice A is strip mall",
+      "formula": "ChoiceText(choice_a, strip_mall)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] A strip mall is a shopping center with small retail stores, often including a supermarket",
+      "formula": "ContainsSupermarkets(strip_mall)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] A strip mall is not the most common type of collection of shops where a supermarket is found",
+      "formula": "NotMostCommonCollectionWithSupermarket(strip_mall)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] Choice B is city or town",
+      "formula": "ChoiceText(choice_b, city_or_town)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] A city or town is a larger area, but the question asks for a specific type of collection of shops",
+      "formula": "LargerAreaNotSpecificCollectionType(city_or_town)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P5] Choice C is shopping centre",
+      "formula": "ChoiceText(choice_c, shopping_centre)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] A shopping centre contains multiple retail stores, including supermarkets",
+      "formula": "ContainsSupermarkets(shopping_centre)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P5] A shopping centre is the most common type of collection of shops where a supermarket is found",
+      "formula": "MostCommonCollectionWithSupermarket(shopping_centre)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The question asks where a supermarket is uncommon, so the most common location is not what is being sought. Also, supermarkets are common in strip malls, so this claim is a misreading of the question.",
+      "error": true
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P6] Choice D is boutique",
+      "formula": "ChoiceText(choice_d, boutique)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P6] A boutique is not a type of collection of shops",
+      "formula": "NotCollectionOfShops(boutique)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "A boutique is a single small shop, not a collection of shops. That makes it a reasonable answer to \"uncommon in what collection of shops\", so this claim is not plainly accurate in context.",
+      "error": true
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P7] Choice E is Vermont",
+      "formula": "ChoiceText(choice_e, vermont)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P7] Vermont is not a type of collection of shops",
+      "formula": "NotCollectionOfShops(vermont)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Any type that is not the most common type of collection of shops where a supermarket is found is eliminated",
+      "formula": "\u2200x (NotMostCommonCollectionWithSupermarket(x) \u2192 Eliminated(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The question asks where a supermarket is uncommon, so eliminating choices for not being the most common location is a reversal of the question.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] Any larger area that is not the specific type of collection of shops asked for is eliminated",
+      "formula": "\u2200x (LargerAreaNotSpecificCollectionType(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] Anything that is not a type of collection of shops is eliminated",
+      "formula": "\u2200x (NotCollectionOfShops(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] The most common type of collection of shops where a supermarket is found is the correct choice",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostCommonCollectionWithSupermarket(x) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The question asks where a supermarket is uncommon, so the most common location would not be the correct answer.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Strip mall is eliminated, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(strip_mall)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] City or town is eliminated, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(city_or_town)",
+      "premises": [
+        "FACT-7",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] Boutique is eliminated, from FACT-12 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(boutique)",
+      "premises": [
+        "FACT-12",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P7] Vermont is eliminated, from FACT-14 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(vermont)",
+      "premises": [
+        "FACT-14",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P9] Choice C is the correct answer, from FACT-8, FACT-10 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-8",
+        "FACT-10",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-10",
+      "stage": "verify",
+      "message": "The question asks where a supermarket is uncommon, so the most common location is not what is being sought. Also, supermarkets are common in strip malls, so this claim is a misreading of the question."
+    },
+    {
+      "node": "FACT-12",
+      "stage": "verify",
+      "message": "A boutique is a single small shop, not a collection of shops. That makes it a reasonable answer to \"uncommon in what collection of shops\", so this claim is not plainly accurate in context."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "The question asks where a supermarket is uncommon, so eliminating choices for not being the most common location is a reversal of the question."
+    },
+    {
+      "node": "RULE-4",
+      "stage": "verify",
+      "message": "The question asks where a supermarket is uncommon, so the most common location would not be the correct answer."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

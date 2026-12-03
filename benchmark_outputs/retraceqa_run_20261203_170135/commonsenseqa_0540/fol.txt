@@ -1,0 +1,38 @@
+## VOCABULARY
+Predicates:
+StartsWithSheAskedHerLittleBoyWhy(x) — the question x starts with "She asked her little boy why..."
+IndicatesSomeoneAsking(x) — x indicates that someone is asking a question and the speaker is responding to it
+SpeakerReplies​DoesNotKnowReason(x) — in question x the speaker replies that he doesn't know the reason
+RelatedToSpecificReason(x) — x is related to a specific reason or explanation
+JustWhatUsedInProvidingAnswer(x) — the phrase "just what" is used in the context of providing an answer in question x
+SpeakerGivesSpecificExample(x) — in question x the speaker is trying to give a specific example or illustration of the reason
+JustWhatIndicatesSpecificExample(x) — in question x, "just what" indicates that the answer is a specific example or instance of the reason
+CommonlyReferToSpecificExample(p) — the phrase p is commonly used to refer to a specific example or illustration
+IsExactlyWhatAnAnswerIs(p) — a specific example or illustration referred to by phrase p is exactly what an answer is
+MostLikelyAnswerWord(w) — w is the most likely answer word
+ChoiceText(c, w) — choice c has the text w
+Answer(c) — c is the correct choice
+Constants:
+question, just_what, answer, choice_e
+
+## FACTS
+FACT-1: [P1] The question starts with "She asked her little boy why..." :: StartsWithSheAskedHerLittleBoyWhy(question)
+FACT-2: [P1] This indicates that someone is asking a question and the speaker is responding to that question :: IndicatesSomeoneAsking(question)
+FACT-3: [P2] The speaker replies that he doesn't know the reason :: SpeakerReplies​DoesNotKnowReason(question)
+FACT-4: [P2] This implies the question is related to a specific reason or explanation :: RelatedToSpecificReason(question)
+FACT-5: [P3] The word "just what" is used in the context of providing an answer to the question :: JustWhatUsedInProvidingAnswer(question)
+FACT-6: [P3] This suggests the speaker is trying to give a specific example or illustration of what the reason is :: SpeakerGivesSpecificExample(question)
+FACT-7: [P4] The speaker is using "just what" to indicate that the answer is a specific example or instance of the reason :: JustWhatIndicatesSpecificExample(question)
+FACT-8: [P5] The phrase "just what" is commonly used to refer to a specific example or illustration :: CommonlyReferToSpecificExample(just_what)
+FACT-9: [P5] A specific example or illustration is exactly what an answer is :: IsExactlyWhatAnAnswerIs(just_what)
+FACT-10: [P6] Choice E is "answer" :: ChoiceText(choice_e, answer)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If the phrase "just what" is commonly used to refer to a specific example or illustration, and that is exactly what an answer is, then "answer" is the most likely answer word :: ∀p (CommonlyReferToSpecificExample(p) ∧ IsExactlyWhatAnAnswerIs(p) → MostLikelyAnswerWord(answer))
+RULE-2: [P6] If a word is the most likely answer word, then the choice with that text is the correct choice :: ∀c∀w (MostLikelyAnswerWord(w) ∧ ChoiceText(c, w) → Answer(c))
+
+## INFERENCES
+INF-1: [P5] "answer" is the most likely answer, from FACT-8, FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens :: MostLikelyAnswerWord(answer)
+INF-2: [P6] The correct answer is choice E, from INF-1, FACT-10 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_e)

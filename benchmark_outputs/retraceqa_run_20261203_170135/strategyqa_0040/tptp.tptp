@@ -1,0 +1,31 @@
+% --- FACTS ---
+fof(fact_1, axiom, olympic_athlete(athlete)).
+fof(fact_2, axiom, runs_mile(athlete)).
+fof(fact_3, axiom, moderate_to_high_intensity(mile_run)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (olympic_athlete(X) => high_fitness_and_endurance(X))).
+fof(rule_2, axiom, ! [X] : (olympic_athlete(X) => high_cardio_endurance_and_strength(X))).
+fof(rule_3, axiom, ! [X] : (olympic_athlete(X) => mile_relatively_short_for(X))).
+fof(rule_4, axiom, ! [X] : (olympic_athlete(X) => can_maintain_high_exertion_over_mile(X))).
+fof(rule_5, axiom, ! [X] : (olympic_athlete(X) => trained_to_recover_quickly(X))).
+fof(rule_6, axiom, ! [X] : (trained_to_recover_quickly(X) => should_recover_from_mile_without_excessive_fatigue(X))).
+fof(rule_7, axiom, ! [X] : (should_recover_from_mile_without_excessive_fatigue(X) => should_not_be_significantly_tired_after_mile(X))).
+
+% --- INFERENCES ---
+% From fact_1, rule_1 by Modus Ponens
+fof(inf_1, axiom, high_fitness_and_endurance(athlete)).
+% From fact_1, rule_2 by Modus Ponens
+fof(inf_2, axiom, high_cardio_endurance_and_strength(athlete)).
+% From fact_1, rule_3 by Modus Ponens
+fof(inf_3, axiom, mile_relatively_short_for(athlete)).
+% From fact_1, rule_4 by Modus Ponens
+fof(inf_4, axiom, can_maintain_high_exertion_over_mile(athlete)).
+% From fact_1, rule_5 by Modus Ponens
+fof(inf_5, axiom, trained_to_recover_quickly(athlete)).
+% From inf_5, rule_6 by Modus Ponens
+fof(inf_6, axiom, should_recover_from_mile_without_excessive_fatigue(athlete)).
+% From inf_6, rule_7 by Modus Ponens
+fof(inf_7, axiom, should_not_be_significantly_tired_after_mile(athlete)).

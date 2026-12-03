@@ -1,0 +1,34 @@
+## VOCABULARY
+Predicates:
+CreatorOfFuturama(x) — x is the creator of Futurama
+AmericanCartoonistAndWriter(x) — x is an American cartoonist and writer
+ContemporaryAmericanCartoonist(x) — x is a contemporary American cartoonist
+BestKnownForCreatingTheSimpsons(x) — x is best known for creating The Simpsons
+CredibleInfoLivedInMultipleCenturies(x) — there is credible information that x has lived in multiple centuries
+CredibleEvidenceOfTimeTravelOrDifferentPeriods(x) — there is credible evidence that x time traveled or lived in different time periods
+CharactersTravelThroughTimeInShow(x) — there might be instances in the show x where characters travel through time
+ReferenceToCreator(x) — the time travel in x is a reference to the creator himself
+CredibleEvidenceLivedInMultipleCenturies(x) — there is credible evidence to suggest x has lived in multiple centuries
+LivedInMultipleCenturies(x) — x has lived in multiple centuries
+Constants:
+matt_groening, futurama
+
+## FACTS
+FACT-1: [P1] The creator of Futurama is Matt Groening :: CreatorOfFuturama(matt_groening)
+FACT-2: [P1] Matt Groening is an American cartoonist and writer :: AmericanCartoonistAndWriter(matt_groening)
+FACT-3: [P2] Matt Groening is a contemporary American cartoonist :: ContemporaryAmericanCartoonist(matt_groening)
+FACT-4: [P2] Matt Groening is best known for creating The Simpsons :: BestKnownForCreatingTheSimpsons(matt_groening)
+FACT-5: [P2] There is no credible information that suggests Matt Groening has lived in multiple centuries :: ¬CredibleInfoLivedInMultipleCenturies(matt_groening)
+FACT-6: [P3] There is no credible evidence of Matt Groening time traveling or living in different time periods :: ¬CredibleEvidenceOfTimeTravelOrDifferentPeriods(matt_groening)
+FACT-7: [P4] There might be instances in the show where characters travel through time :: CharactersTravelThroughTimeInShow(futurama)
+FACT-8: [P4] Time travel by characters in the show is not a reference to the creator himself :: ¬ReferenceToCreator(futurama)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If there is no credible information that someone has lived in multiple centuries and no credible evidence of time traveling or living in different periods, then there is no credible evidence to suggest he has lived in multiple centuries :: ∀x (¬CredibleInfoLivedInMultipleCenturies(x) ∧ ¬CredibleEvidenceOfTimeTravelOrDifferentPeriods(x) → ¬CredibleEvidenceLivedInMultipleCenturies(x))
+RULE-2: [P6] If there is no credible evidence to suggest someone has lived in multiple centuries, the answer is that he has not lived in multiple centuries :: ∀x (¬CredibleEvidenceLivedInMultipleCenturies(x) → ¬LivedInMultipleCenturies(x))
+
+## INFERENCES
+INF-1: [P5] There is no credible evidence to suggest Matt Groening has lived in multiple centuries, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens :: ¬CredibleEvidenceLivedInMultipleCenturies(matt_groening)
+INF-2: [P6] Matt Groening, the creator of Futurama, has not lived in multiple centuries (final answer: no), from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: ¬LivedInMultipleCenturies(matt_groening)

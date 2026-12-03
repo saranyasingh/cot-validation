@@ -1,0 +1,31 @@
+## VOCABULARY
+Predicates:
+HeaviestPersonEverRecorded(x) — x became the heaviest person ever recorded to have lived
+WeighedPounds(x, n) — x weighed n pounds
+WeighedKg(x, n) — x weighed n kilograms
+HeightFeet(x, n) — x was n feet tall (plus inches stated separately)
+HeightInches(x, n) — x was n additional inches tall
+ConditionDueToRareObesity(x) — x's condition was due to a rare form of obesity
+ConditionDueToAnorexiaNervosa(x) — x's condition was due to anorexia nervosa
+CharacterizedByLowBodyWeight(x) — x typically has a significantly lower body weight than what is considered healthy for height and age
+HasAnorexiaNervosa(x) — x has anorexia nervosa
+HadAnorexiaNervosa(x) — x had anorexia nervosa
+Constants:
+jon_brower_minnoch, 1400, 635, 5, 8
+
+## FACTS
+FACT-1: [P1] Jon Brower Minnoch became the heaviest person ever recorded to have lived :: HeaviestPersonEverRecorded(jon_brower_minnoch)
+FACT-2: [P1] He weighed 1,400 pounds :: WeighedPounds(jon_brower_minnoch, 1400)
+FACT-3: [P1] He weighed 635 kg :: WeighedKg(jon_brower_minnoch, 635)
+FACT-4: [P1] He was 5 feet tall :: HeightFeet(jon_brower_minnoch, 5)
+FACT-5: [P1] He was 8 additional inches tall :: HeightInches(jon_brower_minnoch, 8)
+FACT-6: [P1] His condition was due to a rare form of obesity :: ConditionDueToRareObesity(jon_brower_minnoch)
+FACT-7: [P1] His condition was not due to anorexia nervosa :: ¬ConditionDueToAnorexiaNervosa(jon_brower_minnoch)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] People with anorexia nervosa typically have a significantly lower body weight than what is considered healthy for their height and age :: ∀x (HasAnorexiaNervosa(x) → CharacterizedByLowBodyWeight(x))
+
+## INFERENCES
+INF-1: [P3] His situation was not related to an eating disorder, i.e. he did not have anorexia nervosa, from FACT-7 :: ¬HadAnorexiaNervosa(jon_brower_minnoch)

@@ -1,0 +1,129 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question is asking about the function of tiny hairs in collar cells",
+      "formula": "AskedFunctionOfTinyHairsInCollarCells(tiny_hairs_function)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Collar cells are a type of cell found in the skin, specifically in the hair follicle",
+      "formula": "CollarCellFoundInSkinHairFollicle(collar_cells)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Collar cells (choanocytes) are found in sponges, not in skin or hair follicles.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] The tiny hairs in collar cells are known as trichocytes or hair follicle cells",
+      "formula": "KnownAsTrichocytes(collar_cells, trichocytes)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The hairs on collar cells are flagella and microvilli, not trichocytes or hair follicle cells.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Trichocytes have a function to trap or capture foreign particles, such as allergens",
+      "formula": "TrapsForeignParticles(trichocytes)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Trichocytes are not collar cells. Collar cells trap food particles, and the claim that they trap allergens is false.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P7] Choice D is \"allergen\"",
+      "formula": "ChoiceText(choice_d, allergen)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] Anything whose function is to trap or capture foreign particles such as allergens is related to allergens",
+      "formula": "\u2200x (TrapsForeignParticles(x) \u2192 RelatedToAllergens(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Trapping foreign particles does not make something related to allergens. The connection is too narrow and unsupported.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] The choice whose text is related to allergens is the most likely choice, taken as the answer",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 RelatedToAllergens(trichocytes) \u2227 RelatedToAllergens(i) \u2192 Answer(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Picking the choice most related to allergens is not a valid way to find the answer.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] The function of trichocytes is related to allergens, from FACT-4 and RULE-1 by Modus Ponens",
+      "formula": "RelatedToAllergens(trichocytes)",
+      "premises": [
+        "FACT-4",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] Allergen is related to allergens, taken as the function-related choice; no derivation is given by the cited premises.",
+      "formula": "RelatedToAllergens(allergen)",
+      "premises": [],
+      "inference_rule": null,
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P7] Choice D is the answer, from FACT-5, INF-1, INF-2 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-5",
+        "INF-1",
+        "INF-2",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "Collar cells (choanocytes) are found in sponges, not in skin or hair follicles."
+    },
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "The hairs on collar cells are flagella and microvilli, not trichocytes or hair follicle cells."
+    },
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "Trichocytes are not collar cells. Collar cells trap food particles, and the claim that they trap allergens is false."
+    },
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "Trapping foreign particles does not make something related to allergens. The connection is too narrow and unsupported."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "Picking the choice most related to allergens is not a valid way to find the answer."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

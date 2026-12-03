@@ -1,0 +1,42 @@
+## VOCABULARY
+Predicates:
+Choice(x) — x is an answer choice
+ChoiceText(c, i) — choice c has content item i
+IsTool(x) — x is a tool
+FoundWhereToolsAreSoldOrAccessed(x) — x is likely to be found in a place where tools are sold or accessed
+IsPlaceToObtainNewSaw(x) — x is a place where someone can obtain a new saw
+NotAPlaceButObjectContainingTools(x) — x is not a place but an object that contains tools
+CouldHaveSawButNotTypicalPlaceToPurchaseNewSaw(x) — x could have a saw but is not a place where one would typically go to purchase a new saw
+CommonPlaceToBuyTools(x) — x is a common place where tools, including saws, can be bought
+MayHaveSawButNotPlaceToPurchaseNewSaws(x) — x may have a saw but is not a place to purchase new saws
+Eliminated(x) — x is eliminated as the answer
+Answer(x) — x is the correct choice
+Constants:
+saw, choice_a, choice_b, choice_c, choice_d, choice_e, hardware_store, toolbox, auger, logging_camp, tool_kit
+
+## FACTS
+FACT-1: [P1] The question asks for a place where someone can obtain a new saw :: IsPlaceToObtainNewSaw(hardware_store) ∨ ¬IsPlaceToObtainNewSaw(hardware_store)
+FACT-2: [P2] A saw is a tool :: IsTool(saw)
+FACT-3: [P3] A toolbox is not a place but an object that contains tools :: NotAPlaceButObjectContainingTools(toolbox)
+FACT-4: [P3] An auger is not a place but an object that contains tools :: NotAPlaceButObjectContainingTools(auger)
+FACT-5: [P4] A logging camp could have a saw but is not a place where one would typically go to purchase a new saw :: CouldHaveSawButNotTypicalPlaceToPurchaseNewSaw(logging_camp)
+FACT-6: [P5] A hardware store is a common place where tools, including saws, can be bought :: CommonPlaceToBuyTools(hardware_store)
+FACT-7: [P6] A tool kit may have a saw but is not a place to purchase new saws :: MayHaveSawButNotPlaceToPurchaseNewSaws(tool_kit)
+FACT-8: [P7] Choice A is hardware store :: ChoiceText(choice_a, hardware_store)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is not a place but an object containing tools is eliminated :: ∀x (NotAPlaceButObjectContainingTools(x) → Eliminated(x))
+RULE-2: [P4] Anything that could have a saw but is not a typical place to purchase a new saw is eliminated :: ∀x (CouldHaveSawButNotTypicalPlaceToPurchaseNewSaw(x) → Eliminated(x))
+RULE-3: [P5] A common place where tools including saws can be bought is a place to obtain a new saw :: ∀x (CommonPlaceToBuyTools(x) → IsPlaceToObtainNewSaw(x))
+RULE-4: [P6] Anything that may have a saw but is not a place to purchase new saws is eliminated :: ∀x (MayHaveSawButNotPlaceToPurchaseNewSaws(x) → Eliminated(x))
+RULE-5: [P7] A choice whose content is a place to obtain a new saw is the answer :: ∀c∀i (ChoiceText(c, i) ∧ IsPlaceToObtainNewSaw(i) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Toolbox is eliminated, from FACT-3 and RULE-1 by Modus Ponens :: Eliminated(toolbox)
+INF-2: [P3] Auger is eliminated, from FACT-4 and RULE-1 by Modus Ponens :: Eliminated(auger)
+INF-3: [P4] Logging camp is eliminated, from FACT-5 and RULE-2 by Modus Ponens :: Eliminated(logging_camp)
+INF-4: [P5] A hardware store is a place to obtain a new saw, from FACT-6 and RULE-3 by Modus Ponens :: IsPlaceToObtainNewSaw(hardware_store)
+INF-5: [P6] Tool kit is eliminated, from FACT-7 and RULE-4 by Modus Ponens :: Eliminated(tool_kit)
+INF-6: [P7] Choice A is the answer, from FACT-8, INF-4 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_a)

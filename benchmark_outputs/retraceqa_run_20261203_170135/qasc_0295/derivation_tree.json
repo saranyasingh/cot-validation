@@ -1,0 +1,311 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] \"Weater\" is not a scientific term",
+      "formula": "NotScientificTerm(weater)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] An anemometer is a device for measuring wind speed",
+      "formula": "MeasuresWindSpeed(anemometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] An anemometer is not related to the Richter scale",
+      "formula": "NotRelatedToRichterScale(anemometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] A hygrometer measures humidity",
+      "formula": "MeasuresHumidity(hygrometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] A hygrometer is not directly related to the Richter scale",
+      "formula": "NotRelatedToRichterScale(hygrometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] A thermometer measures temperature",
+      "formula": "MeasuresTemperature(thermometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P2] A thermometer is not related to the Richter scale",
+      "formula": "NotRelatedToRichterScale(thermometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P2] Plate tectonics is a geological term",
+      "formula": "GeologicalTerm(plate_tectonics)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P2] Plate tectonics is not related to the Richter scale",
+      "formula": "NotRelatedToRichterScale(plate_tectonics)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Plate tectonics is related to earthquakes, which the Richter scale measures, so it is not unrelated to the scale.",
+      "error": true
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P2] A seismometer measures seismic activity, which is related to earthquakes",
+      "formula": "MeasuresSeismicActivity(seismometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P2] A seismometer is not the Richter scale",
+      "formula": "NotRelatedToRichterScale(seismometer)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P3] Sound vibrations is not a specific device used to measure the Richter scale",
+      "formula": "NotSpecificDeviceForRichterScale(sound_vibrations)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] Feedback is not a device at all",
+      "formula": "NotADevice(feedback)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P4] Plate tectonics is a geological term",
+      "formula": "GeologicalTerm(plate_tectonics)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P5] The Richter scale itself is the device used to measure seismic activity, the basis of the scale",
+      "formula": "IsDeviceUsedToMeasureSeismicActivity(richter_scale)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The Richter scale is a magnitude scale, not a device. A seismometer is the device.",
+      "error": true
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P7] Choice F is the Richter scale",
+      "formula": "ChoiceText(choice_f, richter_scale)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Choice F is \"Plate tectonics\", not the Richter scale.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] Anything not related to the Richter scale is eliminated",
+      "formula": "\u2200x (NotRelatedToRichterScale(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] Anything that is not a scientific term is eliminated",
+      "formula": "\u2200x (NotScientificTerm(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is not a specific device used to measure the Richter scale is eliminated",
+      "formula": "\u2200x (NotSpecificDeviceForRichterScale(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P4] Anything that is not a device at all is eliminated",
+      "formula": "\u2200x (NotADevice(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P5] The choice whose content is the device used to measure seismic activity is the correct answer",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 IsDeviceUsedToMeasureSeismicActivity(i) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] \"Weater\" is eliminated, from FACT-1 and RULE-2 by Modus Ponens",
+      "formula": "Eliminated(weater)",
+      "premises": [
+        "FACT-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] Anemometer is eliminated, from FACT-3 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(anemometer)",
+      "premises": [
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P2] Hygrometer is eliminated, from FACT-5 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(hygrometer)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P2] Thermometer is eliminated, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(thermometer)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P2] Plate tectonics is eliminated, from FACT-9 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(plate_tectonics)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P2] Seismometer is eliminated, from FACT-11 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(seismometer)",
+      "premises": [
+        "FACT-11",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-7": {
+      "type": "inference",
+      "gloss": "[P3] Sound vibrations is eliminated, from FACT-12 and RULE-3 by Modus Ponens",
+      "formula": "Eliminated(sound_vibrations)",
+      "premises": [
+        "FACT-12",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-8": {
+      "type": "inference",
+      "gloss": "[P4] Feedback is eliminated, from FACT-13 and RULE-4 by Modus Ponens",
+      "formula": "Eliminated(feedback)",
+      "premises": [
+        "FACT-13",
+        "RULE-4"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-9": {
+      "type": "inference",
+      "gloss": "[P7] Choice F is the correct answer, from FACT-16, FACT-15 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_f)",
+      "premises": [
+        "FACT-16",
+        "FACT-15",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-9",
+  "errors": [
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "Plate tectonics is related to earthquakes, which the Richter scale measures, so it is not unrelated to the scale."
+    },
+    {
+      "node": "FACT-15",
+      "stage": "verify",
+      "message": "The Richter scale is a magnitude scale, not a device. A seismometer is the device."
+    },
+    {
+      "node": "FACT-16",
+      "stage": "verify",
+      "message": "Choice F is \"Plate tectonics\", not the Richter scale."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Option B does not directly relate to the use of safety goggles",
+      "formula": "DoesNotDirectlyRelateToSafetyGoggleUse(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Option D does not directly relate to the use of safety goggles",
+      "formula": "DoesNotDirectlyRelateToSafetyGoggleUse(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] Option F does not directly relate to the use of safety goggles",
+      "formula": "DoesNotDirectlyRelateToSafetyGoggleUse(choice_f)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P1] Option G does not directly relate to the use of safety goggles",
+      "formula": "DoesNotDirectlyRelateToSafetyGoggleUse(choice_g)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] Option H does not directly relate to the use of safety goggles",
+      "formula": "DoesNotDirectlyRelateToSafetyGoggleUse(choice_h)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] Option A refers to stopping a vehicle",
+      "formula": "RefersToStoppingVehicle(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Option C is \"protect eyes in the lab\"",
+      "formula": "ProtectEyesInLab(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] Option C is the most relevant and accurate answer",
+      "formula": "IsMostRelevantAndAccurateAnswer(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Options that do not directly relate to the use of safety goggles are eliminated",
+      "formula": "\u2200x (DoesNotDirectlyRelateToSafetyGoggleUse(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] The option that is the most relevant and accurate answer is the answer",
+      "formula": "\u2200x (IsMostRelevantAndAccurateAnswer(x) \u2192 Answer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Option B is eliminated, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P1] Option D is eliminated, from FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P1] Option F is eliminated, from FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_f)",
+      "premises": [
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P1] Option G is eliminated, from FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_g)",
+      "premises": [
+        "FACT-4",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P1] Option H is eliminated, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_h)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P4] The answer is C, from FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-8",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-6",
+  "errors": [],
+  "error_stages": []
+}

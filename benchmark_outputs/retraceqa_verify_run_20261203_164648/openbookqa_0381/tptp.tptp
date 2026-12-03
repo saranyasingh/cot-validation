@@ -1,0 +1,16 @@
+% --- FACTS ---
+fof(fact_1, axiom, cooling_behavior_when_hot_or_tired(panting)).
+fof(fact_2, axiom, commonly_occurs_on(panting, sunny_day)).
+fof(fact_3, axiom, less_necessary_during(panting, rain_storm)).
+fof(fact_4, axiom, less_necessary_during(panting, snowing)).
+fof(fact_5, axiom, less_necessary_during(panting, night_cooler)).
+fof(fact_6, axiom, choice_text(choice_a, sunny_day)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X,Y] : ((choice_text(X, Y) & commonly_occurs_on(panting, Y)) => best_fits_panting(X))).
+
+% --- INFERENCES ---
+% From fact_6, fact_2, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, best_fits_panting(choice_a)).

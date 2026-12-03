@@ -1,0 +1,167 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Squirrels are known to prepare for winter by gathering food and creating storage places",
+      "formula": "PreparesForWinterByGatheringFoodAndStorage(squirrels)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Option A is collecting leaves",
+      "formula": "ChoiceText(choice_a, leaves)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Collecting leaves is a common activity of squirrels",
+      "formula": "CommonSquirrelActivity(leaves)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Collecting leaves is not a common squirrel activity in the sense the question intends. Squirrels do use leaves for nests, but they do not collect them as a typical fall activity.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Collecting leaves is not necessarily winter preparation",
+      "formula": "\u00acNecessarilyWinterPreparation(leaves)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Option B is stockpiling rocks",
+      "formula": "ChoiceText(choice_b, rocks)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Stockpiling rocks is not a behavior associated with squirrels",
+      "formula": "NotBehaviorAssociatedWithSquirrels(rocks)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] Option C is stockpiling pecans",
+      "formula": "ChoiceText(choice_c, pecans)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] Pecans are a food source for squirrels",
+      "formula": "FoodSourceForSquirrels(pecans)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] Squirrels are known to store pecans for winter",
+      "formula": "SquirrelsKnownToStoreForWinter(pecans)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P5] Option D is collecting twigs to keep warm",
+      "formula": "ChoiceText(choice_d, twigs)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P5] Collecting twigs to keep warm is not a behavior associated with squirrels",
+      "formula": "NotBehaviorAssociatedWithSquirrels(twigs)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Squirrels do collect twigs and leaves to build nests (dreys), which is a warmth-related behavior, though not the intended answer.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is not a behavior associated with squirrels is eliminated (as a choice)",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 NotBehaviorAssociatedWithSquirrels(i) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] A choice whose item is a food source for squirrels and that squirrels are known to store for winter is the answer",
+      "formula": "\u2200c\u2200i (ChoiceText(c, i) \u2227 FoodSourceForSquirrels(i) \u2227 SquirrelsKnownToStoreForWinter(i) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Option B is eliminated, from FACT-5, FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_b)",
+      "premises": [
+        "FACT-5",
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] Option D is eliminated, from FACT-10, FACT-11 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_d)",
+      "premises": [
+        "FACT-10",
+        "FACT-11",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] Option C is the answer, from FACT-7, FACT-8, FACT-9 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-7",
+        "FACT-8",
+        "FACT-9",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "Collecting leaves is not a common squirrel activity in the sense the question intends. Squirrels do use leaves for nests, but they do not collect them as a typical fall activity."
+    },
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "Squirrels do collect twigs and leaves to build nests (dreys), which is a warmth-related behavior, though not the intended answer."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

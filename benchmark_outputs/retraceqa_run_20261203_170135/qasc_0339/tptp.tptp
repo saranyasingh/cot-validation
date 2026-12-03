@@ -1,0 +1,37 @@
+% --- FACTS ---
+fof(fact_1, axiom, choice_text(choice_b, fertilization)).
+fof(fact_2, axiom, choice_text(choice_f, making_bread)).
+fof(fact_3, axiom, choice_text(choice_g, communication)).
+fof(fact_4, axiom, not_related_to_movement_or_force(fertilization)).
+fof(fact_5, axiom, not_related_to_movement_or_force(making_bread)).
+fof(fact_6, axiom, not_related_to_movement_or_force(communication)).
+fof(fact_7, axiom, choice_text(choice_a, flying_satellites)).
+fof(fact_8, axiom, choice_text(choice_c, safe_driving)).
+fof(fact_9, axiom, involves_movement(flying_satellites)).
+fof(fact_10, axiom, involves_movement(safe_driving)).
+fof(fact_11, axiom, more_related_to_controlling_vehicle_motion(safe_driving)).
+fof(fact_12, axiom, choice_text(choice_h, taking_a_nap)).
+fof(fact_13, axiom, unrelated_to_propulsion(taking_a_nap)).
+fof(fact_14, axiom, choice_text(choice_d, heated_by_the_sun)).
+fof(fact_15, axiom, choice_text(choice_e, stargazing)).
+fof(fact_16, axiom, no_movement_or_force(heated_by_the_sun)).
+fof(fact_17, axiom, no_movement_or_force(stargazing)).
+fof(fact_18, axiom, can_be_related_to_propulsion(flying_satellites)).
+fof(fact_19, axiom, can_be_related_to_propulsion(communication)).
+fof(fact_20, axiom, more_direct_application_of_propulsion(flying_satellites)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,X] : ((choice_text(C, X) & not_related_to_movement_or_force(X)) => eliminated(C))).
+fof(rule_2, axiom, ! [C,X] : ((choice_text(C, X) & can_be_related_to_propulsion(X) & more_direct_application_of_propulsion(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_1, fact_4, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, eliminated(choice_b)).
+% From fact_2, fact_5, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, eliminated(choice_f)).
+% From fact_3, fact_6, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, eliminated(choice_g)).
+% From fact_7, fact_18, fact_20, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_4, axiom, answer(choice_a)).

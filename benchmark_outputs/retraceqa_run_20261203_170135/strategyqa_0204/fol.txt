@@ -1,0 +1,43 @@
+## VOCABULARY
+Predicates:
+AsksWhetherCanKill(x, y) — the question asks whether x can kill y
+ViralDiseaseOfMammalNervousSystem(x) — x is a viral disease that affects the nervous system of mammals, including humans
+SpreadThroughBitesOfInfectedMammals(x) — x is usually spread through the bites of infected mammals, primarily through saliva
+DietarySupplement(x) — x is a dietary supplement
+PrimarilyMonounsaturatedFatsAndAntioxidants(x) — x is primarily composed of monounsaturated fats and antioxidants
+AbilityToKillOrTreatNotEstablished(x, y) — x's ability to kill or treat y is not established
+IsLyssavirus(x) — x is a lyssavirus
+RequiresLivingHostToReplicate(x) — x requires a living host to replicate and cause infection
+ContainsLivingCells(x) — x contains living cells or organisms
+CannotBeKilledBy(x, y) — x cannot be killed by substance y
+NoScientificEvidenceCanKill(x, y) — there is no scientific evidence that x can kill y
+NoEvidenceFromWHOToPreventOrTreat(x, y) — WHO and other reputable health organizations have not found evidence that x can prevent or treat y
+NotPossibleToKill(x, y) — it is not possible for x to kill y
+Answer(x) — x is the correct answer
+Constants:
+olive_oil, rabies, rabies_virus, who, no
+
+## FACTS
+FACT-1: [P1] The question asks whether olive oil can kill rabies :: AsksWhetherCanKill(olive_oil, rabies)
+FACT-2: [P1] Rabies is a viral disease that affects the nervous system of mammals, including humans :: ViralDiseaseOfMammalNervousSystem(rabies)
+FACT-3: [P1] Rabies is usually spread through the bites of infected mammals, primarily through saliva :: SpreadThroughBitesOfInfectedMammals(rabies)
+FACT-4: [P2] Olive oil is a dietary supplement :: DietarySupplement(olive_oil)
+FACT-5: [P2] Olive oil is primarily composed of monounsaturated fats and antioxidants :: PrimarilyMonounsaturatedFatsAndAntioxidants(olive_oil)
+FACT-6: [P2] Olive oil's ability to kill or treat rabies is not established :: AbilityToKillOrTreatNotEstablished(olive_oil, rabies)
+FACT-7: [P3] The rabies virus is a lyssavirus :: IsLyssavirus(rabies_virus)
+FACT-8: [P3] The rabies virus requires a living host to replicate and cause infection :: RequiresLivingHostToReplicate(rabies_virus)
+FACT-9: [P3] Olive oil does not contain living cells or organisms :: ¬ContainsLivingCells(olive_oil)
+FACT-10: [P4] There is no scientific evidence that olive oil can kill rabies :: NoScientificEvidenceCanKill(olive_oil, rabies)
+FACT-11: [P4] WHO and other reputable health organizations have not found any evidence that olive oil can prevent or treat rabies :: NoEvidenceFromWHOToPreventOrTreat(olive_oil, rabies)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] The rabies virus cannot be killed by any substance that does not contain living cells or organisms :: ∀x (¬ContainsLivingCells(x) → CannotBeKilledBy(rabies_virus, x))
+RULE-2: [P5] Based on the lack of scientific evidence and the characteristics of the rabies virus (it cannot be killed by the substance), it is not possible for the substance to kill rabies :: ∀x (NoScientificEvidenceCanKill(x, rabies) ∧ CannotBeKilledBy(rabies_virus, x) → NotPossibleToKill(x, rabies))
+RULE-3: [P6] If it is not possible for olive oil to kill rabies, the answer to the question is No :: ∀x∀y (AsksWhetherCanKill(x, y) ∧ NotPossibleToKill(x, y) → Answer(no))
+
+## INFERENCES
+INF-1: [P3] The rabies virus cannot be killed by olive oil, from FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens :: CannotBeKilledBy(rabies_virus, olive_oil)
+INF-2: [P5] It is not possible for olive oil to kill rabies, from FACT-10, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens :: NotPossibleToKill(olive_oil, rabies)
+INF-3: [P6] The answer is No, from FACT-1, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens :: Answer(no)

@@ -1,0 +1,55 @@
+## VOCABULARY
+Predicates:
+AsksWhatProfessorsPrimarilyDo(q) — q asks what professors primarily do
+ChoiceText(c, i) — choice c has content i
+UnrelatedConcept(c) — choice c is an unrelated concept
+PhysicalAppearanceDescription(c) — choice c is a description of physical appearance
+PartiallyCorrectButNotSpecificEnough(c) — choice c is a verb that is partially correct but not specific enough
+MostRelevantToProfession(c) — choice c is among the options most relevant to the profession of a professor
+MoreSpecificToPrimaryFunction(c) — choice c is more specific to the primary function of a professor
+CoreActivityOfProfessors(x) — x is the core activity of professors
+FieldOfStudy(c) — choice c is a field of study
+TooBroadVerb(c) — choice c is a verb that is too broad
+OppositeOfWhatProfessorDoes(c) — choice c is the opposite of what a professor does
+NotDirectlyRelatedToPrimaryFunction(c) — choice c is not directly related to the primary function of a professor
+Eliminated(c) — choice c is eliminated
+AccuratelyDescribesPrimaryFunction(c) — choice c accurately describes the primary function of a professor
+Answer(c) — c is the correct choice
+Constants:
+question, choice_a, choice_b, choice_c, choice_d, choice_e, teach_courses, state_facts, teaching
+
+## FACTS
+FACT-1: [P1] The question asks what professors primarily do :: AsksWhatProfessorsPrimarilyDo(question)
+FACT-2: [P2] Option A is an unrelated concept :: UnrelatedConcept(choice_a)
+FACT-3: [P2] Option B is an unrelated concept :: UnrelatedConcept(choice_b)
+FACT-4: [P2] Option D is an unrelated concept :: UnrelatedConcept(choice_d)
+FACT-5: [P2] Option C is a description of physical appearance :: PhysicalAppearanceDescription(choice_c)
+FACT-6: [P2] Option E is a verb that is partially correct but not specific enough :: PartiallyCorrectButNotSpecificEnough(choice_e)
+FACT-7: [P3] Option E is teach courses :: ChoiceText(choice_e, teach_courses)
+FACT-8: [P3] Option B is state facts :: ChoiceText(choice_b, state_facts)
+FACT-9: [P3] Option E is among the options most relevant to the profession of a professor :: MostRelevantToProfession(choice_e)
+FACT-10: [P3] Option B is among the options most relevant to the profession of a professor :: MostRelevantToProfession(choice_b)
+FACT-11: [P3] Option E is more specific to the primary function of a professor :: MoreSpecificToPrimaryFunction(choice_e)
+FACT-12: [P3] Teaching is the core activity of professors :: CoreActivityOfProfessors(teaching)
+FACT-13: [P4] Option A is not directly related to the primary function of a professor :: NotDirectlyRelatedToPrimaryFunction(choice_a)
+FACT-14: [P4] Option B is not directly related to the primary function of a professor :: NotDirectlyRelatedToPrimaryFunction(choice_b)
+FACT-15: [P4] Option C is not directly related to the primary function of a professor :: NotDirectlyRelatedToPrimaryFunction(choice_c)
+FACT-16: [P4] Option D is not directly related to the primary function of a professor :: NotDirectlyRelatedToPrimaryFunction(choice_d)
+FACT-17: [P4] Option A is a field of study :: FieldOfStudy(choice_a)
+FACT-18: [P4] Option B is a verb that is too broad :: TooBroadVerb(choice_b)
+FACT-19: [P4] Option C is a physical description :: PhysicalAppearanceDescription(choice_c)
+FACT-20: [P4] Option D is the opposite of what a professor does :: OppositeOfWhatProfessorDoes(choice_d)
+FACT-21: [P5] Option E (teach courses) accurately describes the primary function of a professor :: AccuratelyDescribesPrimaryFunction(choice_e)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] Options not directly related to the primary function of a professor are eliminated :: ∀c (NotDirectlyRelatedToPrimaryFunction(c) → Eliminated(c))
+RULE-2: [P5] An option that accurately describes the primary function of a professor is the best answer :: ∀c (AccuratelyDescribesPrimaryFunction(c) → Answer(c))
+
+## INFERENCES
+INF-1: [P4] Option A is eliminated, from FACT-13 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_a)
+INF-2: [P4] Option B is eliminated, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-3: [P4] Option C is eliminated, from FACT-15 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_c)
+INF-4: [P4] Option D is eliminated, from FACT-16 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-5: [P5] Option E is the answer, from FACT-21 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_e)

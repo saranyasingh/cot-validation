@@ -1,0 +1,43 @@
+## VOCABULARY
+Predicates:
+CreekAbsorbsHeatEnergy(x) — x is a small creek absorbing heat energy
+HeatCausesWaterWarmer(x) — absorbing heat energy would cause the water of x to get warmer
+CreekWaterGettingColder(x) — x is the outcome "the creek water getting colder"
+ParchedCreekBed(x) — x is the outcome "a parched creek bed"
+TributariesBranching(x) — x is the outcome "tributaries branching off from the creek"
+RunoffExtraWater(x) — x is the outcome "a runoff of extra water"
+WouldBeCausedByHeatAbsorption(x) — x would be caused by the creek absorbing heat energy
+AffectsWaterNotSurroundingLand(x) — absorbing heat energy would affect the water, not the surrounding land
+NotDirectResultOfHeatAbsorption(x) — x is not a direct result of heat absorption
+NotNecessarilyResultingFromHeat(x) — heat energy does not necessarily result in x
+Incorrect(x) — x is incorrect
+Unlikely(x) — x is unlikely
+CorrectAnswerNotListed() — the correct answer is not listed among the choices
+Answer(x) — x is the correct choice
+Constants:
+small_creek, choice_a, choice_b, choice_c, choice_d
+
+## FACTS
+FACT-1: [P1] The scenario is a small creek absorbing heat energy :: CreekAbsorbsHeatEnergy(small_creek)
+FACT-2: [P4] Choice A is the creek water getting colder :: CreekWaterGettingColder(choice_a)
+FACT-3: [P5] Choice B is a parched creek bed :: ParchedCreekBed(choice_b)
+FACT-4: [P6] Choice C is tributaries branching off from the creek :: TributariesBranching(choice_c)
+FACT-5: [P7] Choice D is a runoff of extra water :: RunoffExtraWater(choice_d)
+FACT-6: [P4] Heat energy would cause the water to get warmer, not colder :: HeatCausesWaterWarmer(small_creek)
+FACT-7: [P5] Absorption of heat energy would affect the water, not the surrounding land :: AffectsWaterNotSurroundingLand(choice_b)
+FACT-8: [P6] Tributaries are not a direct result of heat absorption :: NotDirectResultOfHeatAbsorption(choice_c)
+FACT-9: [P7] Heat energy doesn't necessarily result in extra runoff from the creek itself :: NotNecessarilyResultingFromHeat(choice_d)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] If heat absorption makes the creek water warmer, then the outcome "water getting colder" is incorrect :: ∀x∀y (HeatCausesWaterWarmer(x) ∧ CreekWaterGettingColder(y) → Incorrect(y))
+RULE-2: [P5] An outcome that affects the water and not the surrounding land is unlikely :: ∀x (AffectsWaterNotSurroundingLand(x) → Unlikely(x))
+RULE-3: [P6] An outcome that is not a direct result of heat absorption is not a result of the creek absorbing heat :: ∀x (NotDirectResultOfHeatAbsorption(x) → ¬WouldBeCausedByHeatAbsorption(x))
+RULE-4: [P7] An outcome that heat does not necessarily result in is not a result of the creek absorbing heat :: ∀x (NotNecessarilyResultingFromHeat(x) → ¬WouldBeCausedByHeatAbsorption(x))
+
+## INFERENCES
+INF-1: [P4] Choice A is incorrect, from FACT-6, FACT-2, and RULE-1 by Universal Instantiation and Modus Ponens :: Incorrect(choice_a)
+INF-2: [P5] Choice B is unlikely, from FACT-7 and RULE-2 by Universal Instantiation and Modus Ponens :: Unlikely(choice_b)
+INF-3: [P6] Choice C is not caused by heat absorption, from FACT-8 and RULE-3 by Universal Instantiation and Modus Ponens :: ¬WouldBeCausedByHeatAbsorption(choice_c)
+INF-4: [P7] Choice D is not caused by heat absorption, from FACT-9 and RULE-4 by Universal Instantiation and Modus Ponens :: ¬WouldBeCausedByHeatAbsorption(choice_d)

@@ -1,0 +1,178 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Cambodia has a relatively low cost of living compared to many Western countries",
+      "formula": "LowCostOfLiving(cambodia)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Cambodia's real estate market is relatively affordable, with prices lower than in many other countries",
+      "formula": "AffordableRealEstateMarket(cambodia)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] The billionaire's wealth is likely to be substantial",
+      "formula": "SubstantialWealth(the_billionaire)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] The billionaire can likely secure a mortgage with a reputable lender at a competitive interest rate, considering their high wealth",
+      "formula": "CanSecureCompetitiveMortgage(the_billionaire)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] The interest rates for mortgages in Cambodia are relatively low",
+      "formula": "LowMortgageRates(cambodia)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Cambodian mortgage rates are not especially low; they are relatively high compared with Western countries.",
+      "error": true
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] The subject of the question is a billionaire",
+      "formula": "Billionaire(the_billionaire)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] If a country's real estate market is relatively affordable, it is easier for billionaires to purchase properties there",
+      "formula": "\u2200x\u2200c (Billionaire(x) \u2227 AffordableRealEstateMarket(c) \u2192 EasierToPurchaseProperty(x, c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] Anyone with substantial wealth has the financial means to afford a property",
+      "formula": "\u2200x (SubstantialWealth(x) \u2192 CanAffordProperty(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] Relatively low mortgage interest rates keep a billionaire's monthly mortgage payments affordable",
+      "formula": "\u2200x\u2200c (Billionaire(x) \u2227 LowMortgageRates(c) \u2192 AffordableMonthlyMortgagePayments(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P6] If a billionaire has a low cost of living, an affordable real estate market, and competitive mortgage options in a country, owning property there could be viable",
+      "formula": "\u2200x\u2200c (Billionaire(x) \u2227 LowCostOfLiving(c) \u2227 AffordableRealEstateMarket(c) \u2227 CanSecureCompetitiveMortgage(x) \u2192 CouldOwnPropertyViably(x, c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P7] If owning a property in Cambodia could be viable for the billionaire, the answer is yes",
+      "formula": "\u2200x (CouldOwnPropertyViably(x, cambodia) \u2192 Answer(choice_yes))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The question asks whether Cambodia is too expensive to own, and \"viable to own property\" is a different matter, so \"could be viable\" does not map directly to the answer \"yes\". Under the question's polarity, the answer would be \"no\".",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] It is easier for the billionaire to purchase properties in Cambodia, from FACT-6, FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "EasierToPurchaseProperty(the_billionaire, cambodia)",
+      "premises": [
+        "FACT-6",
+        "FACT-2",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] The billionaire has the financial means to afford a property, from FACT-3 and RULE-2 by Modus Ponens",
+      "formula": "CanAffordProperty(the_billionaire)",
+      "premises": [
+        "FACT-3",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] The billionaire's monthly mortgage payments would be affordable, from FACT-6, FACT-5 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "AffordableMonthlyMortgagePayments(the_billionaire)",
+      "premises": [
+        "FACT-6",
+        "FACT-5",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P6] Owning a property in Cambodia could be a viable option for the billionaire, from FACT-6, FACT-1, FACT-2, FACT-4 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "CouldOwnPropertyViably(the_billionaire, cambodia)",
+      "premises": [
+        "FACT-6",
+        "FACT-1",
+        "FACT-2",
+        "FACT-4",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P7] The answer is yes, from INF-4 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_yes)",
+      "premises": [
+        "INF-4",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-5",
+  "errors": [
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "Cambodian mortgage rates are not especially low; they are relatively high compared with Western countries."
+    },
+    {
+      "node": "RULE-5",
+      "stage": "verify",
+      "message": "The question asks whether Cambodia is too expensive to own, and \"viable to own property\" is a different matter, so \"could be viable\" does not map directly to the answer \"yes\". Under the question's polarity, the answer would be \"no\"."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

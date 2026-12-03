@@ -1,0 +1,29 @@
+## VOCABULARY
+Predicates:
+IsJewishReligiousLeader(x) — x is a Jewish religious leader
+IsHistoricalFigureKilledAsMartyr(x) — x is a historical figure who was killed as a martyr
+JudaismHasConceptOfWorshippingKilledIndividuals(x) — Judaism has the concept of worshipping x, an individual who was killed
+QueenOfMadagascar(x) — x was a queen of Madagascar
+DeathRelatedToJewishBeliefsOrPractices(x) — x's death was related to Jewish beliefs or practices
+FocusesOnWorshipOfGod(x) — x focuses on the worship of God
+WorshipsIndividualsWhoWereKilled(x) — x involves worshiping individuals who were killed
+WorshipOfMartyrsCompatibleWithBeliefs(x) — worship of martyrs is compatible with the beliefs of x
+Constants:
+rabbi, ranavalona_i, judaism, yes, no
+
+## FACTS
+FACT-1: [P1] A rabbi is a Jewish religious leader :: IsJewishReligiousLeader(rabbi)
+FACT-2: [P1] Ranavalona I refers to a historical figure who was killed as a martyr :: IsHistoricalFigureKilledAsMartyr(ranavalona_i)
+FACT-3: [P2] Judaism does not have the concept of worshipping individuals who were killed, especially not as martyrs :: ¬JudaismHasConceptOfWorshippingKilledIndividuals(judaism)
+FACT-4: [P3] Ranavalona I was a queen of Madagascar :: QueenOfMadagascar(ranavalona_i)
+FACT-5: [P3] Ranavalona I's death was not related to Jewish beliefs or practices :: ¬DeathRelatedToJewishBeliefsOrPractices(ranavalona_i)
+FACT-6: [P4] Judaism does not involve worshiping individuals who were killed :: ¬WorshipsIndividualsWhoWereKilled(judaism)
+FACT-7: [P4] Judaism focuses on the worship of God :: FocusesOnWorshipOfGod(judaism)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P4] If a religion does not involve worshiping individuals who were killed, then worship of martyrs is not compatible with its beliefs :: ∀x (¬WorshipsIndividualsWhoWereKilled(x) → ¬WorshipOfMartyrsCompatibleWithBeliefs(x))
+
+## INFERENCES
+INF-1: [P4] Worship of martyrs is not compatible with Jewish beliefs, from FACT-6 and RULE-1 by Universal Instantiation and Modus Ponens :: ¬WorshipOfMartyrsCompatibleWithBeliefs(judaism)

@@ -1,0 +1,168 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks whether olive oil can kill rabies",
+      "formula": "AsksWhetherCanKill(olive_oil, rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Rabies is a viral disease that affects the nervous system of mammals, including humans",
+      "formula": "ViralDiseaseOfMammalNervousSystem(rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] Rabies is usually spread through the bites of infected mammals, primarily through saliva",
+      "formula": "SpreadThroughBitesOfInfectedMammals(rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Olive oil is a dietary supplement",
+      "formula": "DietarySupplement(olive_oil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] Olive oil is primarily composed of monounsaturated fats and antioxidants",
+      "formula": "PrimarilyMonounsaturatedFatsAndAntioxidants(olive_oil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] Olive oil's ability to kill or treat rabies is not established",
+      "formula": "AbilityToKillOrTreatNotEstablished(olive_oil, rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] The rabies virus is a lyssavirus",
+      "formula": "IsLyssavirus(rabies_virus)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] The rabies virus requires a living host to replicate and cause infection",
+      "formula": "RequiresLivingHostToReplicate(rabies_virus)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Olive oil does not contain living cells or organisms",
+      "formula": "\u00acContainsLivingCells(olive_oil)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] There is no scientific evidence that olive oil can kill rabies",
+      "formula": "NoScientificEvidenceCanKill(olive_oil, rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] WHO and other reputable health organizations have not found any evidence that olive oil can prevent or treat rabies",
+      "formula": "NoEvidenceFromWHOToPreventOrTreat(olive_oil, rabies)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] The rabies virus cannot be killed by any substance that does not contain living cells or organisms",
+      "formula": "\u2200x (\u00acContainsLivingCells(x) \u2192 CannotBeKilledBy(rabies_virus, x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Viruses can be killed by many non-living substances such as soap, alcohol, bleach, and heat. Whether a substance contains living cells is irrelevant.",
+      "error": true
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] Based on the lack of scientific evidence and the characteristics of the rabies virus (it cannot be killed by the substance), it is not possible for the substance to kill rabies",
+      "formula": "\u2200x (NoScientificEvidenceCanKill(x, rabies) \u2227 CannotBeKilledBy(rabies_virus, x) \u2192 NotPossibleToKill(x, rabies))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P6] If it is not possible for olive oil to kill rabies, the answer to the question is No",
+      "formula": "\u2200x\u2200y (AsksWhetherCanKill(x, y) \u2227 NotPossibleToKill(x, y) \u2192 Answer(no))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] The rabies virus cannot be killed by olive oil, from FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "CannotBeKilledBy(rabies_virus, olive_oil)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P5] It is not possible for olive oil to kill rabies, from FACT-10, INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "NotPossibleToKill(olive_oil, rabies)",
+      "premises": [
+        "FACT-10",
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P6] The answer is No, from FACT-1, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(no)",
+      "premises": [
+        "FACT-1",
+        "INF-2",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "RULE-1",
+      "stage": "verify",
+      "message": "Viruses can be killed by many non-living substances such as soap, alcohol, bleach, and heat. Whether a substance contains living cells is irrelevant."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

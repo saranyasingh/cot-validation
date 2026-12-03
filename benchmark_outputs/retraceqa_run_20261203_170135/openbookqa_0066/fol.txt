@@ -1,0 +1,34 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, m) — choice c is the material m
+NaturalMaterialThatCanDecompose(x) — x is a natural material that can decompose over time, especially when exposed to moisture, insects, and fungi
+CanBreakDownNaturally(x) — x can break down naturally
+NonBiodegradable(x) — x is a non-biodegradable material
+DoesNotBreakDownEasilyInNaturalConditions(x) — x does not break down easily in natural conditions
+LargeRockBreakingDownOverMillionsOfYears(x) — x is a large rock that can break down over millions of years due to weathering, erosion, and other natural processes
+NotConsideredToBreakDownInSameSenseAsOrganicMaterialsOrLargeRocks(x) — x is not considered a material that breaks down in the same sense as organic materials or large rocks
+OnlyMaterialWithNaturalBreakdownProcess(x) — x is the only material among the choices that has a natural breakdown process
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, wood, glass, boulders, sand
+
+## FACTS
+FACT-1: [P1] Choice A is wood :: ChoiceText(choice_a, wood)
+FACT-2: [P2] Choice B is glass :: ChoiceText(choice_b, glass)
+FACT-3: [P3] Choice C is boulders :: ChoiceText(choice_c, boulders)
+FACT-4: [P4] Choice D is sand :: ChoiceText(choice_d, sand)
+FACT-5: [P1] Wood is a natural material that can decompose over time, especially when exposed to moisture, insects, and fungi :: NaturalMaterialThatCanDecompose(wood)
+FACT-6: [P1] Wood can break down naturally :: CanBreakDownNaturally(wood)
+FACT-7: [P2] Glass is a non-biodegradable material :: NonBiodegradable(glass)
+FACT-8: [P2] Glass does not break down easily in natural conditions :: DoesNotBreakDownEasilyInNaturalConditions(glass)
+FACT-9: [P3] Boulders are large rocks that can break down over millions of years due to weathering, erosion, and other natural processes :: LargeRockBreakingDownOverMillionsOfYears(boulders)
+FACT-10: [P4] Sand is not considered a material that breaks down in the same sense as organic materials or large rocks :: NotConsideredToBreakDownInSameSenseAsOrganicMaterialsOrLargeRocks(sand)
+FACT-11: [P5] Wood is the only material among the choices that has a natural breakdown process :: OnlyMaterialWithNaturalBreakdownProcess(wood)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If a material is the only one among the choices with a natural breakdown process, then the choice that is that material is the correct answer :: ∀c∀m (ChoiceText(c, m) ∧ OnlyMaterialWithNaturalBreakdownProcess(m) → Answer(c))
+
+## INFERENCES
+INF-1: [P5] Choice A is the correct answer, from FACT-1, FACT-11 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_a)

@@ -1,0 +1,25 @@
+## VOCABULARY
+Predicates:
+CookedByImmersionInHotEnoughWater(x) — x is cooked by immersing it in water hot enough to cook it
+SufficientToCookPasta(x) — x (a kind of water) is sufficient to cook pasta
+HighTemperatureNeededToSoften(x) — the water used for x must reach a high temperature to soften x
+ShowsActiveBubblingCausedByHeat(x) — x shows active bubbling caused by heat
+OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(x) — x is the only option that describes water bubbling from applied warmth
+Answer(x) — x is the correct choice
+Constants:
+pasta, warm_water, boiling_water, choice_c
+
+## FACTS
+FACT-1: [P0] Pasta is cooked by immersing it in water that is hot enough to cook it :: CookedByImmersionInHotEnoughWater(pasta)
+FACT-2: [P1] Warm water is not sufficient to cook pasta :: ¬SufficientToCookPasta(warm_water)
+FACT-3: [P1] The water must reach a high temperature to soften the pasta :: HighTemperatureNeededToSoften(pasta)
+FACT-4: [P2] Boiling water shows active bubbling caused by heat :: ShowsActiveBubblingCausedByHeat(boiling_water)
+FACT-5: [P3] Among the options, only C describes water bubbling from applied warmth :: OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(choice_c)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] The only option that describes water bubbling from applied warmth is the correct choice :: ∀x (OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P3] Choice C is the answer, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

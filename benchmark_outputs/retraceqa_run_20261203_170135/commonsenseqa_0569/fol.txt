@@ -1,0 +1,46 @@
+## VOCABULARY
+Predicates:
+QuestionAsksAboutBoysActivityOnIceInWinter(q) — the question asks about young boys and their activities on the ice in the winter
+SeasonalAndAgeSpecificActivity(q) — the question suggests a seasonal and age-specific activity
+IsSkiing(c) — choice c is skiing
+IsPlayHockey(c) — choice c is playing hockey
+IsSummer(c) — choice c is summer
+IsKnitting(c) — choice c is knitting
+IsWarm(c) — choice c is warm
+WinterSportTypicallyOnSnowSlopesNotNecessarilyIce(c) — choice c is a winter sport typically done on snow-covered slopes, not necessarily on ice
+CommonWinterActivityOnIce(c) — choice c is a common winter activity that takes place on ice
+SeasonNotActivity(c) — choice c is a season, not an activity
+HobbyAnySeasonNotTypicallyAssociatedWithIceOrWinter(c) — choice c is a hobby that can be done in any season but is not typically associated with ice or winter
+AdjectiveDescribingTemperatureNotActivity(c) — choice c is an adjective describing a temperature, not an activity
+Eliminated(c) — choice c is eliminated
+MostLikelyAndRelevantActivity(c) — choice c is the most likely and relevant activity given the context of young boys and ice in the winter
+Answer(c) — c is the correct choice
+Constants:
+question, choice_a, choice_b, choice_c, choice_d, choice_e
+
+## FACTS
+FACT-1: [P1] The question asks about young boys and their activities on the ice in the winter :: QuestionAsksAboutBoysActivityOnIceInWinter(question)
+FACT-2: [P1] This suggests a seasonal and age-specific activity :: SeasonalAndAgeSpecificActivity(question)
+FACT-3: [P3] Choice A is skiing :: IsSkiing(choice_a)
+FACT-4: [P3] Skiing is a winter sport, but typically done on snow-covered slopes, not necessarily on ice :: WinterSportTypicallyOnSnowSlopesNotNecessarilyIce(choice_a)
+FACT-5: [P4] Choice B is playing hockey :: IsPlayHockey(choice_b)
+FACT-6: [P4] Playing hockey is a common winter activity that takes place on ice :: CommonWinterActivityOnIce(choice_b)
+FACT-7: [P5] Choice C is summer :: IsSummer(choice_c)
+FACT-8: [P5] Summer is a season, not an activity :: SeasonNotActivity(choice_c)
+FACT-9: [P6] Choice D is knitting :: IsKnitting(choice_d)
+FACT-10: [P6] Knitting is a hobby that can be done in any season, but is not typically associated with ice or winter :: HobbyAnySeasonNotTypicallyAssociatedWithIceOrWinter(choice_d)
+FACT-11: [P7] Choice E is warm :: IsWarm(choice_e)
+FACT-12: [P7] Warm is an adjective describing a temperature, not an activity :: AdjectiveDescribingTemperatureNotActivity(choice_e)
+FACT-13: [P8] Playing hockey is the most likely and relevant activity given the context :: MostLikelyAndRelevantActivity(choice_b)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] Anything that is a season, not an activity, can be eliminated :: ∀x (SeasonNotActivity(x) → Eliminated(x))
+RULE-2: [P7] Anything that is an adjective describing a temperature, not an activity, is eliminated (the reasoning implicitly treats this as grounds for elimination) :: ∀x (AdjectiveDescribingTemperatureNotActivity(x) → Eliminated(x))
+RULE-3: [P8] The most likely and relevant activity given the context is the answer :: ∀x (MostLikelyAndRelevantActivity(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P5] Summer is eliminated, from FACT-8 and RULE-1 by Modus Ponens :: Eliminated(choice_c)
+INF-2: [P7] Warm is eliminated, from FACT-12 and RULE-2 by Modus Ponens :: Eliminated(choice_e)
+INF-3: [P9] The answer is B, play hockey, from FACT-13 and RULE-3 by Modus Ponens :: Answer(choice_b)

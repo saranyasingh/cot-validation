@@ -1,0 +1,216 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] Choice A is a bowling alley",
+      "formula": "ChoiceText(choice_a, bowling_alley)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Choice B is a football stadium",
+      "formula": "ChoiceText(choice_b, football_stadium)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is a soccer field",
+      "formula": "ChoiceText(choice_c, soccer_field)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P5] Choice D is a sporting event",
+      "formula": "ChoiceText(choice_d, sporting_event)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P6] Choice E is a sporting goods store",
+      "formula": "ChoiceText(choice_e, sporting_goods_store)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] A bowling alley is primarily used for bowling, a specific type of ball-throwing game",
+      "formula": "PrimarilyUsedForBowling(bowling_alley)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P2] A bowling alley is not the typical location for throwing a ball at pins",
+      "formula": "\u00acTypicalLocationForThrowingBallAtPins(bowling_alley)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "A bowling alley is the typical place to throw a ball at pins.",
+      "error": true
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P3] A football stadium is where football games are played",
+      "formula": "FootballGamesPlayedHere(football_stadium)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] A football stadium is not where one would typically throw a ball at pins",
+      "formula": "NotTypicallyWhereYouThrowBallAtPins(football_stadium)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] A soccer field is where soccer is played",
+      "formula": "SoccerPlayedHere(soccer_field)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] The context of the question doesn't specifically suggest that the pins are soccer fields",
+      "formula": "ContextDoesNotSpecificallySuggestPinsAre(soccer_field)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P5] A sporting event is too broad and doesn't specifically imply the context of throwing a ball at pins",
+      "formula": "TooBroadNotSpecificallyImplyThrowingBallAtPins(sporting_event)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P6] A sporting goods store is a place where sports equipment is sold",
+      "formula": "SportsEquipmentSoldHere(sporting_goods_store)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P6] A sporting goods store is not where you would typically throw a ball at pins",
+      "formula": "NotTypicallyWhereYouThrowBallAtPins(sporting_goods_store)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Anything that is not where one would typically throw a ball at pins is eliminated",
+      "formula": "\u2200x (NotTypicallyWhereYouThrowBallAtPins(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P4] Anything where the context does not specifically suggest the pins are that thing is eliminated",
+      "formula": "\u2200x (ContextDoesNotSpecificallySuggestPinsAre(x) \u2192 Eliminated(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "The condition is odd and does not hold as a general principle; whether the pins are a soccer field is not a sensible criterion for elimination.",
+      "error": true
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] Anything too broad that does not specifically imply throwing a ball at pins is eliminated",
+      "formula": "\u2200x (TooBroadNotSpecificallyImplyThrowingBallAtPins(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P7] The most likely location is the answer choice with that content",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostLikelyLocationForThrowingBallAtPins(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] A football stadium is eliminated, from FACT-9 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(football_stadium)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] A soccer field is eliminated, from FACT-11 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(soccer_field)",
+      "premises": [
+        "FACT-11",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] A sporting event is eliminated, from FACT-12 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(sporting_event)",
+      "premises": [
+        "FACT-12",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P6] A sporting goods store is eliminated, from FACT-14 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(sporting_goods_store)",
+      "premises": [
+        "FACT-14",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-4",
+  "errors": [
+    {
+      "node": "FACT-7",
+      "stage": "verify",
+      "message": "A bowling alley is the typical place to throw a ball at pins."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "The condition is odd and does not hold as a general principle; whether the pins are a soccer field is not a sensible criterion for elimination."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

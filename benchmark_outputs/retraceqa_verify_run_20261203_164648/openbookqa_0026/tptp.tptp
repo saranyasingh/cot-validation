@@ -1,0 +1,17 @@
+% --- FACTS ---
+fof(fact_1, axiom, compacts_and_drains_poorly(sticky_clay_soil)).
+fof(fact_2, axiom, hard_for_roots_to_access_air_and_penetrate(sticky_clay_soil)).
+fof(fact_3, axiom, improves_aeration_drainage_nutrient_mixing(worm_soil)).
+fof(fact_4, axiom, dry_and_hard(arid_soil)).
+fof(fact_5, axiom, poor_for_root_penetration_and_growth(arid_soil)).
+fof(fact_6, axiom, choice_text(choice_b, worm_soil)).
+fof(fact_7, axiom, most_favorable_for_root_growth(worm_soil)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [C,X] : ((choice_text(C, X) & most_favorable_for_root_growth(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_6, fact_7, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, answer(choice_b)).

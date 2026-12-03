@@ -1,0 +1,252 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question is about a new species of predator joining a community",
+      "formula": "NewPredatorJoinsCommunity(new_predator)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] The predator species is likely to interact with the existing species in the community",
+      "formula": "InteractsWithExistingSpecies(new_predator)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] The new species is a predator",
+      "formula": "Predator(new_predator)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Predators are known to increase the population of their prey",
+      "formula": "IncreasesPreyPopulation(new_predator)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Predators typically decrease prey populations; they do not increase them.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P5] Option A says predators become herbivores",
+      "formula": "ChoiceBecomesHerbivore(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P5] Predators do not become herbivores; they are predators",
+      "formula": "\u00acBecomesHerbivore(new_predator)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P6] Option C says the prey population decreases",
+      "formula": "ChoiceDecreasesPrey(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P6] Predators typically increase the population of their prey, not decrease it",
+      "formula": "\u00acDecreasesPrey(new_predator)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Predators typically decrease prey populations, not increase them.",
+      "error": true
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P7] Option D says the old species dies out",
+      "formula": "ChoiceOldSpeciesDiesOut(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P7] The new species will still exist and interact with the old species",
+      "formula": "InteractsWithExistingSpecies(new_predator)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P8] Option B says the new predator species experiences an increase in population",
+      "formula": "ChoiceTextPredatorPopulationIncrease(choice_b)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Option B says the prey experience an increase in population, not the new predator.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] Predators feed on other living organisms",
+      "formula": "\u2200x (Predator(x) \u2192 FeedsOnOtherOrganisms(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P2] Predators that feed on other organisms have a direct impact on prey species",
+      "formula": "\u2200x (FeedsOnOtherOrganisms(x) \u2192 HasDirectImpactOnPrey(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P3] Those known to increase the prey population likely lead to an increase in the prey population",
+      "formula": "\u2200x (IncreasesPreyPopulation(x) \u2192 LeadsToPreyIncrease(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Predation typically reduces prey populations; it does not increase them.",
+      "error": true
+    },
+    "RULE-4": {
+      "type": "rule",
+      "gloss": "[P5] An option saying predators become herbivores is incorrect when predators do not become herbivores",
+      "formula": "\u2200c\u2200x (ChoiceBecomesHerbivore(c) \u2227 \u00acBecomesHerbivore(x) \u2192 Incorrect(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-5": {
+      "type": "rule",
+      "gloss": "[P6] An option saying prey decrease is incorrect when predators do not decrease prey",
+      "formula": "\u2200c\u2200x (ChoiceDecreasesPrey(c) \u2227 \u00acDecreasesPrey(x) \u2192 Incorrect(c))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "Predators typically do decrease prey populations, so this reverses the real relationship.",
+      "error": true
+    },
+    "RULE-6": {
+      "type": "rule",
+      "gloss": "[P7] An option saying the old species dies out is incorrect when the new species still interacts with existing species",
+      "formula": "\u2200c\u2200x (ChoiceOldSpeciesDiesOut(c) \u2227 InteractsWithExistingSpecies(x) \u2192 Incorrect(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P2] The new predator feeds on other living organisms, from FACT-3 and RULE-1 by Modus Ponens",
+      "formula": "FeedsOnOtherOrganisms(new_predator)",
+      "premises": [
+        "FACT-3",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] The new predator has a direct impact on prey, from INF-1 and RULE-2 by Modus Ponens",
+      "formula": "HasDirectImpactOnPrey(new_predator)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] The new predator would likely lead to an increase in the prey population, from FACT-4 and RULE-3 by Modus Ponens",
+      "formula": "LeadsToPreyIncrease(new_predator)",
+      "premises": [
+        "FACT-4",
+        "RULE-3"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P5] Option A is incorrect, from FACT-5, FACT-6 and RULE-4 by Universal Instantiation and Modus Ponens",
+      "formula": "Incorrect(choice_a)",
+      "premises": [
+        "FACT-5",
+        "FACT-6",
+        "RULE-4"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P6] Option C is incorrect, from FACT-7, FACT-8 and RULE-5 by Universal Instantiation and Modus Ponens",
+      "formula": "Incorrect(choice_c)",
+      "premises": [
+        "FACT-7",
+        "FACT-8",
+        "RULE-5"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P7] Option D is incorrect, from FACT-9, FACT-10 and RULE-6 by Universal Instantiation and Modus Ponens",
+      "formula": "Incorrect(choice_d)",
+      "premises": [
+        "FACT-9",
+        "FACT-10",
+        "RULE-6"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-6",
+  "errors": [
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "Predators typically decrease prey populations; they do not increase them."
+    },
+    {
+      "node": "FACT-8",
+      "stage": "verify",
+      "message": "Predators typically decrease prey populations, not increase them."
+    },
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "Option B says the prey experience an increase in population, not the new predator."
+    },
+    {
+      "node": "RULE-3",
+      "stage": "verify",
+      "message": "Predation typically reduces prey populations; it does not increase them."
+    },
+    {
+      "node": "RULE-5",
+      "stage": "verify",
+      "message": "Predators typically do decrease prey populations, so this reverses the real relationship."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

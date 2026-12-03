@@ -1,0 +1,89 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Jon Brower Minnoch became the heaviest person ever recorded to have lived",
+      "formula": "HeaviestPersonEverRecorded(jon_brower_minnoch)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] He weighed 1,400 pounds",
+      "formula": "WeighedPounds(jon_brower_minnoch, 1400)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "his peak recorded weight was about 1,400 lb (635 kg), but this is a rounding quirk; roughly acceptable, though the figure is usually given as 1,400 lb (635 kg), so this is fine.",
+      "error": true
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] He weighed 635 kg",
+      "formula": "WeighedKg(jon_brower_minnoch, 635)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P1] He was 5 feet tall",
+      "formula": "HeightFeet(jon_brower_minnoch, 5)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] He was 8 additional inches tall",
+      "formula": "HeightInches(jon_brower_minnoch, 8)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P1] His condition was due to a rare form of obesity",
+      "formula": "ConditionDueToRareObesity(jon_brower_minnoch)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P1] His condition was not due to anorexia nervosa",
+      "formula": "\u00acConditionDueToAnorexiaNervosa(jon_brower_minnoch)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P2] People with anorexia nervosa typically have a significantly lower body weight than what is considered healthy for their height and age",
+      "formula": "\u2200x (HasAnorexiaNervosa(x) \u2192 CharacterizedByLowBodyWeight(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] His situation was not related to an eating disorder, i.e. he did not have anorexia nervosa, from FACT-7",
+      "formula": "\u00acHadAnorexiaNervosa(jon_brower_minnoch)",
+      "premises": [],
+      "inference_rule": null,
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-2",
+      "stage": "verify",
+      "message": "his peak recorded weight was about 1,400 lb (635 kg), but this is a rounding quirk; roughly acceptable, though the figure is usually given as 1,400 lb (635 kg), so this is fine."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

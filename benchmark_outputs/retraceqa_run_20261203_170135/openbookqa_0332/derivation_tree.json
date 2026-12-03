@@ -1,0 +1,145 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Choice A is \"media is mainly in English\"",
+      "formula": "ChoiceText(choice_a, media_in_english)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Choice B is \"school is in English\"",
+      "formula": "ChoiceText(choice_b, school_in_english)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice C is \"she was genetically predisposed\"",
+      "formula": "ChoiceText(choice_c, genetic_predisposition)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Choice D is \"she watched her parents speak\"",
+      "formula": "ChoiceText(choice_d, watched_parents_speak)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] Media being mainly in English is not the primary reason for someone speaking English as their first language",
+      "formula": "NotPrimaryReasonForFirstLanguage(media_in_english)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] School being in English is a strong possibility",
+      "formula": "StrongPossibility(school_in_english)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Genetic predisposition is not the primary reason for someone speaking English as their first language",
+      "formula": "NotPrimaryReasonForFirstLanguage(genetic_predisposition)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] Watching her parents speak is a strong possibility",
+      "formula": "StrongPossibility(watched_parents_speak)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P5] School being in English is the most likely reason for a person speaking English as their first language",
+      "formula": "MostLikelyReason(school_in_english)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "A first language is acquired in early childhood, mainly by observing and hearing parents and family, before school begins. Choice D is the most likely reason, not school.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] Anything that is not the primary reason for someone speaking English as their first language is eliminated (choice level)",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 NotPrimaryReasonForFirstLanguage(x) \u2192 Eliminated(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] The choice whose content is the most likely reason is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostLikelyReason(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] Choice A is eliminated, from FACT-1, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-1",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Choice C is eliminated, from FACT-3, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Eliminated(choice_c)",
+      "premises": [
+        "FACT-3",
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P5] Choice B is the answer, from FACT-2, FACT-9 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-2",
+        "FACT-9",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [
+    {
+      "node": "FACT-9",
+      "stage": "verify",
+      "message": "A first language is acquired in early childhood, mainly by observing and hearing parents and family, before school begins. Choice D is the most likely reason, not school."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

@@ -1,0 +1,41 @@
+% --- FACTS ---
+fof(fact_1, axiom, choice_text(choice_a, living_room)).
+fof(fact_2, axiom, choice_text(choice_b, parlor)).
+fof(fact_3, axiom, choice_text(choice_c, music_hall)).
+fof(fact_4, axiom, choice_text(choice_d, music_room)).
+fof(fact_5, axiom, choice_text(choice_e, museum)).
+fof(fact_6, axiom, might_not_be_convenient_or_suitable_for_teacher_to_keep_instrument(living_room)).
+fof(fact_7, axiom, might_not_be_ideal_for_teacher_to_keep_clavichord(parlor)).
+fof(fact_8, axiom, not_typical_place_for_teacher_to_store_personal_instrument(music_hall)).
+fof(fact_9, axiom, most_suitable_place_for_teacher_to_keep_clavichord(music_room)).
+fof(fact_10, axiom, teacher_would_not_usually_keep_personal_instrument_in(museum)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (might_not_be_convenient_or_suitable_for_teacher_to_keep_instrument(X) => not_most_suitable_place(X))).
+fof(rule_2, axiom, ! [X] : (might_not_be_ideal_for_teacher_to_keep_clavichord(X) => not_most_suitable_place(X))).
+fof(rule_3, axiom, ! [X] : (not_typical_place_for_teacher_to_store_personal_instrument(X) => not_most_suitable_place(X))).
+fof(rule_4, axiom, ! [X] : (teacher_would_not_usually_keep_personal_instrument_in(X) => not_most_suitable_place(X))).
+fof(rule_5, axiom, ! [C,X] : ((choice_text(C, X) & not_most_suitable_place(X)) => eliminated(C))).
+fof(rule_6, axiom, ! [C,X] : ((choice_text(C, X) & most_suitable_place_for_teacher_to_keep_clavichord(X)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_6, rule_1 by Modus Ponens
+fof(inf_1, axiom, not_most_suitable_place(living_room)).
+% From fact_1, inf_1, rule_5 by Modus Ponens
+fof(inf_2, axiom, eliminated(choice_a)).
+% From fact_7, rule_2 by Modus Ponens
+fof(inf_3, axiom, not_most_suitable_place(parlor)).
+% From fact_2, inf_3, rule_5 by Modus Ponens
+fof(inf_4, axiom, eliminated(choice_b)).
+% From fact_8, rule_3 by Modus Ponens
+fof(inf_5, axiom, not_most_suitable_place(music_hall)).
+% From fact_3, inf_5, rule_5 by Modus Ponens
+fof(inf_6, axiom, eliminated(choice_c)).
+% From fact_10, rule_4 by Modus Ponens
+fof(inf_7, axiom, not_most_suitable_place(museum)).
+% From fact_5, inf_7, rule_5 by Modus Ponens
+fof(inf_8, axiom, eliminated(choice_e)).
+% From fact_4, fact_9, rule_6 by Modus Ponens
+fof(inf_9, axiom, answer(choice_d)).

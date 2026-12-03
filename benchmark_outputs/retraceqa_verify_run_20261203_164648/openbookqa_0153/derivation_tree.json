@@ -1,0 +1,68 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] Pasta is cooked by immersing it in water that is hot enough to cook it",
+      "formula": "CookedByImmersionInHotEnoughWater(pasta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Warm water is not sufficient to cook pasta",
+      "formula": "\u00acSufficientToCookPasta(warm_water)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] The water must reach a high temperature to soften the pasta",
+      "formula": "HighTemperatureNeededToSoften(pasta)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Boiling water shows active bubbling caused by heat",
+      "formula": "ShowsActiveBubblingCausedByHeat(boiling_water)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Among the options, only C describes water bubbling from applied warmth",
+      "formula": "OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] The only option that describes water bubbling from applied warmth is the correct choice",
+      "formula": "\u2200x (OnlyChoiceDescribingWaterBubblingFromAppliedWarmth(x) \u2192 Answer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice C is the answer, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_c)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [],
+  "error_stages": []
+}

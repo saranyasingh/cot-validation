@@ -1,0 +1,125 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] Choice A is wood",
+      "formula": "ChoiceText(choice_a, wood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P2] Choice B is glass",
+      "formula": "ChoiceText(choice_b, glass)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Choice C is boulders",
+      "formula": "ChoiceText(choice_c, boulders)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P4] Choice D is sand",
+      "formula": "ChoiceText(choice_d, sand)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P1] Wood is a natural material that can decompose over time, especially when exposed to moisture, insects, and fungi",
+      "formula": "NaturalMaterialThatCanDecompose(wood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P1] Wood can break down naturally",
+      "formula": "CanBreakDownNaturally(wood)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P2] Glass is a non-biodegradable material",
+      "formula": "NonBiodegradable(glass)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P2] Glass does not break down easily in natural conditions",
+      "formula": "DoesNotBreakDownEasilyInNaturalConditions(glass)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P3] Boulders are large rocks that can break down over millions of years due to weathering, erosion, and other natural processes",
+      "formula": "LargeRockBreakingDownOverMillionsOfYears(boulders)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] Sand is not considered a material that breaks down in the same sense as organic materials or large rocks",
+      "formula": "NotConsideredToBreakDownInSameSenseAsOrganicMaterialsOrLargeRocks(sand)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P5] Wood is the only material among the choices that has a natural breakdown process",
+      "formula": "OnlyMaterialWithNaturalBreakdownProcess(wood)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "Boulders also break down naturally through weathering and erosion (FACT-9 says so), and sand is the product of that breakdown. Wood is not the only choice with a natural breakdown process.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P5] If a material is the only one among the choices with a natural breakdown process, then the choice that is that material is the correct answer",
+      "formula": "\u2200c\u2200m (ChoiceText(c, m) \u2227 OnlyMaterialWithNaturalBreakdownProcess(m) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P5] Choice A is the correct answer, from FACT-1, FACT-11 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_a)",
+      "premises": [
+        "FACT-1",
+        "FACT-11",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-11",
+      "stage": "verify",
+      "message": "Boulders also break down naturally through weathering and erosion (FACT-9 says so), and sand is the product of that breakdown. Wood is not the only choice with a natural breakdown process."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

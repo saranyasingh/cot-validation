@@ -1,0 +1,19 @@
+% --- FACTS ---
+fof(fact_1, axiom, already_on(tv)).
+fof(fact_2, axiom, needs_to_see_screen(tv)).
+fof(fact_3, axiom, choice_text(choice_b, open_eyes)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (already_on(X) => (~needs_turning_on(X) & ~needs_plugging_in(X)))).
+fof(rule_2, axiom, ! [X] : (needs_to_see_screen(X) => needs_opening_eyes(X))).
+fof(rule_3, axiom, ! [C] : ((choice_text(C, open_eyes) & needs_opening_eyes(tv)) => answer(C))).
+
+% --- INFERENCES ---
+% From fact_1, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, (~needs_turning_on(tv) & ~needs_plugging_in(tv))).
+% From fact_2, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, needs_opening_eyes(tv)).
+% From fact_3, inf_2, rule_3 by Universal Instantiation and Modus Ponens
+fof(inf_3, axiom, answer(choice_b)).

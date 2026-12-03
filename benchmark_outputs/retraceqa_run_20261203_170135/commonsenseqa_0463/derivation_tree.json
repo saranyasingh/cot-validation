@@ -1,0 +1,230 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks about the facilities the person liked to use before lifting weights",
+      "formula": "QuestionAsksFacilitiesUsedBeforeLiftingWeights()",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] This suggests the person is looking for a place where they can exercise or work out",
+      "formula": "SuggestsLookingForExercisePlace()",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] The options are all places that typically have facilities for physical activity",
+      "formula": "HasFacilitiesForPhysicalActivity(swimming_pool) \u2227 HasFacilitiesForPhysicalActivity(rich_persons_house) \u2227 HasFacilitiesForPhysicalActivity(country_club) \u2227 HasFacilitiesForPhysicalActivity(park) \u2227 HasFacilitiesForPhysicalActivity(fitness_center)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] The options are not necessarily associated with weightlifting",
+      "formula": "NotNecessarilyAssociatedWithWeightlifting(swimming_pool) \u2227 NotNecessarilyAssociatedWithWeightlifting(rich_persons_house) \u2227 NotNecessarilyAssociatedWithWeightlifting(country_club) \u2227 NotNecessarilyAssociatedWithWeightlifting(park) \u2227 NotNecessarilyAssociatedWithWeightlifting(fitness_center)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] The most likely place associated with weightlifting is a gym or fitness center",
+      "formula": "MostLikelyAssociatedWithWeightlifting(fitness_center)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P4] A swimming pool is not typically associated with weightlifting or exercise",
+      "formula": "NotTypicallyAssociatedWithWeightliftingOrExercise(swimming_pool)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P4] A rich person's house is not typically associated with weightlifting or exercise",
+      "formula": "NotTypicallyAssociatedWithWeightliftingOrExercise(rich_persons_house)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] A country club is not typically associated with weightlifting or exercise",
+      "formula": "NotTypicallyAssociatedWithWeightliftingOrExercise(country_club)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "country clubs typically have gyms and squash courts, so they are associated with exercise.",
+      "error": true
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] A park is not typically associated with weightlifting or exercise",
+      "formula": "NotTypicallyAssociatedWithWeightliftingOrExercise(park)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P6] Choice D is fitness center",
+      "formula": "ChoiceText(choice_d, fitness_center)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Choice A is swimming pool",
+      "formula": "ChoiceText(choice_a, swimming_pool)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] Choice B is rich person's house",
+      "formula": "ChoiceText(choice_b, rich_persons_house)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] Choice C is country club",
+      "formula": "ChoiceText(choice_c, country_club)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P4] Choice E is park",
+      "formula": "ChoiceText(choice_e, park)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P4] Anything not typically associated with weightlifting or exercise can be eliminated",
+      "formula": "\u2200x (NotTypicallyAssociatedWithWeightliftingOrExercise(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P5] The most likely place associated with weightlifting is the most logical choice",
+      "formula": "\u2200x (MostLikelyAssociatedWithWeightlifting(x) \u2192 MostLogicalChoice(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P5] The most logical choice's choice is the answer",
+      "formula": "\u2200c\u2200x (ChoiceText(c, x) \u2227 MostLogicalChoice(x) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P4] The swimming pool is eliminated, from FACT-6 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(swimming_pool)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P4] The rich person's house is eliminated, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(rich_persons_house)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P4] The country club is eliminated, from FACT-8 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(country_club)",
+      "premises": [
+        "FACT-8",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P4] The park is eliminated, from FACT-9 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(park)",
+      "premises": [
+        "FACT-9",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-5": {
+      "type": "inference",
+      "gloss": "[P5] The fitness center is the most logical choice, from FACT-5 and RULE-2 by Modus Ponens",
+      "formula": "MostLogicalChoice(fitness_center)",
+      "premises": [
+        "FACT-5",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-6": {
+      "type": "inference",
+      "gloss": "[P6] The answer is choice D, from FACT-10, INF-5 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "FACT-10",
+        "INF-5",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-6",
+  "errors": [
+    {
+      "node": "FACT-8",
+      "stage": "verify",
+      "message": "country clubs typically have gyms and squash courts, so they are associated with exercise."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

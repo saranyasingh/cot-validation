@@ -1,0 +1,36 @@
+## VOCABULARY
+Predicates:
+Choice(x) — x is an answer choice
+DoesNotDirectlyRelateToSafetyGoggleUse(x) — x does not directly relate to the use of safety goggles
+Eliminated(x) — x is eliminated
+Remaining(x) — x is among the remaining options to analyze
+RefersToStoppingVehicle(x) — x refers to stopping a vehicle
+IsMostRelevantAndAccurateAnswer(x) — x is the most relevant and accurate answer
+ProtectEyesInLab(x) — x is "protect eyes in the lab"
+Answer(x) — x is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, choice_f, choice_g, choice_h
+
+## FACTS
+FACT-1: [P1] Option B does not directly relate to the use of safety goggles :: DoesNotDirectlyRelateToSafetyGoggleUse(choice_b)
+FACT-2: [P1] Option D does not directly relate to the use of safety goggles :: DoesNotDirectlyRelateToSafetyGoggleUse(choice_d)
+FACT-3: [P1] Option F does not directly relate to the use of safety goggles :: DoesNotDirectlyRelateToSafetyGoggleUse(choice_f)
+FACT-4: [P1] Option G does not directly relate to the use of safety goggles :: DoesNotDirectlyRelateToSafetyGoggleUse(choice_g)
+FACT-5: [P1] Option H does not directly relate to the use of safety goggles :: DoesNotDirectlyRelateToSafetyGoggleUse(choice_h)
+FACT-6: [P2] Option A refers to stopping a vehicle :: RefersToStoppingVehicle(choice_a)
+FACT-7: [P3] Option C is "protect eyes in the lab" :: ProtectEyesInLab(choice_c)
+FACT-8: [P3] Option C is the most relevant and accurate answer :: IsMostRelevantAndAccurateAnswer(choice_c)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] Options that do not directly relate to the use of safety goggles are eliminated :: ∀x (DoesNotDirectlyRelateToSafetyGoggleUse(x) → Eliminated(x))
+RULE-2: [P3] The option that is the most relevant and accurate answer is the answer :: ∀x (IsMostRelevantAndAccurateAnswer(x) → Answer(x))
+
+## INFERENCES
+INF-1: [P1] Option B is eliminated, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_b)
+INF-2: [P1] Option D is eliminated, from FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_d)
+INF-3: [P1] Option F is eliminated, from FACT-3 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_f)
+INF-4: [P1] Option G is eliminated, from FACT-4 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_g)
+INF-5: [P1] Option H is eliminated, from FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: Eliminated(choice_h)
+INF-6: [P4] The answer is C, from FACT-8 and RULE-2 by Universal Instantiation and Modus Ponens :: Answer(choice_c)

@@ -1,0 +1,100 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] The problem asks what instrument or unit is used to measure the distance between two locations",
+      "formula": "AsksInstrumentOrUnitForDistance(problem)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] The path distance is a length measurement",
+      "formula": "LengthMeasurement(path_distance)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Choice D (meter stick) is a length-related option",
+      "formula": "IsLengthRelatedOption(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice D is a meter stick",
+      "formula": "IsMeterStick(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P2] A meter stick is a tool used to measure length",
+      "formula": "IsToolForMeasuringLength(meter_stick)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P2] The phrase \"a what\" points to a tool",
+      "formula": "PointsToTool(a_what_phrase)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] A length-related option that is a meter stick, which is a tool for measuring length, and the phrase \"a what\" points to a tool, is the best choice",
+      "formula": "\u2200x (IsLengthRelatedOption(x) \u2227 IsMeterStick(x) \u2227 IsToolForMeasuringLength(meter_stick) \u2227 PointsToTool(a_what_phrase) \u2192 BestChoice(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P3] The best choice is the answer",
+      "formula": "\u2200x (BestChoice(x) \u2192 Answer(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Choice D is the best choice, from FACT-3, FACT-4, FACT-5, FACT-6, and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "BestChoice(choice_d)",
+      "premises": [
+        "FACT-3",
+        "FACT-4",
+        "FACT-5",
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] The answer is choice D, from INF-1 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_d)",
+      "premises": [
+        "INF-1",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-2",
+  "errors": [],
+  "error_stages": []
+}

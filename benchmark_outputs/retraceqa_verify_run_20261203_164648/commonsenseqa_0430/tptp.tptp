@@ -1,0 +1,15 @@
+% --- FACTS ---
+fof(fact_1, axiom, briefcase_through_xray(scene)).
+fof(fact_2, axiom, common_security_check(xray_screening)).
+fof(fact_3, axiom, found_where_people_travel_with_luggage(xray_screening)).
+fof(fact_4, axiom, is_airport(choice_c)).
+fof(fact_5, axiom, fits_scenario(airport)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X] : (is_airport(X) => answer(X))).
+
+% --- INFERENCES ---
+% From fact_4, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, answer(choice_c)).

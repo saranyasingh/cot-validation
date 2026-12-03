@@ -1,0 +1,88 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P2] Antidepressants are a type of medication that can interact with certain foods or substances",
+      "formula": "Antidepressant(antidepressants)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Certain SSRIs are antidepressants",
+      "formula": "CertainSSRI(ssris)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Certain SSRIs have been reported to interact with citrus fruits like lemons or oranges due to their high vitamin C content",
+      "formula": "ReportedToInteractWith(ssris, citrus_fruits)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "SSRIs are not known to interact with citrus because of vitamin C content. The well-known citrus interaction is grapefruit, which affects drug metabolism through CYP enzymes.",
+      "error": true
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P8] Certain SSRIs can interact with high levels of vitamin C in citrus fruits",
+      "formula": "CanInteractWithHighVitaminC(ssris, citrus_fruits)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "There is no established interaction between SSRIs and vitamin C in citrus fruits.",
+      "error": true
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P8] The interaction of certain SSRIs with citrus fruits may lead to increased side effects like nausea, stomach upset, or allergic reactions",
+      "formula": "MayCauseIncreasedSideEffects(ssris, citrus_fruits)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "The claimed side effects from an SSRI\u2013citrus interaction are not established. The real concern is grapefruit, not a vitamin C interaction.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P8] If some SSRIs can interact with high vitamin C levels in citrus fruits and this may lead to increased side effects, then someone on antidepressants should be cautious of citrus fruits",
+      "formula": "\u2200x\u2200y (CertainSSRI(x) \u2227 CanInteractWithHighVitaminC(x, y) \u2227 MayCauseIncreasedSideEffects(x, y) \u2192 ShouldBeCautiousOf(antidepressants, y))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P8] Someone on antidepressants should be cautious of citrus fruits, from FACT-2, FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "ShouldBeCautiousOf(antidepressants, citrus_fruits)",
+      "premises": [
+        "FACT-2",
+        "FACT-4",
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-1",
+  "errors": [
+    {
+      "node": "FACT-3",
+      "stage": "verify",
+      "message": "SSRIs are not known to interact with citrus because of vitamin C content. The well-known citrus interaction is grapefruit, which affects drug metabolism through CYP enzymes."
+    },
+    {
+      "node": "FACT-4",
+      "stage": "verify",
+      "message": "There is no established interaction between SSRIs and vitamin C in citrus fruits."
+    },
+    {
+      "node": "FACT-5",
+      "stage": "verify",
+      "message": "The claimed side effects from an SSRI\u2013citrus interaction are not established. The real concern is grapefruit, not a vitamin C interaction."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

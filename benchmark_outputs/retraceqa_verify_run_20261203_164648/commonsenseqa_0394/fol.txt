@@ -1,0 +1,28 @@
+## VOCABULARY
+Predicates:
+AlreadyOn(x) — x (a TV) is already turned on
+NeedsTurningOn(x) — one needs to turn x on
+NeedsPluggingIn(x) — one needs to plug x in
+NeedsToSeeScreen(x) — one just needs to see the screen of x
+NeedsOpeningEyes(x) — one needs to open one's eyes (for x)
+ChoiceText(c, a) — choice c has the content a
+Answer(c) — c is the correct choice
+Constants:
+tv, open_eyes, choice_b
+
+## FACTS
+FACT-1: [P1] The TV is already turned on :: AlreadyOn(tv)
+FACT-2: [P1] One just needs to see the screen :: NeedsToSeeScreen(tv)
+FACT-3: [P2] Choice B is opening one's eyes :: ChoiceText(choice_b, open_eyes)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P1] If the TV is already turned on, you don't need to turn it on or plug it in :: ∀x (AlreadyOn(x) → (¬NeedsTurningOn(x) ∧ ¬NeedsPluggingIn(x)))
+RULE-2: [P1] Needing to see the screen means opening your eyes :: ∀x (NeedsToSeeScreen(x) → NeedsOpeningEyes(x))
+RULE-3: [P2] The choice whose content is what is needed (opening eyes) is the answer :: ∀c (ChoiceText(c, open_eyes) ∧ NeedsOpeningEyes(tv) → Answer(c))
+
+## INFERENCES
+INF-1: [P1] One doesn't need to turn the TV on or plug it in, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens :: ¬NeedsTurningOn(tv) ∧ ¬NeedsPluggingIn(tv)
+INF-2: [P1] One needs to open one's eyes, from FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens :: NeedsOpeningEyes(tv)
+INF-3: [P2] The answer is choice B, from FACT-3, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

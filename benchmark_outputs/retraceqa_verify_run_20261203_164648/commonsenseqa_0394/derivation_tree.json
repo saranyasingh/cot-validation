@@ -1,0 +1,95 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The TV is already turned on",
+      "formula": "AlreadyOn(tv)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] One just needs to see the screen",
+      "formula": "NeedsToSeeScreen(tv)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P2] Choice B is opening one's eyes",
+      "formula": "ChoiceText(choice_b, open_eyes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P1] If the TV is already turned on, you don't need to turn it on or plug it in",
+      "formula": "\u2200x (AlreadyOn(x) \u2192 (\u00acNeedsTurningOn(x) \u2227 \u00acNeedsPluggingIn(x)))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P1] Needing to see the screen means opening your eyes",
+      "formula": "\u2200x (NeedsToSeeScreen(x) \u2192 NeedsOpeningEyes(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-3": {
+      "type": "rule",
+      "gloss": "[P2] The choice whose content is what is needed (opening eyes) is the answer",
+      "formula": "\u2200c (ChoiceText(c, open_eyes) \u2227 NeedsOpeningEyes(tv) \u2192 Answer(c))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P1] One doesn't need to turn the TV on or plug it in, from FACT-1 and RULE-1 by Universal Instantiation and Modus Ponens",
+      "formula": "\u00acNeedsTurningOn(tv) \u2227 \u00acNeedsPluggingIn(tv)",
+      "premises": [
+        "FACT-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P1] One needs to open one's eyes, from FACT-2 and RULE-2 by Universal Instantiation and Modus Ponens",
+      "formula": "NeedsOpeningEyes(tv)",
+      "premises": [
+        "FACT-2",
+        "RULE-2"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P2] The answer is choice B, from FACT-3, INF-2 and RULE-3 by Universal Instantiation and Modus Ponens",
+      "formula": "Answer(choice_b)",
+      "premises": [
+        "FACT-3",
+        "INF-2",
+        "RULE-3"
+      ],
+      "inference_rule": "Universal Instantiation and Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-3",
+  "errors": [],
+  "error_stages": []
+}

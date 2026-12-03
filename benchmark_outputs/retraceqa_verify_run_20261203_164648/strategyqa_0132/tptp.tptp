@@ -1,0 +1,16 @@
+% --- FACTS ---
+fof(fact_1, axiom, fought_mainly_in_1940s_through_1960s(sugar_ray_robinson)).
+fof(fact_2, axiom, modern_fighter(canelo_alvarez)).
+fof(fact_3, axiom, no_record_of_fighting(sugar_ray_robinson, canelo_alvarez)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X,Y] : (no_record_of_fighting(X, Y) => never_faced(X, Y))).
+fof(rule_2, axiom, ! [X,Y] : (never_faced(X, Y) => ~won_fight_against(X, Y))).
+
+% --- INFERENCES ---
+% From fact_3, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, never_faced(sugar_ray_robinson, canelo_alvarez)).
+% From inf_1, rule_2 by Universal Instantiation and Modus Ponens
+fof(inf_2, axiom, ~won_fight_against(sugar_ray_robinson, canelo_alvarez)).

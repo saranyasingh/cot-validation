@@ -1,0 +1,33 @@
+## VOCABULARY
+Predicates:
+CommonlyUsedAsSolventInIndustrialAndLabApplications(x) — x is commonly used as a solvent in various industrial and laboratory applications
+UsedInProductionOfEthyleneGlycol(x) — x is often used in the production of ethylene glycol, a clear, colorless liquid used as a coolant in many industrial processes
+MajorAirlineWithFleet(x) — x is a major airline that operates a fleet of aircraft, primarily Boeing 737s
+NotTypicallyInvolvedInChemicalProductionOrSale(x) — x would not typically be involved in the production or sale of chemicals like glycol
+UseInAirlineIndustryUnlikely(x) — the use of x in the airline industry is unlikely
+RelyOnTraditionalFuels(x) — x (airplanes) rely on traditional fuels like jet fuel
+NotCriticalComponentOfFuelSystems(x) — x is not a critical component of fuel systems
+CouldBeUsedAsCoolantInSomeIndustrialApplications(x) — x could be used as a coolant in some industrial applications
+NotCommonlyUsedInAirlineOperations(x) — x is not commonly used in airline operations
+UnlikelyToBuy(x, y) — x is unlikely to buy y
+Constants:
+glycol, united_airlines, airplanes
+
+## FACTS
+FACT-1: [P1] Glycol is commonly used as a solvent in various industrial and laboratory applications :: CommonlyUsedAsSolventInIndustrialAndLabApplications(glycol)
+FACT-2: [P1] Glycol is often used in the production of ethylene glycol, a clear, colorless liquid used as a coolant in many industrial processes :: UsedInProductionOfEthyleneGlycol(glycol)
+FACT-3: [P2] United Airlines is a major airline that operates a fleet of aircraft, primarily Boeing 737s :: MajorAirlineWithFleet(united_airlines)
+FACT-4: [P2] United Airlines would not typically be involved in the production or sale of chemicals like glycol :: NotTypicallyInvolvedInChemicalProductionOrSale(united_airlines)
+FACT-5: [P3] The use of glycol in the airline industry is unlikely :: UseInAirlineIndustryUnlikely(glycol)
+FACT-6: [P3] Airplanes rely on traditional fuels like jet fuel :: RelyOnTraditionalFuels(airplanes)
+FACT-7: [P3] Glycol is not a critical component of fuel systems :: NotCriticalComponentOfFuelSystems(glycol)
+FACT-8: [P4] Glycol could be used as a coolant in some industrial applications :: CouldBeUsedAsCoolantInSomeIndustrialApplications(glycol)
+FACT-9: [P4] Glycol is not commonly used in airline operations :: NotCommonlyUsedInAirlineOperations(glycol)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If an airline is not typically involved in the production or sale of chemicals like glycol, and the use of glycol in the airline industry is unlikely, then that airline is unlikely to buy glycol :: ∀x (NotTypicallyInvolvedInChemicalProductionOrSale(x) ∧ UseInAirlineIndustryUnlikely(glycol) → UnlikelyToBuy(x, glycol))
+
+## INFERENCES
+INF-1: [P5] United Airlines is unlikely to buy glycol, from FACT-4, FACT-5 and RULE-1 by Universal Instantiation and Modus Ponens :: UnlikelyToBuy(united_airlines, glycol)

@@ -1,0 +1,13 @@
+% --- FACTS ---
+fof(fact_1, axiom, in_group(neon, group_18)).
+fof(fact_2, axiom, in_group(argon, group_18)).
+fof(fact_3, axiom, directly_above(neon, argon)).
+
+% --- OPERATIONS ---
+
+% --- RULES ---
+fof(rule_1, axiom, ! [X,Y,G] : ((in_group(X, G) & in_group(Y, G)) => same_column(X, Y))).
+
+% --- INFERENCES ---
+% From fact_1, fact_2, rule_1 by Universal Instantiation and Modus Ponens
+fof(inf_1, axiom, same_column(neon, argon)).

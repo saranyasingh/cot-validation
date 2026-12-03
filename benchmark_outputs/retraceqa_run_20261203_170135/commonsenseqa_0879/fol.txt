@@ -1,0 +1,42 @@
+## VOCABULARY
+Predicates:
+ChoiceText(c, x) — choice c has content x
+IsEmotion(x) — x is an emotion
+NotAnEmotion(x) — x is not an emotion
+NegativeEventRatherThanEmotionalResponse(x) — x is more of a negative event rather than an emotional response
+StrongWordImplyingLossOrFailure(x) — x is a strong word that implies a sense of loss or failure
+CommonEmotionalResponseButNotMostDirect(x) — x is a common emotional response to the uncertainty and pressure of applying for a job, but not the most direct emotional response to the process
+BestDescribesTypicalExperienceOfApplyingForJob(x) — x is the emotion that best describes the typical experience of applying for a job
+NotBestDescribesTypicalExperience(x) — x is not the emotion that best describes the typical experience of applying for a job
+Answer(c) — c is the correct choice
+Constants:
+choice_a, choice_b, choice_c, choice_d, choice_e, working_hard, frustration, rejection, defeat, stress
+
+## FACTS
+FACT-1: [P2] The options given in the choices are emotions :: IsEmotion(working_hard) ∧ IsEmotion(frustration) ∧ IsEmotion(rejection) ∧ IsEmotion(defeat) ∧ IsEmotion(stress)
+FACT-2: [P3] Choice A is working hard :: ChoiceText(choice_a, working_hard)
+FACT-3: [P4] Choice B is frustration :: ChoiceText(choice_b, frustration)
+FACT-4: [P3] Choice C is rejection :: ChoiceText(choice_c, rejection)
+FACT-5: [P3] Choice D is defeat :: ChoiceText(choice_d, defeat)
+FACT-6: [P3] Choice E is stress :: ChoiceText(choice_e, stress)
+FACT-7: [P3] Working hard is not an emotion :: NotAnEmotion(working_hard)
+FACT-8: [P3] Rejection is more of a negative event rather than an emotional response :: NegativeEventRatherThanEmotionalResponse(rejection)
+FACT-9: [P3] Defeat is a strong word that implies a sense of loss or failure :: StrongWordImplyingLossOrFailure(defeat)
+FACT-10: [P3] Stress is a common emotional response to the uncertainty and pressure of applying for a job, but not the most direct emotional response :: CommonEmotionalResponseButNotMostDirect(stress)
+FACT-11: [P4] Frustration is the emotion that best describes the typical experience of applying for a job :: BestDescribesTypicalExperienceOfApplyingForJob(frustration)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P3] Anything that is not an emotion is not the emotion that best describes the typical experience of applying for a job :: ∀x (NotAnEmotion(x) → NotBestDescribesTypicalExperience(x))
+RULE-2: [P3] Anything that is more of a negative event rather than an emotional response is not the emotion that best describes the typical experience :: ∀x (NegativeEventRatherThanEmotionalResponse(x) → NotBestDescribesTypicalExperience(x))
+RULE-3: [P3] Anything that is a strong word implying a sense of loss or failure is not the emotion that best describes the typical experience :: ∀x (StrongWordImplyingLossOrFailure(x) → NotBestDescribesTypicalExperience(x))
+RULE-4: [P3] Anything that is a common emotional response but not the most direct one is not the emotion that best describes the typical experience :: ∀x (CommonEmotionalResponseButNotMostDirect(x) → NotBestDescribesTypicalExperience(x))
+RULE-5: [P4] The choice whose content is the emotion that best describes the typical experience is the answer :: ∀c∀x (ChoiceText(c, x) ∧ BestDescribesTypicalExperienceOfApplyingForJob(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P3] Working hard is not the emotion that best describes the typical experience, from FACT-7 and RULE-1 by Modus Ponens :: NotBestDescribesTypicalExperience(working_hard)
+INF-2: [P3] Rejection is not the emotion that best describes the typical experience, from FACT-8 and RULE-2 by Modus Ponens :: NotBestDescribesTypicalExperience(rejection)
+INF-3: [P3] Defeat is not the emotion that best describes the typical experience, from FACT-9 and RULE-3 by Modus Ponens :: NotBestDescribesTypicalExperience(defeat)
+INF-4: [P3] Stress is not the emotion that best describes the typical experience, from FACT-10 and RULE-4 by Modus Ponens :: NotBestDescribesTypicalExperience(stress)
+INF-5: [P4] Choice B is the answer, from FACT-3, FACT-11 and RULE-5 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

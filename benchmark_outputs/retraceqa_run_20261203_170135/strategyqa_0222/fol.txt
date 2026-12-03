@@ -1,0 +1,22 @@
+## VOCABULARY
+Predicates:
+CancerPatient(x) — x is a cancer patient
+AutomaticallyReceivesDisabilityBenefits(x) — x automatically receives disability benefits
+AvailabilityDependsOnIndividualCircumstances(x) — whether x receives disability benefits depends on individual circumstances (type and stage of cancer, effectiveness of treatment, overall health)
+UnlikelyAutomaticallyQualifies(x) — it is unlikely that x automatically qualifies for disability benefits
+AllCancerPatientsAutomaticallyReceiveBenefits — the claim that all cancer patients automatically receive disability benefits
+AskedByQuestion(c) — the question asks whether claim c holds
+Constants:
+all_cancer_patients_claim, cancer_patients_group, choice_no
+
+## FACTS
+FACT-1: [P1] The question asks whether all cancer patients automatically receive disability benefits :: AskedByQuestion(all_cancer_patients_claim)
+FACT-2: [P4] The availability and extent of disability benefits depend on individual circumstances, such as the type and stage of cancer, the effectiveness of treatment, and the patient's overall health :: AvailabilityDependsOnIndividualCircumstances(cancer_patients_group)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If whether benefits are received depends on individual circumstances for a group, it is unlikely that all of that group automatically qualify for disability benefits :: ∀x (AvailabilityDependsOnIndividualCircumstances(x) → UnlikelyAutomaticallyQualifies(x))
+
+## INFERENCES
+INF-1: [P5] It is unlikely that all cancer patients automatically qualify for disability benefits, from FACT-2 and RULE-1 by Universal Instantiation and Modus Ponens :: UnlikelyAutomaticallyQualifies(cancer_patients_group)

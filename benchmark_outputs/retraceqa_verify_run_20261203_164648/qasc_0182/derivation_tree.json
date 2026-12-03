@@ -1,0 +1,78 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P0] Hurricanes are storms defined by very strong winds",
+      "formula": "DefinedByVeryStrongWinds(hurricanes)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P1] Anemometers are instruments that measure wind speed",
+      "formula": "MeasuresWindSpeed(anemometers)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P1] Wind speed is a key parameter in hurricanes",
+      "formula": "KeyParameterInHurricanes(wind_speed)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P2] Choice G is anemometers",
+      "formula": "ChoiceText(choice_g, anemometers)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P0] For anything defined by very strong winds, measuring wind is essential",
+      "formula": "\u2200x (DefinedByVeryStrongWinds(x) \u2192 MeasuringWindIsEssentialFor(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P0] Measuring wind is essential for hurricanes, from FACT-1 and RULE-1 by Modus Ponens",
+      "formula": "MeasuringWindIsEssentialFor(hurricanes)",
+      "premises": [
+        "FACT-1",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "PROVED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P2] The correct choice is G, from the reasoning's cited steps INF-1, FACT-2, FACT-3 and FACT-4",
+      "formula": "Answer(choice_g)",
+      "premises": [],
+      "inference_rule": null,
+      "tptp_status": "NOT PROVED",
+      "tptp_reason": "inference does not follow from axioms",
+      "error": true
+    }
+  },
+  "root": "INF-2",
+  "errors": [
+    {
+      "node": "INF-2",
+      "stage": "tptp",
+      "message": "inference does not follow from axioms"
+    }
+  ],
+  "error_stages": [
+    "tptp"
+  ]
+}

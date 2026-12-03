@@ -1,0 +1,261 @@
+{
+  "nodes": {
+    "FACT-1": {
+      "type": "fact",
+      "gloss": "[P1] The question asks what a scale is used for measuring",
+      "formula": "AskedWhatScaleMeasures()",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-2": {
+      "type": "fact",
+      "gloss": "[P3] Option A is waves",
+      "formula": "ChoiceText(choice_a, waves)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-3": {
+      "type": "fact",
+      "gloss": "[P3] Option E is intensity",
+      "formula": "ChoiceText(choice_e, intensity)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-4": {
+      "type": "fact",
+      "gloss": "[P3] Option F is fat",
+      "formula": "ChoiceText(choice_f, fat)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-5": {
+      "type": "fact",
+      "gloss": "[P3] Options A (waves) is not directly related to the concept of a scale",
+      "formula": "NotDirectlyRelatedToScale(choice_a)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-6": {
+      "type": "fact",
+      "gloss": "[P3] Option E (intensity) is not directly related to the concept of a scale",
+      "formula": "NotDirectlyRelatedToScale(choice_e)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "scales are used to measure intensity (e.g., the Richter or Mohs-type scales), so it is related to scales.",
+      "error": true
+    },
+    "FACT-7": {
+      "type": "fact",
+      "gloss": "[P3] Option F (fat) is not directly related to the concept of a scale",
+      "formula": "NotDirectlyRelatedToScale(choice_f)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-8": {
+      "type": "fact",
+      "gloss": "[P4] Option B is hardness",
+      "formula": "ChoiceText(choice_b, hardness)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-9": {
+      "type": "fact",
+      "gloss": "[P4] Option C is SI units",
+      "formula": "ChoiceText(choice_c, si_units)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-10": {
+      "type": "fact",
+      "gloss": "[P4] Option D is measures",
+      "formula": "ChoiceText(choice_d, measures)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-11": {
+      "type": "fact",
+      "gloss": "[P4] Option G is strength",
+      "formula": "ChoiceText(choice_g, strength)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-12": {
+      "type": "fact",
+      "gloss": "[P4] Option H is pounds",
+      "formula": "ChoiceText(choice_h, pounds)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-13": {
+      "type": "fact",
+      "gloss": "[P4] Option B (hardness) is related to measurement or quantification",
+      "formula": "RelatedToMeasurementOrQuantification(choice_b)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-14": {
+      "type": "fact",
+      "gloss": "[P4] Option C (SI units) is related to measurement or quantification",
+      "formula": "RelatedToMeasurementOrQuantification(choice_c)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-15": {
+      "type": "fact",
+      "gloss": "[P4] Option D (measures) is related to measurement or quantification",
+      "formula": "RelatedToMeasurementOrQuantification(choice_d)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-16": {
+      "type": "fact",
+      "gloss": "[P4] Option G (strength) is related to measurement or quantification",
+      "formula": "RelatedToMeasurementOrQuantification(choice_g)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-17": {
+      "type": "fact",
+      "gloss": "[P4] Option H (pounds) is related to measurement or quantification",
+      "formula": "RelatedToMeasurementOrQuantification(choice_h)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-18": {
+      "type": "fact",
+      "gloss": "[P5] A scale is commonly used to measure weight or mass",
+      "formula": "CommonlyUsedToMeasureWeightOrMass(scale)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-19": {
+      "type": "fact",
+      "gloss": "[P5] Option H (pounds) is a strong candidate",
+      "formula": "StrongCandidate(choice_h)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-20": {
+      "type": "fact",
+      "gloss": "[P5] Strength can be quantified using a scale to measure its magnitude",
+      "formula": "StrengthQuantifiedUsingScale(choice_g)",
+      "verify_status": "SUPPORTED",
+      "verify_reason": null,
+      "error": false
+    },
+    "FACT-21": {
+      "type": "fact",
+      "gloss": "[P6] Option G (strength) is a more general term that encompasses various forms of measurement, including weight or mass",
+      "formula": "MoreGeneralTermEncompassingMeasurement(choice_g)",
+      "verify_status": "UNSUPPORTED",
+      "verify_reason": "strength is not a general term encompassing forms of measurement such as weight or mass; it is a specific property.",
+      "error": true
+    },
+    "RULE-1": {
+      "type": "rule",
+      "gloss": "[P3] Options not directly related to the concept of a scale are eliminated as irrelevant",
+      "formula": "\u2200x (NotDirectlyRelatedToScale(x) \u2192 Eliminated(x))",
+      "verify_status": "PLAUSIBLE",
+      "verify_reason": null,
+      "error": false
+    },
+    "RULE-2": {
+      "type": "rule",
+      "gloss": "[P6] An option that is a more general term encompassing various forms of measurement, including weight or mass, is chosen as the answer",
+      "formula": "\u2200x (MoreGeneralTermEncompassingMeasurement(x) \u2192 Answer(x))",
+      "verify_status": "IMPLAUSIBLE",
+      "verify_reason": "choosing an answer merely because it is a general term is not a valid principle.",
+      "error": true
+    },
+    "INF-1": {
+      "type": "inference",
+      "gloss": "[P3] Option A (waves) is eliminated, from FACT-5 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_a)",
+      "premises": [
+        "FACT-5",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-2": {
+      "type": "inference",
+      "gloss": "[P3] Option E (intensity) is eliminated, from FACT-6 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_e)",
+      "premises": [
+        "FACT-6",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-3": {
+      "type": "inference",
+      "gloss": "[P3] Option F (fat) is eliminated, from FACT-7 and RULE-1 by Modus Ponens",
+      "formula": "Eliminated(choice_f)",
+      "premises": [
+        "FACT-7",
+        "RULE-1"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    },
+    "INF-4": {
+      "type": "inference",
+      "gloss": "[P6] Option G is the answer, from FACT-21 and RULE-2 by Modus Ponens",
+      "formula": "Answer(choice_g)",
+      "premises": [
+        "FACT-21",
+        "RULE-2"
+      ],
+      "inference_rule": "Modus Ponens",
+      "tptp_status": "NOT_CHECKED",
+      "tptp_reason": null,
+      "error": false
+    }
+  },
+  "root": "INF-4",
+  "errors": [
+    {
+      "node": "FACT-6",
+      "stage": "verify",
+      "message": "scales are used to measure intensity (e.g., the Richter or Mohs-type scales), so it is related to scales."
+    },
+    {
+      "node": "FACT-21",
+      "stage": "verify",
+      "message": "strength is not a general term encompassing forms of measurement such as weight or mass; it is a specific property."
+    },
+    {
+      "node": "RULE-2",
+      "stage": "verify",
+      "message": "choosing an answer merely because it is a general term is not a valid principle."
+    }
+  ],
+  "error_stages": [
+    "verify"
+  ]
+}

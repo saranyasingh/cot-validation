@@ -1,0 +1,36 @@
+## VOCABULARY
+Predicates:
+HoldsMoisture(x) — x is soil able to hold moisture
+WellAerated(x) — x is soil that stays well aerated
+LooseEnoughForRoots(x) — x is soil loose enough for roots to grow
+GoodForRootGrowth(x) — x is soil with favorable conditions for root growth
+StickyClay(x) — x is a sticky clay soil
+CompactsAndDrainsPoorly(x) — x tends to compact and drain poorly
+HardForRootsToAccessAirAndPenetrate(x) — it is hard for roots to access air and penetrate x
+WormSoil(x) — x is soil with worms burrowing around
+ImprovesAerationDrainageNutrientMixing(x) — x has improved aeration, drainage, and nutrient mixing
+AridLowLoosenessSoil(x) — x is an arid soil with little looseness
+DryAndHard(x) — x is dry and hard
+PoorForRootPenetrationAndGrowth(x) — x offers poor conditions for root penetration and growth
+ChoiceText(c, x) — choice c refers to soil item x
+MostFavorableForRootGrowth(x) — x provides the most favorable conditions for root growth
+Answer(c) — c is the correct choice
+Constants:
+choice_b, sticky_clay_soil, worm_soil, arid_soil
+
+## FACTS
+FACT-1: [P2] A sticky clay soil tends to compact and drain poorly :: CompactsAndDrainsPoorly(sticky_clay_soil)
+FACT-2: [P2] A sticky clay soil makes it hard for roots to access air and penetrate :: HardForRootsToAccessAirAndPenetrate(sticky_clay_soil)
+FACT-3: [P3] Soil with worms burrowing around improves aeration, drainage, and nutrient mixing :: ImprovesAerationDrainageNutrientMixing(worm_soil)
+FACT-4: [P4] An arid soil with little looseness is dry and hard :: DryAndHard(arid_soil)
+FACT-5: [P4] An arid soil with little looseness offers poor conditions for root penetration and growth :: PoorForRootPenetrationAndGrowth(arid_soil)
+FACT-6: [P5] Choice B is the soil with worms :: ChoiceText(choice_b, worm_soil)
+FACT-7: [P5] The soil with worms provides the most favorable conditions for root growth among the options :: MostFavorableForRootGrowth(worm_soil)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P5] If an option's soil provides the most favorable conditions for root growth, that option is the answer :: ∀c∀x (ChoiceText(c, x) ∧ MostFavorableForRootGrowth(x) → Answer(c))
+
+## INFERENCES
+INF-1: [P5] Choice B is the answer, from FACT-6, FACT-7 and RULE-1 by Universal Instantiation and Modus Ponens :: Answer(choice_b)

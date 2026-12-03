@@ -1,0 +1,49 @@
+## VOCABULARY
+Predicates:
+NewPredatorJoinsCommunity(x) — x is a new species of predator joining a community
+InteractsWithExistingSpecies(x) — x is likely to interact with the existing species in the community
+Predator(x) — x is a predator
+FeedsOnOtherOrganisms(x) — x feeds on other living organisms
+HasDirectImpactOnPrey(x) — x has a direct impact on the prey species
+IncreasesPreyPopulation(x) — x is known to increase the population of its prey
+LeadsToPreyIncrease(x) — the presence of x would likely lead to an increase in the prey population
+BecomesHerbivore(x) — x becomes a herbivore
+DecreasesPreyPopulation(x) — x decreases the population of its prey
+Incorrect(c) — option c is incorrect
+ChoiceBecomesHerbivore(c) — option c says the predator becomes herbivores
+ChoiceDecreasesPrey(c) — option c says the prey population decreases
+ChoiceOldSpeciesDiesOut(c) — option c says the old species dies out
+ChoiceTextPredatorPopulationIncrease(c) — option c says the new predator species experiences an increase in population
+Constants:
+new_predator, choice_a, choice_b, choice_c, choice_d
+
+## FACTS
+FACT-1: [P1] The question is about a new species of predator joining a community :: NewPredatorJoinsCommunity(new_predator)
+FACT-2: [P1] The predator species is likely to interact with the existing species in the community :: InteractsWithExistingSpecies(new_predator)
+FACT-3: [P2] The new species is a predator :: Predator(new_predator)
+FACT-4: [P3] Predators are known to increase the population of their prey :: IncreasesPreyPopulation(new_predator)
+FACT-5: [P5] Option A says predators become herbivores :: ChoiceBecomesHerbivore(choice_a)
+FACT-6: [P5] Predators do not become herbivores; they are predators :: ¬BecomesHerbivore(new_predator)
+FACT-7: [P6] Option C says the prey population decreases :: ChoiceDecreasesPrey(choice_c)
+FACT-8: [P6] Predators typically increase the population of their prey, not decrease it :: ¬DecreasesPrey(new_predator)
+FACT-9: [P7] Option D says the old species dies out :: ChoiceOldSpeciesDiesOut(choice_d)
+FACT-10: [P7] The new species will still exist and interact with the old species :: InteractsWithExistingSpecies(new_predator)
+FACT-11: [P8] Option B says the new predator species experiences an increase in population :: ChoiceTextPredatorPopulationIncrease(choice_b)
+
+## OPERATIONS
+
+## RULES
+RULE-1: [P2] Predators feed on other living organisms :: ∀x (Predator(x) → FeedsOnOtherOrganisms(x))
+RULE-2: [P2] Predators that feed on other organisms have a direct impact on prey species :: ∀x (FeedsOnOtherOrganisms(x) → HasDirectImpactOnPrey(x))
+RULE-3: [P3] Those known to increase the prey population likely lead to an increase in the prey population :: ∀x (IncreasesPreyPopulation(x) → LeadsToPreyIncrease(x))
+RULE-4: [P5] An option saying predators become herbivores is incorrect when predators do not become herbivores :: ∀c∀x (ChoiceBecomesHerbivore(c) ∧ ¬BecomesHerbivore(x) → Incorrect(c))
+RULE-5: [P6] An option saying prey decrease is incorrect when predators do not decrease prey :: ∀c∀x (ChoiceDecreasesPrey(c) ∧ ¬DecreasesPrey(x) → Incorrect(c))
+RULE-6: [P7] An option saying the old species dies out is incorrect when the new species still interacts with existing species :: ∀c∀x (ChoiceOldSpeciesDiesOut(c) ∧ InteractsWithExistingSpecies(x) → Incorrect(c))
+
+## INFERENCES
+INF-1: [P2] The new predator feeds on other living organisms, from FACT-3 and RULE-1 by Modus Ponens :: FeedsOnOtherOrganisms(new_predator)
+INF-2: [P2] The new predator has a direct impact on prey, from INF-1 and RULE-2 by Modus Ponens :: HasDirectImpactOnPrey(new_predator)
+INF-3: [P3] The new predator would likely lead to an increase in the prey population, from FACT-4 and RULE-3 by Modus Ponens :: LeadsToPreyIncrease(new_predator)
+INF-4: [P5] Option A is incorrect, from FACT-5, FACT-6 and RULE-4 by Universal Instantiation and Modus Ponens :: Incorrect(choice_a)
+INF-5: [P6] Option C is incorrect, from FACT-7, FACT-8 and RULE-5 by Universal Instantiation and Modus Ponens :: Incorrect(choice_c)
+INF-6: [P7] Option D is incorrect, from FACT-9, FACT-10 and RULE-6 by Universal Instantiation and Modus Ponens :: Incorrect(choice_d)
