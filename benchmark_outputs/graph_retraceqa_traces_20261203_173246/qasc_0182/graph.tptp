@@ -1,0 +1,75 @@
+% Declarations
+tff(choice_type, type, choice: $tType).
+tff(choice_set_type, type, choice_set: $tType).
+tff(item_type, type, item: $tType).
+tff(cladistics_decl, type, cladistics: item).
+tff(lamphreys_decl, type, lamphreys: item).
+tff(animals_decl, type, animals: item).
+tff(marine_creatures_decl, type, marine_creatures: item).
+tff(hurricanes_decl, type, hurricanes: item).
+tff(tornadoes_decl, type, tornadoes: item).
+tff(anemometer_decl, type, anemometer: item).
+tff(wind_speed_decl, type, wind_speed: item).
+tff(eliminated_choices_decl, type, eliminated_choices: choice_set).
+tff(remaining_choices_decl, type, remaining_choices: choice_set).
+tff(choice_b_decl, type, choice_b: choice).
+tff(choice_d_decl, type, choice_d: choice).
+tff(choice_g_decl, type, choice_g: choice).
+tff(evolutionary_biology_method_decl, type, evolutionary_biology_method: item > $o).
+tff(is_insect_type_decl, type, is_insect_type: item > $o).
+tff(affected_not_measure_hurricanes_decl, type, affected_not_measure_hurricanes: item > $o).
+tff(not_used_to_measure_hurricanes_decl, type, not_used_to_measure_hurricanes: item > $o).
+tff(irrelevant_eliminated_decl, type, irrelevant_eliminated: choice_set > $o).
+tff(measured_by_movement_no_tool_decl, type, measured_by_movement_no_tool: item > $o).
+tff(storm_smaller_localized_decl, type, storm_smaller_localized: item > $o).
+tff(device_measures_decl, type, device_measures: (item * item) > $o).
+tff(crucial_factor_in_decl, type, crucial_factor_in: (item * item) > $o).
+tff(correct_answer_decl, type, correct_answer: item > $o).
+tff(remaining_choice_decl, type, remaining_choice: (choice_set * choice) > $o).
+tff(cladistics_neq_lamphreys, axiom, cladistics != lamphreys).
+tff(cladistics_neq_animals, axiom, cladistics != animals).
+tff(cladistics_neq_marine_creatures, axiom, cladistics != marine_creatures).
+tff(cladistics_neq_hurricanes, axiom, cladistics != hurricanes).
+tff(cladistics_neq_tornadoes, axiom, cladistics != tornadoes).
+tff(cladistics_neq_anemometer, axiom, cladistics != anemometer).
+tff(cladistics_neq_wind_speed, axiom, cladistics != wind_speed).
+tff(lamphreys_neq_animals, axiom, lamphreys != animals).
+tff(lamphreys_neq_marine_creatures, axiom, lamphreys != marine_creatures).
+tff(lamphreys_neq_hurricanes, axiom, lamphreys != hurricanes).
+tff(lamphreys_neq_tornadoes, axiom, lamphreys != tornadoes).
+tff(lamphreys_neq_anemometer, axiom, lamphreys != anemometer).
+tff(lamphreys_neq_wind_speed, axiom, lamphreys != wind_speed).
+tff(animals_neq_marine_creatures, axiom, animals != marine_creatures).
+tff(animals_neq_hurricanes, axiom, animals != hurricanes).
+tff(animals_neq_tornadoes, axiom, animals != tornadoes).
+tff(animals_neq_anemometer, axiom, animals != anemometer).
+tff(animals_neq_wind_speed, axiom, animals != wind_speed).
+tff(marine_creatures_neq_hurricanes, axiom, marine_creatures != hurricanes).
+tff(marine_creatures_neq_tornadoes, axiom, marine_creatures != tornadoes).
+tff(marine_creatures_neq_anemometer, axiom, marine_creatures != anemometer).
+tff(marine_creatures_neq_wind_speed, axiom, marine_creatures != wind_speed).
+tff(hurricanes_neq_tornadoes, axiom, hurricanes != tornadoes).
+tff(hurricanes_neq_anemometer, axiom, hurricanes != anemometer).
+tff(hurricanes_neq_wind_speed, axiom, hurricanes != wind_speed).
+tff(tornadoes_neq_anemometer, axiom, tornadoes != anemometer).
+tff(tornadoes_neq_wind_speed, axiom, tornadoes != wind_speed).
+tff(anemometer_neq_wind_speed, axiom, anemometer != wind_speed).
+tff(eliminated_choices_neq_remaining_choices, axiom, eliminated_choices != remaining_choices).
+tff(choice_b_neq_choice_d, axiom, choice_b != choice_d).
+tff(choice_b_neq_choice_g, axiom, choice_b != choice_g).
+tff(choice_d_neq_choice_g, axiom, choice_d != choice_g).
+
+% Statements
+tff(c1, axiom, evolutionary_biology_method(cladistics)).
+tff(c2, axiom, is_insect_type(lamphreys)).
+tff(c3, axiom, affected_not_measure_hurricanes(animals)).
+tff(c4, axiom, not_used_to_measure_hurricanes(marine_creatures)).
+tff(c5, lemma, irrelevant_eliminated(eliminated_choices)).
+tff(c6, axiom, measured_by_movement_no_tool(hurricanes)).
+tff(c7, axiom, storm_smaller_localized(tornadoes)).
+tff(c8, axiom, device_measures(anemometer, wind_speed)).
+tff(c9, axiom, crucial_factor_in(wind_speed, hurricanes)).
+tff(c10, lemma, correct_answer(anemometer)).
+tff(i1, axiom, ![V_a: item, V_b: item, V_c: item, V_d: item, V_g: choice_set]: ((evolutionary_biology_method(V_a) & is_insect_type(V_b) & affected_not_measure_hurricanes(V_c) & not_used_to_measure_hurricanes(V_d)) => irrelevant_eliminated(V_g))).
+tff(i2, axiom, ![V_d: item, V_f: item, V_h: item, V_t: item, V_g: choice_set]: ((device_measures(V_d, V_f) & crucial_factor_in(V_f, V_h) & measured_by_movement_no_tool(V_h) & storm_smaller_localized(V_t) & irrelevant_eliminated(V_g)) => correct_answer(V_d))).
+tff(i3, axiom, ![V_m: choice]: (remaining_choice(remaining_choices, V_m) <=> (V_m = choice_b | V_m = choice_d | V_m = choice_g))).

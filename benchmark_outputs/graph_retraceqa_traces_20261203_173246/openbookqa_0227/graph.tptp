@@ -1,0 +1,33 @@
+% Declarations
+tff(object_type, type, object: $tType).
+tff(option_type, type, option: $tType).
+tff(wave_type, type, wave: $tType).
+tff(drum_decl, type, drum: object).
+tff(drumstick_decl, type, drumstick: object).
+tff(drum_surface_decl, type, drum_surface: object).
+tff(sound_waves_decl, type, sound_waves: wave).
+tff(option_b_decl, type, option_b: option).
+tff(is_rigid_solid_decl, type, is_rigid_solid: object > $o).
+tff(can_transmit_vibrations_decl, type, can_transmit_vibrations: object > $o).
+tff(vibrates_decl, type, vibrates: object > $o).
+tff(creates_sound_waves_decl, type, creates_sound_waves: (object * wave) > $o).
+tff(travels_at_speed_decl, type, travels_at_speed: (wave * $rat) > $o).
+tff(travels_faster_through_air_decl, type, travels_faster_through_air: wave > $o).
+tff(perceived_as_sound_decl, type, perceived_as_sound: wave > $o).
+tff(correct_answer_decl, type, correct_answer: option > $o).
+tff(drum_neq_drumstick, axiom, drum != drumstick).
+tff(drum_neq_drum_surface, axiom, drum != drum_surface).
+tff(drumstick_neq_drum_surface, axiom, drumstick != drum_surface).
+
+% Statements
+tff(c1, axiom, is_rigid_solid(drum)).
+tff(c2, axiom, can_transmit_vibrations(drumstick)).
+tff(c3, lemma, vibrates(drum_surface)).
+tff(c4, lemma, creates_sound_waves(drum_surface, sound_waves)).
+tff(c5, axiom, travels_at_speed(sound_waves, 343/1)).
+tff(c6, axiom, travels_faster_through_air(sound_waves)).
+tff(c7, axiom, perceived_as_sound(sound_waves)).
+tff(c8, lemma, correct_answer(option_b)).
+tff(i1, axiom, ![V_x: object]: (can_transmit_vibrations(V_x) => vibrates(drum_surface))).
+tff(i2, axiom, ![V_s: object]: (vibrates(V_s) => creates_sound_waves(V_s, sound_waves))).
+tff(i3, axiom, ![V_w: wave, V_n: $rat]: ((creates_sound_waves(drum_surface, V_w) & travels_at_speed(V_w, V_n) & travels_faster_through_air(V_w) & perceived_as_sound(V_w)) => correct_answer(option_b))).

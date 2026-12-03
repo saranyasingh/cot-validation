@@ -1,0 +1,452 @@
+{
+  "question": "Question: Tapping a drumstick to a drum will\nChoices:\nA. reverberate when touched together\nB. vibrate when next to each other\nC. shake around when near\nD. put each other down",
+  "cot": "<paragraph_0>\nReasoning:\n</paragraph_0>\n\n<paragraph_1>\nTo answer this question, we need to consider the physics of sound and how it travels through different mediums.\n</paragraph_1>\n\n<paragraph_2>\n1. When you tap a drumstick to a drum, the drum is a rigid, solid object. The drumstick is made of a material that can transmit vibrations through the drum's surface.\n</paragraph_2>\n\n<paragraph_3>\n2. The vibrations from the drumstick cause the drum's surface to vibrate.\n</paragraph_3>\n\n<paragraph_4>\n3. These vibrations travel through the air and create sound waves, which are disturbances in the air that can be heard.\n</paragraph_4>\n\n<paragraph_5>\n4. The sound waves travel at the speed of sound, which is approximately 343 meters per second at room temperature.\n</paragraph_5>\n\n<paragraph_6>\n5. Sound waves can travel through various materials, but they travel faster through air than through solid materials like wood or metal.\n</paragraph_6>\n\n<paragraph_7>\n6. When you tap a drumstick to a drum, the vibrations create sound waves that travel through the air and are perceived as sound by your ears.\n</paragraph_7>\n\n<paragraph_8>\nGiven these considerations, the correct answer is:\n</paragraph_8>\n\n<paragraph_9>\nFinal Answer: B. vibrate when next to each other\n</paragraph_9>",
+  "sorts": {
+    "object": {
+      "description": "a physical object or surface"
+    },
+    "wave": {
+      "description": "sound waves"
+    },
+    "option": {
+      "description": "an answer option"
+    }
+  },
+  "entities": {
+    "drum": {
+      "sort": "object",
+      "name": "drum"
+    },
+    "drumstick": {
+      "sort": "object",
+      "name": "drumstick"
+    },
+    "drum_surface": {
+      "sort": "object",
+      "name": "drum's surface"
+    },
+    "sound_waves": {
+      "sort": "wave",
+      "name": "sound waves"
+    },
+    "option_b": {
+      "sort": "option",
+      "name": "B"
+    }
+  },
+  "relations": {
+    "is_rigid_solid": {
+      "slots": [
+        [
+          "obj",
+          "object"
+        ]
+      ],
+      "sentence": "{obj} is a rigid, solid object"
+    },
+    "can_transmit_vibrations": {
+      "slots": [
+        [
+          "obj",
+          "object"
+        ]
+      ],
+      "sentence": "{obj} is made of a material that can transmit vibrations"
+    },
+    "vibrates": {
+      "slots": [
+        [
+          "obj",
+          "object"
+        ]
+      ],
+      "sentence": "{obj} vibrates"
+    },
+    "creates_sound_waves": {
+      "slots": [
+        [
+          "source",
+          "object"
+        ],
+        [
+          "waves",
+          "wave"
+        ]
+      ],
+      "sentence": "vibrations from {source} travel through the air and create {waves}"
+    },
+    "travels_at_speed": {
+      "slots": [
+        [
+          "waves",
+          "wave"
+        ],
+        [
+          "speed",
+          "num"
+        ]
+      ],
+      "sentence": "{waves} travel at {speed} meters per second"
+    },
+    "travels_faster_through_air": {
+      "slots": [
+        [
+          "waves",
+          "wave"
+        ]
+      ],
+      "sentence": "{waves} travel faster through air than through solid materials"
+    },
+    "perceived_as_sound": {
+      "slots": [
+        [
+          "waves",
+          "wave"
+        ]
+      ],
+      "sentence": "{waves} are perceived as sound by your ears"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "the correct answer is {option}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The drum is a rigid, solid object.",
+      "cot_quote": "the drum is a rigid, solid object",
+      "content": {
+        "relation": "is_rigid_solid",
+        "args": [
+          "drum"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Drum is a rigid, solid object."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The drumstick is made of a material that can transmit vibrations through the drum's surface.",
+      "cot_quote": "The drumstick is made of a material that can transmit vibrations through the drum's surface.",
+      "content": {
+        "relation": "can_transmit_vibrations",
+        "args": [
+          "drumstick"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Drumstick is made of a material that can transmit vibrations."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "The vibrations from the drumstick cause the drum's surface to vibrate.",
+      "cot_quote": "The vibrations from the drumstick cause the drum's surface to vibrate.",
+      "content": {
+        "relation": "vibrates",
+        "args": [
+          "drum_surface"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C3",
+      "label": "derived",
+      "english": "Drum's surface vibrates."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "These vibrations travel through the air and create sound waves, which are disturbances in the air that can be heard.",
+      "cot_quote": "These vibrations travel through the air and create sound waves, which are disturbances in the air that can be heard.",
+      "content": {
+        "relation": "creates_sound_waves",
+        "args": [
+          "drum_surface",
+          "sound_waves"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "Vibrations from drum's surface travel through the air and create sound waves."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "The sound waves travel at the speed of sound, approximately 343 meters per second at room temperature.",
+      "cot_quote": "The sound waves travel at the speed of sound, which is approximately 343 meters per second at room temperature.",
+      "content": {
+        "relation": "travels_at_speed",
+        "args": [
+          "sound_waves",
+          343
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Sound waves travel at 343 meters per second."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Sound waves can travel through various materials, but they travel faster through air than through solid materials like wood or metal.",
+      "cot_quote": "they travel faster through air than through solid materials like wood or metal",
+      "content": {
+        "relation": "travels_faster_through_air",
+        "args": [
+          "sound_waves"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Sound waves travel faster through air than through solid materials."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "When you tap a drumstick to a drum, the vibrations create sound waves that travel through the air and are perceived as sound by your ears.",
+      "cot_quote": "the vibrations create sound waves that travel through the air and are perceived as sound by your ears",
+      "content": {
+        "relation": "perceived_as_sound",
+        "args": [
+          "sound_waves"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Sound waves are perceived as sound by your ears."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "The correct answer is B. vibrate when next to each other.",
+      "cot_quote": "Final Answer: B. vibrate when next to each other",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "option_b"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "The correct answer is B."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "When a vibrating or striking object is in contact with a surface, it transfers its vibrations to that surface and sets it vibrating.",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "object"
+        },
+        "if": [
+          {
+            "relation": "can_transmit_vibrations",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "vibrates",
+            "args": [
+              "drum_surface"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any object x: if x is made of a material that can transmit vibrations, then drum's surface vibrates."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "A vibrating surface in contact with air disturbs the surrounding air, producing sound waves that travel through the air.",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "s": "object"
+        },
+        "if": [
+          {
+            "relation": "vibrates",
+            "args": [
+              "s"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "creates_sound_waves",
+            "args": [
+              "s",
+              "sound_waves"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any object s: if s vibrates, then vibrations from s travel through the air and create sound waves."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "Sound produced when a drumstick taps a drum is explained by objects vibrating when next to (in contact with) each other, which is what option B states.",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "w": "wave",
+          "n": "num"
+        },
+        "if": [
+          {
+            "relation": "creates_sound_waves",
+            "args": [
+              "drum_surface",
+              "w"
+            ]
+          },
+          {
+            "relation": "travels_at_speed",
+            "args": [
+              "w",
+              "n"
+            ]
+          },
+          {
+            "relation": "travels_faster_through_air",
+            "args": [
+              "w"
+            ]
+          },
+          {
+            "relation": "perceived_as_sound",
+            "args": [
+              "w"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "option_b"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any wave w, any number n: if vibrations from drum's surface travel through the air and create w and w travel at n meters per second and w travel faster through air than through solid materials and w are perceived as sound by your ears, then the correct answer is B."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Drumstick transmitting vibrations causes the drum's surface to vibrate.",
+      "premises": [
+        "C2"
+      ],
+      "warrant": "I1",
+      "conclusion": "C3",
+      "stated_computation": null,
+      "cot_quote": "The vibrations from the drumstick cause the drum's surface to vibrate.",
+      "id": "S1",
+      "english": "Because drumstick is made of a material that can transmit vibrations; and since for any object x: if x is made of a material that can transmit vibrations, then drum's surface vibrates: drum's surface vibrates.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "drumstick"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "The drum surface vibrations travel through the air, creating sound waves.",
+      "premises": [
+        "C3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "These vibrations travel through the air and create sound waves",
+      "id": "S2",
+      "english": "Because drum's surface vibrates; and since for any object s: if s vibrates, then vibrations from s travel through the air and create sound waves: vibrations from drum's surface travel through the air and create sound waves.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "s": "drum_surface"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Given these considerations, the correct answer is B.",
+      "premises": [
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "warrant": "I3",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Given these considerations, the correct answer is:",
+      "id": "S3",
+      "english": "Because vibrations from drum's surface travel through the air and create sound waves; and sound waves travel at 343 meters per second; and sound waves travel faster through air than through solid materials; and sound waves are perceived as sound by your ears; and since for any wave w, any number n: if vibrations from drum's surface travel through the air and create w and w travel at n meters per second and w travel faster through air than through solid materials and w are perceived as sound by your ears, then the correct answer is B: the correct answer is B.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "w": "sound_waves",
+        "n": "343"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

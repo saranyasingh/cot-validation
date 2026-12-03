@@ -1,0 +1,37 @@
+% Declarations
+tff(option_type, type, option: $tType).
+tff(organism_type, type, organism: $tType).
+tff(structure_type, type, structure: $tType).
+tff(sponge_decl, type, sponge: organism).
+tff(choanocytes_decl, type, choanocytes: structure).
+tff(cilia_decl, type, cilia: structure).
+tff(tiny_hairs_decl, type, tiny_hairs: structure).
+tff(option_c_decl, type, option_c: option).
+tff(marine_animal_decl, type, marine_animal: organism > $o).
+tff(has_fur_decl, type, has_fur: organism > $o).
+tff(unique_filtration_decl, type, unique_filtration: organism > $o).
+tff(has_cells_decl, type, has_cells: (organism * structure) > $o).
+tff(has_cilia_decl, type, has_cilia: (structure * structure) > $o).
+tff(responsible_for_filtering_decl, type, responsible_for_filtering: (structure * structure) > $o).
+tff(key_filtration_structure_decl, type, key_filtration_structure: structure > $o).
+tff(same_as_decl, type, same_as: (structure * structure) > $o).
+tff(only_sensible_option_decl, type, only_sensible_option: option > $o).
+tff(names_trapped_substance_decl, type, names_trapped_substance: (option * structure) > $o).
+tff(correct_answer_decl, type, correct_answer: option > $o).
+tff(choanocytes_neq_cilia, axiom, choanocytes != cilia).
+tff(choanocytes_neq_tiny_hairs, axiom, choanocytes != tiny_hairs).
+tff(cilia_neq_tiny_hairs, axiom, cilia != tiny_hairs).
+
+% Statements
+tff(c1, axiom, marine_animal(sponge)).
+tff(c2, axiom, ~has_fur(sponge)).
+tff(c3, axiom, unique_filtration(sponge)).
+tff(c4, axiom, has_cells(sponge, choanocytes)).
+tff(c5, axiom, has_cilia(choanocytes, cilia)).
+tff(c6, lemma, responsible_for_filtering(choanocytes, cilia)).
+tff(c7, lemma, key_filtration_structure(tiny_hairs)).
+tff(c8, axiom, only_sensible_option(option_c)).
+tff(c9, lemma, correct_answer(option_c)).
+tff(i1, axiom, same_as(tiny_hairs, cilia)).
+tff(i2, axiom, ![V_o: organism, V_c: structure, V_h: structure]: ((has_cells(V_o, V_c) & has_cilia(V_c, V_h)) => responsible_for_filtering(V_c, V_h))).
+tff(i3, axiom, names_trapped_substance(option_c, tiny_hairs)).

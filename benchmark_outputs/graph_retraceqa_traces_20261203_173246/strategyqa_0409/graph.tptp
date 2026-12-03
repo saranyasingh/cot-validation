@@ -1,0 +1,41 @@
+% Declarations
+tff(factor_type, type, factor: $tType).
+tff(phenomenon_type, type, phenomenon: $tType).
+tff(place_type, type, place: $tType).
+tff(beach_decl, type, beach: place).
+tff(rainbow_decl, type, rainbow: phenomenon).
+tff(full_circle_rainbow_decl, type, full_circle_rainbow: phenomenon).
+tff(double_rainbow_decl, type, double_rainbow: phenomenon).
+tff(sun_position_decl, type, sun_position: factor).
+tff(known_as_decl, type, known_as: (phenomenon * phenomenon) > $o).
+tff(coastal_near_water_decl, type, coastal_near_water: place > $o).
+tff(water_prerequisite_decl, type, water_prerequisite: phenomenon > $o).
+tff(rainbow_conditions_likely_met_decl, type, rainbow_conditions_likely_met: place > $o).
+tff(full_circle_spotted_decl, type, full_circle_spotted: place > $o).
+tff(sun_behind_observer_decl, type, sun_behind_observer: place > $o).
+tff(water_droplets_present_decl, type, water_droplets_present: place > $o).
+tff(sun_angle_in_range_decl, type, sun_angle_in_range: place > $o).
+tff(key_factor_decl, type, key_factor: factor > $o).
+tff(direct_sunlight_decl, type, direct_sunlight: place > $o).
+tff(sun_position_not_optimal_decl, type, sun_position_not_optimal: place > $o).
+tff(unlikely_optimal_conditions_decl, type, unlikely_optimal_conditions: place > $o).
+tff(final_answer_no_decl, type, final_answer_no: place > $o).
+tff(rainbow_neq_full_circle_rainbow, axiom, rainbow != full_circle_rainbow).
+tff(rainbow_neq_double_rainbow, axiom, rainbow != double_rainbow).
+tff(full_circle_rainbow_neq_double_rainbow, axiom, full_circle_rainbow != double_rainbow).
+
+% Statements
+tff(c1, axiom, known_as(full_circle_rainbow, double_rainbow)).
+tff(c2, axiom, ![V_p: place]: (full_circle_spotted(V_p) => (sun_behind_observer(V_p) | water_droplets_present(V_p) | sun_angle_in_range(V_p)))).
+tff(c3, axiom, coastal_near_water(beach)).
+tff(c4, axiom, water_prerequisite(rainbow)).
+tff(c5, lemma, rainbow_conditions_likely_met(beach)).
+tff(c6, axiom, key_factor(sun_position)).
+tff(c7, axiom, direct_sunlight(beach)).
+tff(c8, lemma, sun_position_not_optimal(beach)).
+tff(c9, lemma, unlikely_optimal_conditions(beach)).
+tff(c10, lemma, final_answer_no(beach)).
+tff(i1, axiom, ![V_p: place, V_r: phenomenon]: ((coastal_near_water(V_p) & water_prerequisite(V_r)) => rainbow_conditions_likely_met(V_p))).
+tff(i2, axiom, ![V_p: place, V_f: factor]: ((direct_sunlight(V_p) & key_factor(V_f)) => sun_position_not_optimal(V_p))).
+tff(i3, axiom, ![V_p: place]: ((rainbow_conditions_likely_met(V_p) & sun_position_not_optimal(V_p)) => unlikely_optimal_conditions(V_p))).
+tff(i4, axiom, ![V_p: place]: (unlikely_optimal_conditions(V_p) => final_answer_no(V_p))).

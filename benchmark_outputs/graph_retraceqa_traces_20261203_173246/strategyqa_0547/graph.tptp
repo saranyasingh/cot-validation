@@ -1,0 +1,39 @@
+% Declarations
+tff(accomplishment_type, type, accomplishment: $tType).
+tff(answer_type, type, answer: $tType).
+tff(person_type, type, person: $tType).
+tff(temujin_decl, type, temujin: person).
+tff(genghis_khan_decl, type, genghis_khan: person).
+tff(charlemagne_decl, type, charlemagne: person).
+tff(largest_empire_decl, type, largest_empire: accomplishment).
+tff(unifying_europe_decl, type, unifying_europe: accomplishment).
+tff(no_decl, type, no: answer).
+tff(known_as_decl, type, known_as: (person * person) > $o).
+tff(king_and_emperor_decl, type, king_and_emperor: person > $o).
+tff(known_for_decl, type, known_for: (person * accomplishment) > $o).
+tff(lived_in_centuries_decl, type, lived_in_centuries: (person * $rat * $rat) > $o).
+tff(different_time_periods_decl, type, different_time_periods: (person * person) > $o).
+tff(different_accomplishments_decl, type, different_accomplishments: (person * person) > $o).
+tff(accomplishments_differ_decl, type, accomplishments_differ: (accomplishment * accomplishment) > $o).
+tff(unlikely_jealous_decl, type, unlikely_jealous: (person * person) > $o).
+tff(final_answer_decl, type, final_answer: answer > $o).
+tff(temujin_neq_genghis_khan, axiom, temujin != genghis_khan).
+tff(temujin_neq_charlemagne, axiom, temujin != charlemagne).
+tff(genghis_khan_neq_charlemagne, axiom, genghis_khan != charlemagne).
+tff(largest_empire_neq_unifying_europe, axiom, largest_empire != unifying_europe).
+
+% Statements
+tff(c1, axiom, known_as(temujin, genghis_khan)).
+tff(c2, axiom, king_and_emperor(charlemagne)).
+tff(c3, axiom, known_for(genghis_khan, largest_empire)).
+tff(c4, axiom, known_for(charlemagne, unifying_europe)).
+tff(c5, axiom, lived_in_centuries(genghis_khan, 12/1, 13/1)).
+tff(c6, axiom, lived_in_centuries(charlemagne, 8/1, 9/1)).
+tff(c7, lemma, different_time_periods(genghis_khan, charlemagne)).
+tff(c8, lemma, different_accomplishments(genghis_khan, charlemagne)).
+tff(c9, lemma, unlikely_jealous(temujin, charlemagne)).
+tff(c10, lemma, final_answer(no)).
+tff(i1, axiom, ![V_x: person, V_y: person, V_a: $rat, V_b: $rat, V_c: $rat, V_d: $rat]: ((lived_in_centuries(V_x, V_a, V_b) & lived_in_centuries(V_y, V_c, V_d) & $greater(V_a, V_d)) => different_time_periods(V_x, V_y))).
+tff(i2, axiom, accomplishments_differ(largest_empire, unifying_europe)).
+tff(i3, axiom, ![V_x: person, V_y: person]: ((different_time_periods(V_x, V_y) & different_accomplishments(V_x, V_y)) => unlikely_jealous(V_x, V_y))).
+tff(i4, axiom, ![V_x: person, V_y: person]: (unlikely_jealous(V_x, V_y) => final_answer(no))).

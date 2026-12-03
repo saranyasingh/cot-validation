@@ -1,0 +1,504 @@
+{
+  "question": "Question: What do you need to do to use television if it is already turned on?\nChoices:\nA. get wet\nB. open eyes\nC. kill\nD. plug in\nE. first turn on power",
+  "cot": "<paragraph_0>\nTo answer this question, I will follow a step-by-step reasoning process:\n</paragraph_0>\n\n<paragraph_1>\n1. The question asks what needs to be done to use a television that is already turned on.\n</paragraph_1>\n\n<paragraph_2>\n2. Since the television is already turned on, it implies that it is functioning and ready to display content.\n</paragraph_2>\n\n<paragraph_3>\n3. The purpose of a television is to display video and audio signals.\n</paragraph_3>\n\n<paragraph_4>\n4. To view the television, one needs to have it in a state where it can receive and display content.\n</paragraph_4>\n\n<paragraph_5>\n5. The only option that aligns with this requirement is to \"plug in\", as plugging in the television is necessary to provide it with power and allow it to function.\n</paragraph_5>\n\n<paragraph_6>\nTherefore, the correct answer is D. plug in.\n</paragraph_6>",
+  "sorts": {
+    "device": {
+      "description": "a device"
+    },
+    "option": {
+      "description": "an answer option"
+    },
+    "action": {
+      "description": "an action that could be taken"
+    },
+    "option_set": {
+      "description": "a set of answer options"
+    }
+  },
+  "entities": {
+    "tv": {
+      "sort": "device",
+      "name": "television"
+    },
+    "option_d": {
+      "sort": "option",
+      "name": "D"
+    },
+    "plug_in": {
+      "sort": "action",
+      "name": "plug in"
+    },
+    "answer_options": {
+      "sort": "option_set",
+      "name": "answer options"
+    }
+  },
+  "relations": {
+    "question_asks_use": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "the question asks what needs to be done to use {d} that is already turned on"
+    },
+    "turned_on": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "{d} is turned on"
+    },
+    "functioning_ready": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "{d} is functioning and ready to display content"
+    },
+    "purpose_display_signals": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "the purpose of {d} is to display video and audio signals"
+    },
+    "to_view": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "one wants to view {d}"
+    },
+    "needs_receive_display_state": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "{d} needs to be in a state where it can receive and display content"
+    },
+    "plug_in_necessary_for_power": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "plugging in {d} is necessary to provide it with power and allow it to function"
+    },
+    "needs_plugging": {
+      "slots": [
+        [
+          "d",
+          "device"
+        ]
+      ],
+      "sentence": "{d} still needs to be plugged in to receive power and function"
+    },
+    "only_aligning_option": {
+      "slots": [
+        [
+          "a",
+          "action"
+        ]
+      ],
+      "sentence": "{a} is the only option that aligns with the requirement"
+    },
+    "option_action": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ],
+        [
+          "a",
+          "action"
+        ]
+      ],
+      "sentence": "answer option {o} is {a}"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ]
+      ],
+      "sentence": "the correct answer is {o}"
+    },
+    "answer_option": {
+      "slots": [
+        [
+          "s",
+          "option_set"
+        ],
+        [
+          "a",
+          "action"
+        ]
+      ],
+      "sentence": "{a} is one of the {s}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The question asks what needs to be done to use a television that is already turned on.",
+      "cot_quote": "The question asks what needs to be done to use a television that is already turned on.",
+      "content": {
+        "relation": "question_asks_use",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "What do you need to do to use television if it is already turned on?",
+      "label": "assumption",
+      "english": "The question asks what needs to be done to use television that is already turned on."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The television is already turned on.",
+      "cot_quote": "Since the television is already turned on",
+      "content": {
+        "relation": "turned_on",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": "if it is already turned on",
+      "label": "assumption",
+      "english": "Television is turned on."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "The television is functioning and ready to display content.",
+      "cot_quote": "it implies that it is functioning and ready to display content.",
+      "content": {
+        "relation": "functioning_ready",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C3",
+      "label": "derived",
+      "english": "Television is functioning and ready to display content."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "The purpose of a television is to display video and audio signals.",
+      "cot_quote": "The purpose of a television is to display video and audio signals.",
+      "content": {
+        "relation": "purpose_display_signals",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "The purpose of television is to display video and audio signals."
+    },
+    "C5": {
+      "shape": "rule",
+      "text": "To view the television, one needs to have it in a state where it can receive and display content.",
+      "cot_quote": "To view the television, one needs to have it in a state where it can receive and display content.",
+      "content": {
+        "vars": {
+          "d": "device"
+        },
+        "if": [
+          {
+            "relation": "to_view",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "needs_receive_display_state",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any device d: if one wants to view d, then d needs to be in a state where it can receive and display content."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Plugging in the television is necessary to provide it with power and allow it to function.",
+      "cot_quote": "plugging in the television is necessary to provide it with power and allow it to function.",
+      "content": {
+        "relation": "plug_in_necessary_for_power",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Plugging in television is necessary to provide it with power and allow it to function."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "The only option that aligns with this requirement is to \"plug in\".",
+      "cot_quote": "The only option that aligns with this requirement is to \"plug in\"",
+      "content": {
+        "relation": "only_aligning_option",
+        "args": [
+          "plug_in"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "Plug in is the only option that aligns with the requirement."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "The correct answer is D. plug in.",
+      "cot_quote": "Therefore, the correct answer is D. plug in.",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "option_d"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "The correct answer is D."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "If a television is turned on, then it is functioning and ready to display content.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "d": "device"
+        },
+        "if": [
+          {
+            "relation": "turned_on",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "functioning_ready",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any device d: if d is turned on, then d is functioning and ready to display content."
+    },
+    "I2": {
+      "shape": "closure",
+      "text": "None of the other answer options satisfies the requirement of putting the television in a state where it can receive and display content; only \"plug in\" does.",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "answer_options",
+        "relation": "answer_option",
+        "members": [
+          "plug_in"
+        ]
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "The only X such that \"X is one of the answer options\" are plug in; there are no others."
+    },
+    "I3": {
+      "shape": "fact",
+      "text": "Even though the television is turned on, it still needs to be plugged in to receive power and function.",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "needs_plugging",
+        "args": [
+          "tv"
+        ],
+        "negated": false
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "Television still needs to be plugged in to receive power and function."
+    },
+    "I4": {
+      "shape": "rule",
+      "text": "If an option is the only one that meets the requirement, it is the correct answer to the question.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "o": "option",
+          "a": "action"
+        },
+        "if": [
+          {
+            "relation": "only_aligning_option",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "relation": "option_action",
+            "args": [
+              "o",
+              "a"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "o"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I4",
+      "label": "assumption",
+      "english": "For any option o, any action a: if a is the only option that aligns with the requirement and answer option o is a, then the correct answer is o."
+    },
+    "I5": {
+      "shape": "fact",
+      "text": "Answer option D is \"plug in\".",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "option_action",
+        "args": [
+          "option_d",
+          "plug_in"
+        ],
+        "negated": false
+      },
+      "id": "I5",
+      "label": "assumption",
+      "english": "Answer option D is plug in."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Since the television is already on, it is functioning and ready to display content.",
+      "premises": [
+        "C2"
+      ],
+      "warrant": "I1",
+      "conclusion": "C3",
+      "stated_computation": null,
+      "cot_quote": "Since the television is already turned on, it implies that it is functioning and ready to display content.",
+      "id": "S1",
+      "english": "Because television is turned on; and since for any device d: if d is turned on, then d is functioning and ready to display content: television is functioning and ready to display content.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "d": "tv"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Given the viewing requirement and that plugging in provides power, plug in is the only option that aligns.",
+      "premises": [
+        "C5",
+        "C6",
+        "I3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "The only option that aligns with this requirement is to \"plug in\", as plugging in the television is necessary to provide it with power and allow it to function.",
+      "id": "S2",
+      "english": "Because for any device d: if one wants to view d, then d needs to be in a state where it can receive and display content; and plugging in television is necessary to provide it with power and allow it to function; and television still needs to be plugged in to receive power and function; and since the only X such that \"X is one of the answer options\" are plug in; there are no others: plug in is the only option that aligns with the requirement.",
+      "status": "gap",
+      "status_detail": "C5 must be a fact for move 'apply'",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Therefore the correct answer is D. plug in.",
+      "premises": [
+        "C7",
+        "I5"
+      ],
+      "warrant": "I4",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Therefore, the correct answer is D. plug in.",
+      "id": "S3",
+      "english": "Because plug in is the only option that aligns with the requirement; and answer option D is plug in; and since for any option o, any action a: if a is the only option that aligns with the requirement and answer option o is a, then the correct answer is o: the correct answer is D.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "a": "plug_in",
+        "o": "option_d"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

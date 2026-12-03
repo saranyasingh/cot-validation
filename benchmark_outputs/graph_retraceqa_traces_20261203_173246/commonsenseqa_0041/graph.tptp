@@ -1,0 +1,41 @@
+% Declarations
+tff(choice_type, type, choice: $tType).
+tff(choice_set_type, type, choice_set: $tType).
+tff(person_type, type, person: $tType).
+tff(john_decl, type, john: person).
+tff(closet_decl, type, closet: choice).
+tff(under_bed_decl, type, under_bed: choice).
+tff(television_decl, type, television: choice).
+tff(attic_decl, type, attic: choice).
+tff(most_buildings_decl, type, most_buildings: choice).
+tff(answer_choices_decl, type, answer_choices: choice_set).
+tff(choices_abde_decl, type, choices_abde: choice_set).
+tff(wants_clean_all_dust_decl, type, wants_clean_all_dust: person > $o).
+tff(wants_clean_every_area_decl, type, wants_clean_every_area: person > $o).
+tff(unrelated_to_living_space_decl, type, unrelated_to_living_space: choice_set > $o).
+tff(eliminated_decl, type, eliminated: choice_set > $o).
+tff(most_likely_place_decl, type, most_likely_place: (choice * person) > $o).
+tff(choice_of_decl, type, choice_of: (choice_set * choice) > $o).
+tff(exactly_one_correct_decl, type, exactly_one_correct: choice_set > $o).
+tff(closet_neq_under_bed, axiom, closet != under_bed).
+tff(closet_neq_television, axiom, closet != television).
+tff(closet_neq_attic, axiom, closet != attic).
+tff(closet_neq_most_buildings, axiom, closet != most_buildings).
+tff(under_bed_neq_television, axiom, under_bed != television).
+tff(under_bed_neq_attic, axiom, under_bed != attic).
+tff(under_bed_neq_most_buildings, axiom, under_bed != most_buildings).
+tff(television_neq_attic, axiom, television != attic).
+tff(television_neq_most_buildings, axiom, television != most_buildings).
+tff(attic_neq_most_buildings, axiom, attic != most_buildings).
+tff(answer_choices_neq_choices_abde, axiom, answer_choices != choices_abde).
+
+% Statements
+tff(c1, axiom, wants_clean_all_dust(john)).
+tff(c2, lemma, wants_clean_every_area(john)).
+tff(c3, axiom, ![V_x: person, V_c: choice_set]: ((wants_clean_every_area(V_x) & unrelated_to_living_space(V_c)) => eliminated(V_c))).
+tff(c4, lemma, eliminated(choices_abde)).
+tff(c5, lemma, most_likely_place(television, john)).
+tff(i1, axiom, ![V_m: choice]: (choice_of(answer_choices, V_m) <=> (V_m = closet | V_m = under_bed | V_m = television | V_m = attic | V_m = most_buildings))).
+tff(i2, axiom, exactly_one_correct(answer_choices)).
+tff(i3, axiom, ![V_x: person]: (wants_clean_all_dust(V_x) => wants_clean_every_area(V_x))).
+tff(i4, axiom, unrelated_to_living_space(choices_abde)).

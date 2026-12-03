@@ -1,0 +1,459 @@
+{
+  "question": "Question: Pasta may be cooked in water when\nChoices:\nA. the water is warm\nB. the water is on the stove\nC. water is bubbling from applied warmth\nD. the pasta is very fresh",
+  "cot": "<paragraph_0>\nThe reasoning process to answer this question involves considering the properties of pasta and the effects of cooking methods on its texture and quality.\n</paragraph_0>\n\n<paragraph_1>\n1. **Understanding the properties of pasta**: Pasta is a type of food made from wheat flour and water. When cooked, it should have a uniform texture and taste.\n</paragraph_1>\n\n<paragraph_2>\n2. **Effects of cooking methods on pasta**:\n</paragraph_2>\n\n<paragraph_3>\n- Cooking pasta in water can cause it to absorb excess water and swell, which might lead to a mushy texture.\n</paragraph_3>\n\n<paragraph_4>\n- Cooking pasta in the stove (B) can also lead to overcooking, which may result in a rubbery texture.\n</paragraph_4>\n\n<paragraph_5>\n- Bubbling from applied warmth (C) refers to boiling, which is a common method for cooking pasta, but it's essential to ensure that the water is not boiling vigorously, as this can also lead to overcooking.\n</paragraph_5>\n\n<paragraph_6>\n- Freshness of the pasta (D) does not directly impact its texture when cooked; however, it may affect the cooking time.\n</paragraph_6>\n\n<paragraph_7>\n3. **Choosing the best option**: Considering the properties and effects of cooking methods on pasta, the best option that ensures a good texture without overcooking is to cook the pasta in water. Water helps to cook the pasta evenly and quickly without absorbing too much water, which can result in a well-cooked and smooth texture.\n</paragraph_7>\n\n<paragraph_8>\nTherefore, the best answer is A.\n</paragraph_8>",
+  "sorts": {
+    "food": {
+      "description": "a food"
+    },
+    "option": {
+      "description": "an answer option or cooking approach"
+    },
+    "option_set": {
+      "description": "a set of answer options"
+    },
+    "drawback": {
+      "description": "a cooking problem or drawback"
+    }
+  },
+  "entities": {
+    "pasta": {
+      "sort": "food",
+      "name": "Pasta"
+    },
+    "cook_in_water": {
+      "sort": "option",
+      "name": "Cook in water"
+    },
+    "stove": {
+      "sort": "option",
+      "name": "Stove"
+    },
+    "boiling": {
+      "sort": "option",
+      "name": "Boiling"
+    },
+    "freshness": {
+      "sort": "option",
+      "name": "Freshness"
+    },
+    "option_a": {
+      "sort": "option",
+      "name": "A"
+    },
+    "all_options": {
+      "sort": "option_set",
+      "name": "Answer options"
+    },
+    "mushy_texture": {
+      "sort": "drawback",
+      "name": "Mushy texture"
+    },
+    "overcooking": {
+      "sort": "drawback",
+      "name": "Overcooking"
+    }
+  },
+  "relations": {
+    "made_from_flour_and_water": {
+      "slots": [
+        [
+          "food",
+          "food"
+        ]
+      ],
+      "sentence": "{food} is a food made from wheat flour and water"
+    },
+    "uniform_texture_when_cooked": {
+      "slots": [
+        [
+          "food",
+          "food"
+        ]
+      ],
+      "sentence": "{food} should have a uniform texture and taste when cooked"
+    },
+    "has_drawback": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ],
+        [
+          "drawback",
+          "drawback"
+        ]
+      ],
+      "sentence": "cooking pasta with {option} can lead to {drawback}"
+    },
+    "common_cooking_method": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} is a common method for cooking pasta"
+    },
+    "affects_only_cooking_time": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} does not directly impact texture when cooked but may affect cooking time"
+    },
+    "yields_good_texture": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} yields a well-cooked, smooth texture without overcooking"
+    },
+    "best_option": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} is the best option for good texture without overcooking"
+    },
+    "same_option": {
+      "slots": [
+        [
+          "first",
+          "option"
+        ],
+        [
+          "second",
+          "option"
+        ]
+      ],
+      "sentence": "answer option {first} is {second}"
+    },
+    "best_answer": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "the best answer is {option}"
+    },
+    "option_in_set": {
+      "slots": [
+        [
+          "whole",
+          "option_set"
+        ],
+        [
+          "member",
+          "option"
+        ]
+      ],
+      "sentence": "{member} is one of the options in {whole}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Pasta is a type of food made from wheat flour and water.",
+      "cot_quote": "Pasta is a type of food made from wheat flour and water.",
+      "content": {
+        "relation": "made_from_flour_and_water",
+        "args": [
+          "pasta"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Pasta is a food made from wheat flour and water."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "When cooked, pasta should have a uniform texture and taste.",
+      "cot_quote": "When cooked, it should have a uniform texture and taste.",
+      "content": {
+        "relation": "uniform_texture_when_cooked",
+        "args": [
+          "pasta"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Pasta should have a uniform texture and taste when cooked."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Cooking pasta in water can cause it to absorb excess water and swell, which might lead to a mushy texture.",
+      "cot_quote": "Cooking pasta in water can cause it to absorb excess water and swell, which might lead to a mushy texture.",
+      "content": {
+        "relation": "has_drawback",
+        "args": [
+          "cook_in_water",
+          "mushy_texture"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cooking pasta with Cook in water can lead to Mushy texture."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Cooking pasta in the stove (B) can lead to overcooking, which may result in a rubbery texture.",
+      "cot_quote": "Cooking pasta in the stove (B) can also lead to overcooking, which may result in a rubbery texture.",
+      "content": {
+        "relation": "has_drawback",
+        "args": [
+          "stove",
+          "overcooking"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cooking pasta with Stove can lead to Overcooking."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Bubbling from applied warmth (C) refers to boiling, which is a common method for cooking pasta.",
+      "cot_quote": "Bubbling from applied warmth (C) refers to boiling, which is a common method for cooking pasta",
+      "content": {
+        "relation": "common_cooking_method",
+        "args": [
+          "boiling"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Boiling is a common method for cooking pasta."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Vigorously boiling water can lead to overcooking of pasta.",
+      "cot_quote": "it's essential to ensure that the water is not boiling vigorously, as this can also lead to overcooking.",
+      "content": {
+        "relation": "has_drawback",
+        "args": [
+          "boiling",
+          "overcooking"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cooking pasta with Boiling can lead to Overcooking."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Freshness of the pasta (D) does not directly impact its texture when cooked, but may affect cooking time.",
+      "cot_quote": "Freshness of the pasta (D) does not directly impact its texture when cooked; however, it may affect the cooking time.",
+      "content": {
+        "relation": "affects_only_cooking_time",
+        "args": [
+          "freshness"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Freshness does not directly impact texture when cooked but may affect cooking time."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "Water helps to cook the pasta evenly and quickly without absorbing too much water, resulting in a well-cooked and smooth texture.",
+      "cot_quote": "Water helps to cook the pasta evenly and quickly without absorbing too much water, which can result in a well-cooked and smooth texture.",
+      "content": {
+        "relation": "yields_good_texture",
+        "args": [
+          "cook_in_water"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C8",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cook in water yields a well-cooked, smooth texture without overcooking."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "The best option that ensures a good texture without overcooking is to cook the pasta in water.",
+      "cot_quote": "the best option that ensures a good texture without overcooking is to cook the pasta in water.",
+      "content": {
+        "relation": "best_option",
+        "args": [
+          "cook_in_water"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C9",
+      "label": "derived",
+      "english": "Cook in water is the best option for good texture without overcooking."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "The best answer is A.",
+      "cot_quote": "Therefore, the best answer is A.",
+      "content": {
+        "relation": "best_answer",
+        "args": [
+          "option_a"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "The best answer is A."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "Answer option A is 'cook the pasta in water'.",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "same_option",
+        "args": [
+          "option_a",
+          "cook_in_water"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Answer option A is Cook in water."
+    },
+    "I2": {
+      "shape": "closure",
+      "text": "The options considered (water, stove, boiling/bubbling from applied warmth, freshness) are all of the answer options.",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "all_options",
+        "relation": "option_in_set",
+        "members": [
+          "cook_in_water",
+          "stove",
+          "boiling",
+          "freshness"
+        ]
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "The only X such that \"X is one of the options in Answer options\" are Cook in water, Stove, Boiling and Freshness; there are no others."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "The best option is the one that yields a good, uniform texture without overcooking, so an option that avoids the drawbacks of the others is best.",
+      "kind": "normative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "o": "option"
+        },
+        "if": [
+          {
+            "relation": "yields_good_texture",
+            "args": [
+              "o"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "best_option",
+            "args": [
+              "o"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any option o: if o yields a well-cooked, smooth texture without overcooking, then o is the best option for good texture without overcooking."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Considering the properties and effects of cooking methods, cooking in water is the best option for good texture without overcooking.",
+      "premises": [
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "I2"
+      ],
+      "warrant": "I3",
+      "conclusion": "C9",
+      "stated_computation": null,
+      "cot_quote": "Considering the properties and effects of cooking methods on pasta, the best option that ensures a good texture without overcooking is to cook the pasta in water.",
+      "id": "S1",
+      "english": "Because Pasta should have a uniform texture and taste when cooked; and cooking pasta with Cook in water can lead to Mushy texture; and cooking pasta with Stove can lead to Overcooking; and cooking pasta with Boiling can lead to Overcooking; and Freshness does not directly impact texture when cooked but may affect cooking time; and Cook in water yields a well-cooked, smooth texture without overcooking; and the only X such that \"X is one of the options in Answer options\" are Cook in water, Stove, Boiling and Freshness; there are no others; and since for any option o: if o yields a well-cooked, smooth texture without overcooking, then o is the best option for good texture without overcooking: Cook in water is the best option for good texture without overcooking.",
+      "status": "gap",
+      "status_detail": "I2 must be a fact for move 'apply'",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Therefore, the best answer is A.",
+      "premises": [
+        "C9"
+      ],
+      "warrant": "I1",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Therefore, the best answer is A.",
+      "id": "S2",
+      "english": "Because Cook in water is the best option for good texture without overcooking; and since answer option A is Cook in water: the best answer is A.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

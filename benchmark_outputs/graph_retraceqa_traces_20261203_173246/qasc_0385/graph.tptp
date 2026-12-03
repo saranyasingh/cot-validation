@@ -1,0 +1,45 @@
+% Declarations
+tff(choice_type, type, choice: $tType).
+tff(material_type, type, material: $tType).
+tff(property_type, type, property: $tType).
+tff(question_type, type, question: $tType).
+tff(topic_type, type, topic: $tType).
+tff(the_question_decl, type, the_question: question).
+tff(material_effect_decl, type, material_effect: topic).
+tff(choice_g_decl, type, choice_g: choice).
+tff(choice_b_decl, type, choice_b: choice).
+tff(choice_d_decl, type, choice_d: choice).
+tff(choices_acefh_decl, type, choices_acefh: choice).
+tff(frequency_range_decl, type, frequency_range: property).
+tff(asks_about_decl, type, asks_about: (question * topic) > $o).
+tff(asks_what_changes_decl, type, asks_what_changes: question > $o).
+tff(sound_passes_through_decl, type, sound_passes_through: material > $o).
+tff(changes_sound_behavior_decl, type, changes_sound_behavior: material > $o).
+tff(unrelated_to_changed_properties_decl, type, unrelated_to_changed_properties: choice > $o).
+tff(too_vague_decl, type, too_vague: choice > $o).
+tff(involved_in_process_decl, type, involved_in_process: choice > $o).
+tff(correct_answer_decl, type, correct_answer: choice > $o).
+tff(affected_by_material_decl, type, affected_by_material: property > $o).
+tff(propagation_change_alters_decl, type, propagation_change_alters: property > $o).
+tff(corresponds_to_decl, type, corresponds_to: (choice * property) > $o).
+tff(choice_g_neq_choice_b, axiom, choice_g != choice_b).
+tff(choice_g_neq_choice_d, axiom, choice_g != choice_d).
+tff(choice_g_neq_choices_acefh, axiom, choice_g != choices_acefh).
+tff(choice_b_neq_choice_d, axiom, choice_b != choice_d).
+tff(choice_b_neq_choices_acefh, axiom, choice_b != choices_acefh).
+tff(choice_d_neq_choices_acefh, axiom, choice_d != choices_acefh).
+
+% Statements
+tff(c1, axiom, asks_about(the_question, material_effect)).
+tff(c2, axiom, ![V_m: material]: (sound_passes_through(V_m) => changes_sound_behavior(V_m))).
+tff(c3, axiom, ![V_c: choice, V_p: property]: ((affected_by_material(V_p) & propagation_change_alters(V_p) & corresponds_to(V_c, V_p)) => correct_answer(V_c))).
+tff(c4, axiom, unrelated_to_changed_properties(choices_acefh)).
+tff(c5, axiom, too_vague(choice_d)).
+tff(c6, lemma, ~correct_answer(choice_g)).
+tff(c7, axiom, asks_what_changes(the_question)).
+tff(c8, axiom, affected_by_material(frequency_range)).
+tff(c9, axiom, propagation_change_alters(frequency_range)).
+tff(c10, lemma, correct_answer(choice_b)).
+tff(i1, axiom, involved_in_process(choice_g)).
+tff(i2, axiom, ![V_c: choice, V_q: question]: ((asks_what_changes(V_q) & involved_in_process(V_c)) => ~correct_answer(V_c))).
+tff(i3, axiom, corresponds_to(choice_b, frequency_range)).

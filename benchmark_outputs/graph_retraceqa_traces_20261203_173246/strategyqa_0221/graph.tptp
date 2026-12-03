@@ -1,0 +1,32 @@
+% Declarations
+tff(album_type, type, album: $tType).
+tff(artist_type, type, artist: $tType).
+tff(snoop_dogg_decl, type, snoop_dogg: artist).
+tff(doggystyle_decl, type, doggystyle: album).
+tff(artists_generally_decl, type, artists_generally: artist).
+tff(albums_generally_decl, type, albums_generally: album).
+tff(question_about_album_of_decl, type, question_about_album_of: artist > $o).
+tff(asked_about_debut_decl, type, asked_about_debut: artist > $o).
+tff(notable_album_year_decl, type, notable_album_year: (artist * album * $rat) > $o).
+tff(typically_releases_on_weekends_decl, type, typically_releases_on_weekends: artist > $o).
+tff(album_weekend_release_common_decl, type, album_weekend_release_common: album > $o).
+tff(has_released_on_weekend_decl, type, has_released_on_weekend: artist > $o).
+tff(debut_album_decl, type, debut_album: (album * artist) > $o).
+tff(released_on_weekend_decl, type, released_on_weekend: album > $o).
+tff(answer_yes_decl, type, answer_yes: album > $o).
+tff(snoop_dogg_neq_artists_generally, axiom, snoop_dogg != artists_generally).
+tff(doggystyle_neq_albums_generally, axiom, doggystyle != albums_generally).
+
+% Statements
+tff(c1, axiom, question_about_album_of(snoop_dogg)).
+tff(c2, axiom, asked_about_debut(snoop_dogg)).
+tff(c3, axiom, notable_album_year(snoop_dogg, doggystyle, 1993/1)).
+tff(c4, axiom, typically_releases_on_weekends(artists_generally)).
+tff(c5, axiom, album_weekend_release_common(albums_generally)).
+tff(c6, lemma, has_released_on_weekend(snoop_dogg)).
+tff(c7, lemma, released_on_weekend(doggystyle)).
+tff(c8, lemma, ~answer_yes(doggystyle)).
+tff(i1, axiom, ![V_g: artist, V_a: album, V_x: artist]: ((typically_releases_on_weekends(V_g) & album_weekend_release_common(V_a)) => has_released_on_weekend(V_x))).
+tff(i2, axiom, ![V_x: artist, V_g: album, V_a: album, V_y: $rat]: ((has_released_on_weekend(V_x) & album_weekend_release_common(V_g) & notable_album_year(V_x, V_a, V_y) & debut_album(V_a, V_x)) => released_on_weekend(V_a))).
+tff(i3, axiom, debut_album(doggystyle, snoop_dogg)).
+tff(i4, axiom, ![V_a: album]: (released_on_weekend(V_a) => answer_yes(V_a))).

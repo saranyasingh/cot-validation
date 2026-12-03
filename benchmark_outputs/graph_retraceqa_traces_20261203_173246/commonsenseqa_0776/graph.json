@@ -1,0 +1,483 @@
+{
+  "question": "Question: What is the primary purpose of cars?\nChoices:\nA. cost money\nB. slow down\nC. move people\nD. turn right\nE. get girls",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\n1. The question asks about the primary purpose of cars.\n</paragraph_1>\n\n<paragraph_2>\n2. We need to consider the options provided and find the one that best represents the main function of cars.\n</paragraph_2>\n\n<paragraph_3>\n3. Option A states that cars cost money, but this is a secondary purpose and not the primary one.\n</paragraph_3>\n\n<paragraph_4>\n4. Option B states that cars slow down, but this is a secondary purpose and not the primary one.\n</paragraph_4>\n\n<paragraph_5>\n5. Option C states that cars move people, which is the primary function of cars.\n</paragraph_5>\n\n<paragraph_6>\n6. Option D states that cars turn right, but this is a secondary purpose and not the primary one.\n</paragraph_6>\n\n<paragraph_7>\n7. Option E states that cars get girls, but this is a secondary purpose and not the primary one.\n</paragraph_7>\n\n<paragraph_8>\nFinal answer: C. move people\n</paragraph_8>",
+  "sorts": {
+    "option": {
+      "description": "an answer option"
+    },
+    "function": {
+      "description": "something cars do or are used for"
+    }
+  },
+  "entities": {
+    "option_a": {
+      "sort": "option",
+      "name": "A"
+    },
+    "option_b": {
+      "sort": "option",
+      "name": "B"
+    },
+    "option_c": {
+      "sort": "option",
+      "name": "C"
+    },
+    "option_d": {
+      "sort": "option",
+      "name": "D"
+    },
+    "option_e": {
+      "sort": "option",
+      "name": "E"
+    },
+    "cost_money": {
+      "sort": "function",
+      "name": "cost money"
+    },
+    "slow_down": {
+      "sort": "function",
+      "name": "slow down"
+    },
+    "move_people": {
+      "sort": "function",
+      "name": "move people"
+    },
+    "turn_right": {
+      "sort": "function",
+      "name": "turn right"
+    },
+    "get_girls": {
+      "sort": "function",
+      "name": "get girls"
+    }
+  },
+  "relations": {
+    "option_states": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ],
+        [
+          "function",
+          "function"
+        ]
+      ],
+      "sentence": "Option {option} states that cars {function}"
+    },
+    "is_secondary": {
+      "slots": [
+        [
+          "function",
+          "function"
+        ]
+      ],
+      "sentence": "{function} is a secondary purpose of cars and not the primary one"
+    },
+    "is_primary": {
+      "slots": [
+        [
+          "function",
+          "function"
+        ]
+      ],
+      "sentence": "{function} is the primary function of cars"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "The answer is option {option}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Option A states that cars cost money",
+      "cot_quote": "Option A states that cars cost money",
+      "content": {
+        "relation": "option_states",
+        "args": [
+          "option_a",
+          "cost_money"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "A. cost money",
+      "label": "assumption",
+      "english": "Option A states that cars cost money."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Cars costing money is a secondary purpose and not the primary one",
+      "cot_quote": "but this is a secondary purpose and not the primary one",
+      "content": {
+        "relation": "is_secondary",
+        "args": [
+          "cost_money"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C2",
+      "label": "derived",
+      "english": "Cost money is a secondary purpose of cars and not the primary one."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Option B states that cars slow down",
+      "cot_quote": "Option B states that cars slow down",
+      "content": {
+        "relation": "option_states",
+        "args": [
+          "option_b",
+          "slow_down"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": "B. slow down",
+      "label": "assumption",
+      "english": "Option B states that cars slow down."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Cars slowing down is a secondary purpose and not the primary one",
+      "cot_quote": "Option B states that cars slow down, but this is a secondary purpose and not the primary one.",
+      "content": {
+        "relation": "is_secondary",
+        "args": [
+          "slow_down"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "Slow down is a secondary purpose of cars and not the primary one."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Option C states that cars move people",
+      "cot_quote": "Option C states that cars move people",
+      "content": {
+        "relation": "option_states",
+        "args": [
+          "option_c",
+          "move_people"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": "C. move people",
+      "label": "assumption",
+      "english": "Option C states that cars move people."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Moving people is the primary function of cars",
+      "cot_quote": "which is the primary function of cars",
+      "content": {
+        "relation": "is_primary",
+        "args": [
+          "move_people"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "Move people is the primary function of cars."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Option D states that cars turn right",
+      "cot_quote": "Option D states that cars turn right",
+      "content": {
+        "relation": "option_states",
+        "args": [
+          "option_d",
+          "turn_right"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": "D. turn right",
+      "label": "assumption",
+      "english": "Option D states that cars turn right."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "Cars turning right is a secondary purpose and not the primary one",
+      "cot_quote": "Option D states that cars turn right, but this is a secondary purpose and not the primary one.",
+      "content": {
+        "relation": "is_secondary",
+        "args": [
+          "turn_right"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "Turn right is a secondary purpose of cars and not the primary one."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "Option E states that cars get girls",
+      "cot_quote": "Option E states that cars get girls",
+      "content": {
+        "relation": "option_states",
+        "args": [
+          "option_e",
+          "get_girls"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C9",
+      "question_quote": "E. get girls",
+      "label": "assumption",
+      "english": "Option E states that cars get girls."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "Cars getting girls is a secondary purpose and not the primary one",
+      "cot_quote": "Option E states that cars get girls, but this is a secondary purpose and not the primary one.",
+      "content": {
+        "relation": "is_secondary",
+        "args": [
+          "get_girls"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "Get girls is a secondary purpose of cars and not the primary one."
+    },
+    "C11": {
+      "shape": "fact",
+      "text": "The answer is C, move people",
+      "cot_quote": "Final answer: C. move people",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "option_c"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C11",
+      "label": "derived",
+      "english": "The answer is option C."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "A car's primary function is the main thing it is built and used for, which is transporting people",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "is_primary",
+        "args": [
+          "move_people"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Move people is the primary function of cars."
+    },
+    "I2": {
+      "shape": "fact",
+      "text": "Costing money, slowing down, turning right and getting girls are incidental features or side effects of cars, not what cars are mainly built and used for",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "is_secondary",
+        "args": [
+          "cost_money"
+        ],
+        "negated": false
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "Cost money is a secondary purpose of cars and not the primary one."
+    },
+    "I3": {
+      "shape": "fact",
+      "text": "The correct answer to the question is the option that states the primary purpose of cars",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "o": "option",
+          "f": "function"
+        },
+        "if": [
+          {
+            "relation": "option_states",
+            "args": [
+              "o",
+              "f"
+            ]
+          },
+          {
+            "relation": "is_primary",
+            "args": [
+              "f"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "o"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "[unknown relation None]."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Option A is a secondary purpose, not primary",
+      "premises": [
+        "C1"
+      ],
+      "warrant": "I2",
+      "conclusion": "C2",
+      "stated_computation": null,
+      "cot_quote": "Option A states that cars cost money, but this is a secondary purpose and not the primary one.",
+      "id": "S1",
+      "english": "Because Option A states that cars cost money; and since cost money is a secondary purpose of cars and not the primary one: cost money is a secondary purpose of cars and not the primary one.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Option B is a secondary purpose, not primary",
+      "premises": [
+        "C3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "Option B states that cars slow down, but this is a secondary purpose and not the primary one.",
+      "id": "S2",
+      "english": "Because Option B states that cars slow down; and since cost money is a secondary purpose of cars and not the primary one: slow down is a secondary purpose of cars and not the primary one.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Option C is the primary function",
+      "premises": [
+        "C5"
+      ],
+      "warrant": "I1",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "Option C states that cars move people, which is the primary function of cars.",
+      "id": "S3",
+      "english": "Because Option C states that cars move people; and since move people is the primary function of cars: move people is the primary function of cars.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S4": {
+      "move": "apply",
+      "text": "Option D is a secondary purpose, not primary",
+      "premises": [
+        "C7"
+      ],
+      "warrant": "I2",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Option D states that cars turn right, but this is a secondary purpose and not the primary one.",
+      "id": "S4",
+      "english": "Because Option D states that cars turn right; and since cost money is a secondary purpose of cars and not the primary one: turn right is a secondary purpose of cars and not the primary one.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S5": {
+      "move": "apply",
+      "text": "Option E is a secondary purpose, not primary",
+      "premises": [
+        "C9"
+      ],
+      "warrant": "I2",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Option E states that cars get girls, but this is a secondary purpose and not the primary one.",
+      "id": "S5",
+      "english": "Because Option E states that cars get girls; and since cost money is a secondary purpose of cars and not the primary one: get girls is a secondary purpose of cars and not the primary one.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S6": {
+      "move": "apply",
+      "text": "Since moving people is the primary function, the answer is C",
+      "premises": [
+        "C6",
+        "C5"
+      ],
+      "warrant": "I3",
+      "conclusion": "C11",
+      "stated_computation": null,
+      "cot_quote": "Final answer: C. move people",
+      "id": "S6",
+      "english": "Because move people is the primary function of cars; and Option C states that cars move people; and since [unknown relation None]: The answer is option C.",
+      "status": "gap",
+      "status_detail": "could not match: KeyError('relation')",
+      "binding": {},
+      "prover": "error",
+      "prover_detail": "could not compile step: KeyError('relation')"
+    }
+  },
+  "errors": [
+    "I3: relation 'None' is not declared"
+  ]
+}

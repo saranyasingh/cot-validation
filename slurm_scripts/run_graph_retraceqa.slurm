@@ -53,7 +53,9 @@ PYTHON="${PYTHON:-$(command -v python3 2>/dev/null || command -v python 2>/dev/n
 
 export PATH="$SLURM_SUBMIT_DIR/bin:${PATH:-}"
 export PYTHONPATH="$REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}"
-export VAMPIRE_PATH="${VAMPIRE_PATH:-$REPO_ROOT/tools/vampire}"
+if [ -z "${VAMPIRE_PATH:-}" ] && [ -x "$REPO_ROOT/tools/linux/vampire" ]; then
+    export VAMPIRE_PATH="$REPO_ROOT/tools/linux/vampire"
+fi
 
 ARGS=( -m graph_pipeline.retraceqa_benchmark --mode "$MODE"
        --client "$CLIENT" --verifier "$VERIFIER"

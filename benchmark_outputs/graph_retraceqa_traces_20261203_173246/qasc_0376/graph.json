@@ -1,0 +1,464 @@
+{
+  "question": "Question: the work horses of the sponge have tiny hairs that trap what?\nChoices:\nA. tissue\nB. keratin\nC. particles\nD. light\nE. cartilage\nF. as a base\nG. prokaryotes\nH. antigens",
+  "cot": "<paragraph_0>\nLet's think through this step-by-step:\n</paragraph_0>\n\n<paragraph_1>\n1. First, we need to understand what \"work horses of the sponge\" refers to. In biology, \"sponge\" typically refers to a type of marine animal, and \"work horses\" implies the primary functions or features of these animals.\n</paragraph_1>\n\n<paragraph_2>\n2. Sponges are not like mammals or vertebrates that have fur or hair. Instead, they have a unique method of filtration for feeding, which involves tiny pores and structures.\n</paragraph_2>\n\n<paragraph_3>\n3. To filter food particles from the water they live in, sponges have specialized cells called choanocytes. These cells have hair-like structures called cilia that beat in a coordinated manner to create a current that brings water into the sponge's body.\n</paragraph_3>\n\n<paragraph_4>\n4. These cilia and choanocytes are responsible for trapping and filtering particles in the water. The tiny hairs of the sponge are the key structures that perform this filtration.\n</paragraph_4>\n\n<paragraph_5>\n5. Now, looking at the given options, we need to find the one that best fits the description of what the sponge's tiny hairs trap.\n</paragraph_5>\n\n<paragraph_6>\n6. Among the options, \"particles\" is the only one that makes sense as a trapping mechanism for something that moves through water.\n</paragraph_6>\n\n<paragraph_7>\nTherefore, the correct answer is:\n</paragraph_7>\n\n<paragraph_8>\nC. particles\n</paragraph_8>",
+  "sorts": {
+    "organism": {
+      "description": "a living organism"
+    },
+    "structure": {
+      "description": "a cell or body structure"
+    },
+    "option": {
+      "description": "an answer option"
+    }
+  },
+  "entities": {
+    "sponge": {
+      "sort": "organism",
+      "name": "Sponge"
+    },
+    "choanocytes": {
+      "sort": "structure",
+      "name": "Choanocytes"
+    },
+    "cilia": {
+      "sort": "structure",
+      "name": "Cilia"
+    },
+    "tiny_hairs": {
+      "sort": "structure",
+      "name": "Tiny hairs"
+    },
+    "option_c": {
+      "sort": "option",
+      "name": "C. particles"
+    }
+  },
+  "relations": {
+    "marine_animal": {
+      "slots": [
+        [
+          "organism",
+          "organism"
+        ]
+      ],
+      "sentence": "{organism} is a type of marine animal"
+    },
+    "has_fur": {
+      "slots": [
+        [
+          "organism",
+          "organism"
+        ]
+      ],
+      "sentence": "{organism} has fur or hair"
+    },
+    "unique_filtration": {
+      "slots": [
+        [
+          "organism",
+          "organism"
+        ]
+      ],
+      "sentence": "{organism} has a unique method of filtration for feeding"
+    },
+    "has_cells": {
+      "slots": [
+        [
+          "organism",
+          "organism"
+        ],
+        [
+          "cells",
+          "structure"
+        ]
+      ],
+      "sentence": "{organism} has specialized cells called {cells}"
+    },
+    "has_cilia": {
+      "slots": [
+        [
+          "cells",
+          "structure"
+        ],
+        [
+          "cilia",
+          "structure"
+        ]
+      ],
+      "sentence": "{cells} have hair-like {cilia} that create a water current"
+    },
+    "responsible_for_filtering": {
+      "slots": [
+        [
+          "cells",
+          "structure"
+        ],
+        [
+          "cilia",
+          "structure"
+        ]
+      ],
+      "sentence": "{cilia} and {cells} are responsible for trapping and filtering particles in the water"
+    },
+    "key_filtration_structure": {
+      "slots": [
+        [
+          "structure",
+          "structure"
+        ]
+      ],
+      "sentence": "{structure} are the key structures that perform filtration"
+    },
+    "same_as": {
+      "slots": [
+        [
+          "first",
+          "structure"
+        ],
+        [
+          "second",
+          "structure"
+        ]
+      ],
+      "sentence": "{first} are the same as {second}"
+    },
+    "only_sensible_option": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} is the only option that makes sense as a trapping mechanism"
+    },
+    "names_trapped_substance": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ],
+        [
+          "structure",
+          "structure"
+        ]
+      ],
+      "sentence": "{option} names what the {structure} trap"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "option",
+          "option"
+        ]
+      ],
+      "sentence": "{option} is the correct answer"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "\"Sponge\" typically refers to a type of marine animal, and \"work horses\" implies the primary functions or features of these animals.",
+      "cot_quote": "In biology, \"sponge\" typically refers to a type of marine animal, and \"work horses\" implies the primary functions or features of these animals.",
+      "content": {
+        "relation": "marine_animal",
+        "args": [
+          "sponge"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "the work horses of the sponge",
+      "label": "assumption",
+      "english": "Sponge is a type of marine animal."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Sponges are not like mammals or vertebrates that have fur or hair.",
+      "cot_quote": "Sponges are not like mammals or vertebrates that have fur or hair.",
+      "content": {
+        "relation": "has_fur",
+        "args": [
+          "sponge"
+        ],
+        "negated": true
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "It is not the case that Sponge has fur or hair."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Sponges have a unique method of filtration for feeding, involving tiny pores and structures.",
+      "cot_quote": "they have a unique method of filtration for feeding, which involves tiny pores and structures.",
+      "content": {
+        "relation": "unique_filtration",
+        "args": [
+          "sponge"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Sponge has a unique method of filtration for feeding."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Sponges have specialized cells called choanocytes to filter food particles from the water.",
+      "cot_quote": "sponges have specialized cells called choanocytes.",
+      "content": {
+        "relation": "has_cells",
+        "args": [
+          "sponge",
+          "choanocytes"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Sponge has specialized cells called Choanocytes."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Choanocytes have hair-like cilia that beat in a coordinated manner to create a current that brings water into the sponge's body.",
+      "cot_quote": "These cells have hair-like structures called cilia that beat in a coordinated manner to create a current that brings water into the sponge's body.",
+      "content": {
+        "relation": "has_cilia",
+        "args": [
+          "choanocytes",
+          "cilia"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Choanocytes have hair-like Cilia that create a water current."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "The cilia and choanocytes are responsible for trapping and filtering particles in the water.",
+      "cot_quote": "These cilia and choanocytes are responsible for trapping and filtering particles in the water.",
+      "content": {
+        "relation": "responsible_for_filtering",
+        "args": [
+          "choanocytes",
+          "cilia"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "Cilia and Choanocytes are responsible for trapping and filtering particles in the water."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "The tiny hairs of the sponge are the key structures that perform this filtration.",
+      "cot_quote": "The tiny hairs of the sponge are the key structures that perform this filtration.",
+      "content": {
+        "relation": "key_filtration_structure",
+        "args": [
+          "tiny_hairs"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "Tiny hairs are the key structures that perform filtration."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "Among the options, \"particles\" is the only one that makes sense as a trapping mechanism for something that moves through water.",
+      "cot_quote": "\"particles\" is the only one that makes sense as a trapping mechanism for something that moves through water.",
+      "content": {
+        "relation": "only_sensible_option",
+        "args": [
+          "option_c"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C8",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "C. particles is the only option that makes sense as a trapping mechanism."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "The correct answer is C. particles.",
+      "cot_quote": "C. particles",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "option_c"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C9",
+      "label": "derived",
+      "english": "C. particles is the correct answer."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "Cilia are hair-like structures, so the sponge's tiny hairs are the cilia.",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "same_as",
+        "args": [
+          "tiny_hairs",
+          "cilia"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Tiny hairs are the same as Cilia."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If a current-creating structure brings water into the body and belongs to the cells that filter food, then it takes part in trapping and filtering particles from the water.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "o": "organism",
+          "c": "structure",
+          "h": "structure"
+        },
+        "if": [
+          {
+            "relation": "has_cells",
+            "args": [
+              "o",
+              "c"
+            ]
+          },
+          {
+            "relation": "has_cilia",
+            "args": [
+              "c",
+              "h"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "responsible_for_filtering",
+            "args": [
+              "c",
+              "h"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any organism o, any structures c, h: if o has specialized cells called c and c have hair-like h that create a water current, then h and c are responsible for trapping and filtering particles in the water."
+    },
+    "I3": {
+      "shape": "fact",
+      "text": "The question asks what the sponge's tiny hairs (the work horses) trap, and the answer is the option naming that trapped substance.",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "names_trapped_substance",
+        "args": [
+          "option_c",
+          "tiny_hairs"
+        ],
+        "negated": false
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "C. particles names what the Tiny hairs trap."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Choanocytes with cilia create the water current and filter, so cilia and choanocytes trap and filter particles.",
+      "premises": [
+        "C4",
+        "C5"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "These cilia and choanocytes are responsible for trapping and filtering particles in the water.",
+      "id": "S1",
+      "english": "Because Sponge has specialized cells called Choanocytes; and Choanocytes have hair-like Cilia that create a water current; and since for any organism o, any structures c, h: if o has specialized cells called c and c have hair-like h that create a water current, then h and c are responsible for trapping and filtering particles in the water: Cilia and Choanocytes are responsible for trapping and filtering particles in the water.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "o": "sponge",
+        "c": "choanocytes",
+        "h": "cilia"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Since cilia and choanocytes do the filtering, the tiny hairs are the key filtration structures.",
+      "premises": [
+        "C6"
+      ],
+      "warrant": "I1",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "The tiny hairs of the sponge are the key structures that perform this filtration.",
+      "id": "S2",
+      "english": "Because Cilia and Choanocytes are responsible for trapping and filtering particles in the water; and since Tiny hairs are the same as Cilia: Tiny hairs are the key structures that perform filtration.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "The tiny hairs trap particles, and particles is the only sensible option, so the answer is C.",
+      "premises": [
+        "C7",
+        "C8"
+      ],
+      "warrant": "I3",
+      "conclusion": "C9",
+      "stated_computation": null,
+      "cot_quote": "Therefore, the correct answer is:",
+      "id": "S3",
+      "english": "Because Tiny hairs are the key structures that perform filtration; and C. particles is the only option that makes sense as a trapping mechanism; and since C. particles names what the Tiny hairs trap: C. particles is the correct answer.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,46 @@
+% Declarations
+tff(device_type, type, device: $tType).
+tff(item_type, type, item: $tType).
+tff(option_set_type, type, option_set: $tType).
+tff(place_type, type, place: $tType).
+tff(luggage_store_decl, type, luggage_store: place).
+tff(courtroom_decl, type, courtroom: place).
+tff(airport_decl, type, airport: place).
+tff(office_building_decl, type, office_building: place).
+tff(hand_decl, type, hand: place).
+tff(xray_machine_decl, type, xray_machine: device).
+tff(luggage_decl, type, luggage: item).
+tff(briefcase_decl, type, briefcase: item).
+tff(options_decl, type, options: option_set).
+tff(commonly_inspects_decl, type, commonly_inspects: (device * item) > $o).
+tff(common_form_of_decl, type, common_form_of: (item * item) > $o).
+tff(typically_has_xray_decl, type, typically_has_xray: place > $o).
+tff(briefcase_xray_location_decl, type, briefcase_xray_location: place > $o).
+tff(option_of_decl, type, option_of: (option_set * place) > $o).
+tff(most_logical_setting_decl, type, most_logical_setting: place > $o).
+tff(is_answer_decl, type, is_answer: place > $o).
+tff(luggage_store_neq_courtroom, axiom, luggage_store != courtroom).
+tff(luggage_store_neq_airport, axiom, luggage_store != airport).
+tff(luggage_store_neq_office_building, axiom, luggage_store != office_building).
+tff(luggage_store_neq_hand, axiom, luggage_store != hand).
+tff(courtroom_neq_airport, axiom, courtroom != airport).
+tff(courtroom_neq_office_building, axiom, courtroom != office_building).
+tff(courtroom_neq_hand, axiom, courtroom != hand).
+tff(airport_neq_office_building, axiom, airport != office_building).
+tff(airport_neq_hand, axiom, airport != hand).
+tff(office_building_neq_hand, axiom, office_building != hand).
+tff(luggage_neq_briefcase, axiom, luggage != briefcase).
+
+% Statements
+tff(c1, axiom, commonly_inspects(xray_machine, luggage)).
+tff(c2, axiom, common_form_of(briefcase, luggage)).
+tff(c3, axiom, ~typically_has_xray(luggage_store)).
+tff(c4, axiom, ~typically_has_xray(courtroom)).
+tff(c5, axiom, typically_has_xray(airport)).
+tff(c6, axiom, ~typically_has_xray(office_building)).
+tff(c7, axiom, ~briefcase_xray_location(hand)).
+tff(c8, lemma, most_logical_setting(airport)).
+tff(c9, lemma, is_answer(airport)).
+tff(i1, axiom, ![V_m: place]: (option_of(options, V_m) <=> (V_m = luggage_store | V_m = courtroom | V_m = airport | V_m = office_building | V_m = hand))).
+tff(i2, axiom, ![V_s: option_set, V_x: place]: ((option_of(V_s, V_x) & typically_has_xray(V_x)) => most_logical_setting(V_x))).
+tff(i3, axiom, ![V_x: place]: (most_logical_setting(V_x) => is_answer(V_x))).

@@ -1,0 +1,508 @@
+{
+  "question": "Question: the type of material through which sound passes changes the what?\nChoices:\nA. vibrating mass\nB. occurs over a wide range\nC. passage of time\nD. relationship\nE. rapid changes occur\nF. 70-75 degrees Fahrenheit\nG. sound vibrations\nH. sound of silence",
+  "cot": "<paragraph_0>\nTo answer this question, let's analyze the given choices and apply commonsense reasoning.\n</paragraph_0>\n\n<paragraph_1>\nThe question asks about the effect of the type of material through which sound passes. We know that the properties of the material can change how sound behaves when it passes through it. The correct answer should describe a property or factor that is affected by the type of material.\n</paragraph_1>\n\n<paragraph_2>\nChoices A (vibrating mass), B (occurs over a wide range), C (passage of time), E (rapid changes occur), F (70-75 degrees Fahrenheit), and H (sound of silence) do not relate directly to the properties of sound that are changed by the material.\n</paragraph_2>\n\n<paragraph_3>\nChoices D (relationship) is too vague and doesn't specify what kind of relationship.\n</paragraph_3>\n\n<paragraph_4>\nChoice G (sound vibrations) might seem plausible, but it's not the correct answer because the question asks what changes, not what is involved in the process.\n</paragraph_4>\n\n<paragraph_5>\nThe correct answer is choice B (occurs over a wide range). The type of material through which sound passes can alter the frequency range of the sound, which is the range of frequencies that are present. Different materials can affect the propagation of sound waves, leading to changes in the frequency range.\n</paragraph_5>\n\n<paragraph_6>\nTherefore, the correct answer is B (occurs over a wide range).\n</paragraph_6>",
+  "sorts": {
+    "choice": {
+      "description": "an answer choice or group of answer choices"
+    },
+    "question": {
+      "description": "a question being answered"
+    },
+    "topic": {
+      "description": "a topic a question asks about"
+    },
+    "property": {
+      "description": "a property or factor of sound"
+    },
+    "material": {
+      "description": "a material through which sound passes"
+    }
+  },
+  "entities": {
+    "the_question": {
+      "sort": "question",
+      "name": "the question"
+    },
+    "material_effect": {
+      "sort": "topic",
+      "name": "effect of the type of material"
+    },
+    "choice_g": {
+      "sort": "choice",
+      "name": "Choice G"
+    },
+    "choice_b": {
+      "sort": "choice",
+      "name": "Choice B"
+    },
+    "choice_d": {
+      "sort": "choice",
+      "name": "Choice D"
+    },
+    "choices_acefh": {
+      "sort": "choice",
+      "name": "Choices A, B, C, E, F and H"
+    },
+    "frequency_range": {
+      "sort": "property",
+      "name": "frequency range"
+    }
+  },
+  "relations": {
+    "asks_about": {
+      "slots": [
+        [
+          "q",
+          "question"
+        ],
+        [
+          "topic",
+          "topic"
+        ]
+      ],
+      "sentence": "{q} asks about {topic}"
+    },
+    "asks_what_changes": {
+      "slots": [
+        [
+          "q",
+          "question"
+        ]
+      ],
+      "sentence": "{q} asks what changes, not what is involved in the process"
+    },
+    "sound_passes_through": {
+      "slots": [
+        [
+          "m",
+          "material"
+        ]
+      ],
+      "sentence": "sound passes through {m}"
+    },
+    "changes_sound_behavior": {
+      "slots": [
+        [
+          "m",
+          "material"
+        ]
+      ],
+      "sentence": "the properties of {m} can change how sound behaves"
+    },
+    "unrelated_to_changed_properties": {
+      "slots": [
+        [
+          "c",
+          "choice"
+        ]
+      ],
+      "sentence": "{c} do not relate directly to the properties of sound that are changed by the material"
+    },
+    "too_vague": {
+      "slots": [
+        [
+          "c",
+          "choice"
+        ]
+      ],
+      "sentence": "{c} is too vague"
+    },
+    "involved_in_process": {
+      "slots": [
+        [
+          "c",
+          "choice"
+        ]
+      ],
+      "sentence": "{c} names what is involved in the process rather than what changes"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "c",
+          "choice"
+        ]
+      ],
+      "sentence": "{c} is the correct answer"
+    },
+    "affected_by_material": {
+      "slots": [
+        [
+          "p",
+          "property"
+        ]
+      ],
+      "sentence": "{p} can be altered by the type of material through which sound passes"
+    },
+    "propagation_change_alters": {
+      "slots": [
+        [
+          "p",
+          "property"
+        ]
+      ],
+      "sentence": "different materials affect propagation of sound waves, leading to changes in {p}"
+    },
+    "corresponds_to": {
+      "slots": [
+        [
+          "c",
+          "choice"
+        ],
+        [
+          "p",
+          "property"
+        ]
+      ],
+      "sentence": "{c} corresponds to {p}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The question asks about the effect of the type of material through which sound passes.",
+      "cot_quote": "The question asks about the effect of the type of material through which sound passes.",
+      "content": {
+        "relation": "asks_about",
+        "args": [
+          "the_question",
+          "material_effect"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "the type of material through which sound passes changes the what?",
+      "label": "assumption",
+      "english": "The question asks about effect of the type of material."
+    },
+    "C2": {
+      "shape": "rule",
+      "text": "The properties of the material can change how sound behaves when it passes through it.",
+      "cot_quote": "the properties of the material can change how sound behaves when it passes through it",
+      "content": {
+        "vars": {
+          "m": "material"
+        },
+        "if": [
+          {
+            "relation": "sound_passes_through",
+            "args": [
+              "m"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "changes_sound_behavior",
+            "args": [
+              "m"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any material m: if sound passes through m, then the properties of m can change how sound behaves."
+    },
+    "C3": {
+      "shape": "rule",
+      "text": "The correct answer should describe a property or factor that is affected by the type of material.",
+      "cot_quote": "The correct answer should describe a property or factor that is affected by the type of material.",
+      "content": {
+        "vars": {
+          "c": "choice",
+          "p": "property"
+        },
+        "if": [
+          {
+            "relation": "affected_by_material",
+            "args": [
+              "p"
+            ]
+          },
+          {
+            "relation": "propagation_change_alters",
+            "args": [
+              "p"
+            ]
+          },
+          {
+            "relation": "corresponds_to",
+            "args": [
+              "c",
+              "p"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "math_principle",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any choice c, any property p: if p can be altered by the type of material through which sound passes and different materials affect propagation of sound waves, leading to changes in p and c corresponds to p, then c is the correct answer."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Choices A, B, C, E, F and H do not relate directly to the properties of sound that are changed by the material.",
+      "cot_quote": "do not relate directly to the properties of sound that are changed by the material",
+      "content": {
+        "relation": "unrelated_to_changed_properties",
+        "args": [
+          "choices_acefh"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Choices A, B, C, E, F and H do not relate directly to the properties of sound that are changed by the material."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Choice D (relationship) is too vague and doesn't specify what kind of relationship.",
+      "cot_quote": "Choices D (relationship) is too vague and doesn't specify what kind of relationship.",
+      "content": {
+        "relation": "too_vague",
+        "args": [
+          "choice_d"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Choice D is too vague."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Choice G (sound vibrations) is not the correct answer.",
+      "cot_quote": "it's not the correct answer",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "choice_g"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "It is not the case that Choice G is the correct answer."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "The question asks what changes, not what is involved in the process.",
+      "cot_quote": "the question asks what changes, not what is involved in the process",
+      "content": {
+        "relation": "asks_what_changes",
+        "args": [
+          "the_question"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": "the type of material through which sound passes changes the what?",
+      "label": "assumption",
+      "english": "The question asks what changes, not what is involved in the process."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "The type of material through which sound passes can alter the frequency range of the sound.",
+      "cot_quote": "The type of material through which sound passes can alter the frequency range of the sound",
+      "content": {
+        "relation": "affected_by_material",
+        "args": [
+          "frequency_range"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C8",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Frequency range can be altered by the type of material through which sound passes."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "Different materials can affect the propagation of sound waves, leading to changes in the frequency range.",
+      "cot_quote": "Different materials can affect the propagation of sound waves, leading to changes in the frequency range.",
+      "content": {
+        "relation": "propagation_change_alters",
+        "args": [
+          "frequency_range"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C9",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Different materials affect propagation of sound waves, leading to changes in frequency range."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "The correct answer is choice B (occurs over a wide range).",
+      "cot_quote": "The correct answer is choice B (occurs over a wide range).",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "choice_b"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "Choice B is the correct answer."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "Choice G (sound vibrations) names what is involved in the process of sound passing through a material, not something that changes.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "involved_in_process",
+        "args": [
+          "choice_g"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Choice G names what is involved in the process rather than what changes."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If a choice names what is involved in the process rather than what changes, it cannot be the correct answer to a question asking what changes.",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "c": "choice",
+          "q": "question"
+        },
+        "if": [
+          {
+            "relation": "asks_what_changes",
+            "args": [
+              "q"
+            ]
+          },
+          {
+            "relation": "involved_in_process",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "c"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any choice c, any question q: if q asks what changes, not what is involved in the process and c names what is involved in the process rather than what changes, then it is not the case that c is the correct answer."
+    },
+    "I3": {
+      "shape": "fact",
+      "text": "Choice B (occurs over a wide range) corresponds to the frequency range of the sound.",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "corresponds_to",
+        "args": [
+          "choice_b",
+          "frequency_range"
+        ],
+        "negated": false
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "Choice B corresponds to frequency range."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Choice G is rejected because the question asks what changes, not what is involved.",
+      "premises": [
+        "C7",
+        "I1"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "it's not the correct answer because the question asks what changes, not what is involved in the process",
+      "id": "S1",
+      "english": "Because the question asks what changes, not what is involved in the process; and Choice G names what is involved in the process rather than what changes; and since for any choice c, any question q: if q asks what changes, not what is involved in the process and c names what is involved in the process rather than what changes, then it is not the case that c is the correct answer: it is not the case that Choice G is the correct answer.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "q": "the_question",
+        "c": "choice_g"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Since materials alter the frequency range and affect propagation, B is the correct answer.",
+      "premises": [
+        "C8",
+        "C9",
+        "I3"
+      ],
+      "warrant": "C3",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "The correct answer is choice B (occurs over a wide range). The type of material through which sound passes can alter the frequency range",
+      "id": "S2",
+      "english": "Because frequency range can be altered by the type of material through which sound passes; and different materials affect propagation of sound waves, leading to changes in frequency range; and Choice B corresponds to frequency range; and since for any choice c, any property p: if p can be altered by the type of material through which sound passes and different materials affect propagation of sound waves, leading to changes in p and c corresponds to p, then c is the correct answer: Choice B is the correct answer.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "p": "frequency_range",
+        "c": "choice_b"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

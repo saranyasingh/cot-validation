@@ -1,0 +1,356 @@
+{
+  "question": "Question: the Moh's scale of hardness is used by doing what to the materials\nChoices:\nA. heating\nB. tool extensions\nC. protection\nD. classified\nE. scratching\nF. as a base\nG. how they move\nH. Cladistics",
+  "cot": "<paragraph_0>\nThe reasoning process is as follows:\n</paragraph_0>\n\n<paragraph_1>\n1. The question asks about the Moh's scale of hardness, which is a tool used to measure the relative hardness of materials.\n</paragraph_1>\n\n<paragraph_2>\n2. The Moh's scale is typically used to compare the hardness of various materials, such as minerals.\n</paragraph_2>\n\n<paragraph_3>\n3. When comparing two materials, the Moh's scale involves scratching one material against another to determine which is harder.\n</paragraph_3>\n\n<paragraph_4>\n4. The process of scratching involves using a tool to make an impression in the material.\n</paragraph_4>\n\n<paragraph_5>\n5. The correct answer is the process of scratching, which is used to determine the relative hardness of materials according to the Moh's scale.\n</paragraph_5>\n\n<paragraph_6>\nThe final answer is E. scratching.\n</paragraph_6>",
+  "sorts": {
+    "scale": {
+      "description": "a measurement scale"
+    },
+    "method": {
+      "description": "a process or action"
+    },
+    "option": {
+      "description": "an answer option"
+    }
+  },
+  "entities": {
+    "mohs_scale": {
+      "sort": "scale",
+      "name": "Moh's scale"
+    },
+    "scratching": {
+      "sort": "method",
+      "name": "scratching"
+    },
+    "option_e": {
+      "sort": "option",
+      "name": "E"
+    }
+  },
+  "relations": {
+    "measures_relative_hardness": {
+      "slots": [
+        [
+          "s",
+          "scale"
+        ]
+      ],
+      "sentence": "{s} is a tool used to measure the relative hardness of materials"
+    },
+    "compares_material_hardness": {
+      "slots": [
+        [
+          "s",
+          "scale"
+        ]
+      ],
+      "sentence": "{s} is typically used to compare the hardness of various materials, such as minerals"
+    },
+    "determines_hardness_by": {
+      "slots": [
+        [
+          "s",
+          "scale"
+        ],
+        [
+          "m",
+          "method"
+        ]
+      ],
+      "sentence": "{s} determines which material is harder by {m} one material against another"
+    },
+    "involves_tool_impression": {
+      "slots": [
+        [
+          "m",
+          "method"
+        ]
+      ],
+      "sentence": "the process of {m} involves using a tool to make an impression in the material"
+    },
+    "answer_option_for": {
+      "slots": [
+        [
+          "m",
+          "method"
+        ],
+        [
+          "s",
+          "scale"
+        ]
+      ],
+      "sentence": "{m} is among the answer options for the question about {s}"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "s",
+          "scale"
+        ],
+        [
+          "m",
+          "method"
+        ]
+      ],
+      "sentence": "the correct answer about {s} is {m}"
+    },
+    "option_is": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ],
+        [
+          "m",
+          "method"
+        ]
+      ],
+      "sentence": "option {o} is {m}"
+    },
+    "final_answer": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ],
+        [
+          "m",
+          "method"
+        ]
+      ],
+      "sentence": "the final answer is {o}, {m}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The Moh's scale of hardness is a tool used to measure the relative hardness of materials.",
+      "cot_quote": "The question asks about the Moh's scale of hardness, which is a tool used to measure the relative hardness of materials.",
+      "content": {
+        "relation": "measures_relative_hardness",
+        "args": [
+          "mohs_scale"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Moh's scale is a tool used to measure the relative hardness of materials."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The Moh's scale is typically used to compare the hardness of various materials, such as minerals.",
+      "cot_quote": "The Moh's scale is typically used to compare the hardness of various materials, such as minerals.",
+      "content": {
+        "relation": "compares_material_hardness",
+        "args": [
+          "mohs_scale"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Moh's scale is typically used to compare the hardness of various materials, such as minerals."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "When comparing two materials, the Moh's scale involves scratching one material against another to determine which is harder.",
+      "cot_quote": "the Moh's scale involves scratching one material against another to determine which is harder.",
+      "content": {
+        "relation": "determines_hardness_by",
+        "args": [
+          "mohs_scale",
+          "scratching"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Moh's scale determines which material is harder by scratching one material against another."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "The process of scratching involves using a tool to make an impression in the material.",
+      "cot_quote": "The process of scratching involves using a tool to make an impression in the material.",
+      "content": {
+        "relation": "involves_tool_impression",
+        "args": [
+          "scratching"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "The process of scratching involves using a tool to make an impression in the material."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "The correct answer is the process of scratching, which is used to determine the relative hardness of materials according to the Moh's scale.",
+      "cot_quote": "The correct answer is the process of scratching, which is used to determine the relative hardness of materials according to the Moh's scale.",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "mohs_scale",
+          "scratching"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C5",
+      "label": "derived",
+      "english": "The correct answer about Moh's scale is scratching."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "The final answer is E. scratching.",
+      "cot_quote": "The final answer is E. scratching.",
+      "content": {
+        "relation": "final_answer",
+        "args": [
+          "option_e",
+          "scratching"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "The final answer is E, scratching."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "The question asks which process or action the Moh's scale of hardness is based on / measures hardness by, and the answer options include scratching.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "answer_option_for",
+        "args": [
+          "scratching",
+          "mohs_scale"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Scratching is among the answer options for the question about Moh's scale."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If the Moh's scale determines relative hardness by scratching one material against another, then scratching is the correct answer to what the scale involves.",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "s": "scale",
+          "m": "method"
+        },
+        "if": [
+          {
+            "relation": "determines_hardness_by",
+            "args": [
+              "s",
+              "m"
+            ]
+          },
+          {
+            "relation": "answer_option_for",
+            "args": [
+              "m",
+              "s"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "s",
+              "m"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any scale s, any method m: if s determines which material is harder by m one material against another and m is among the answer options for the question about s, then the correct answer about s is m."
+    },
+    "I3": {
+      "shape": "fact",
+      "text": "Option E in the answer choices is 'scratching'.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "option_is",
+        "args": [
+          "option_e",
+          "scratching"
+        ],
+        "negated": false
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "Option E is scratching."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Since the Moh's scale compares materials by scratching one against another, the correct answer is scratching.",
+      "premises": [
+        "C3",
+        "I1"
+      ],
+      "warrant": "I2",
+      "conclusion": "C5",
+      "stated_computation": null,
+      "cot_quote": "The correct answer is the process of scratching, which is used to determine the relative hardness of materials according to the Moh's scale.",
+      "id": "S1",
+      "english": "Because Moh's scale determines which material is harder by scratching one material against another; and scratching is among the answer options for the question about Moh's scale; and since for any scale s, any method m: if s determines which material is harder by m one material against another and m is among the answer options for the question about s, then the correct answer about s is m: the correct answer about Moh's scale is scratching.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "s": "mohs_scale",
+        "m": "scratching"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "The correct answer is scratching, so the final answer is E. scratching.",
+      "premises": [
+        "C5",
+        "I3"
+      ],
+      "warrant": null,
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "The final answer is E. scratching.",
+      "id": "S2",
+      "english": "Because the correct answer about Moh's scale is scratching; and option E is scratching: the final answer is E, scratching.",
+      "status": "gap",
+      "status_detail": "the premises alone do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

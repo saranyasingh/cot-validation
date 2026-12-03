@@ -1,0 +1,25 @@
+% Declarations
+tff(answer_type, type, answer: $tType).
+tff(element_type, type, element: $tType).
+tff(question_type, type, question: $tType).
+tff(argon_decl, type, argon: element).
+tff(neon_decl, type, neon: element).
+tff(question_decl, type, question: question).
+tff(no_decl, type, no: answer).
+tff(atomic_number_decl, type, atomic_number: (element * $rat) > $o).
+tff(below_decl, type, below: (element * element) > $o).
+tff(below_each_other_decl, type, below_each_other: (element * element) > $o).
+tff(near_decl, type, near: (element * element) > $o).
+tff(has_answer_decl, type, has_answer: (question * answer) > $o).
+tff(argon_neq_neon, axiom, argon != neon).
+
+% Statements
+tff(c1, axiom, atomic_number(argon, 18/1)).
+tff(c2, axiom, atomic_number(neon, 10/1)).
+tff(c3, axiom, below(argon, neon)).
+tff(c4, lemma, below_each_other(argon, neon)).
+tff(c5, lemma, ~near(argon, neon)).
+tff(c6, lemma, has_answer(question, no)).
+tff(i1, axiom, ![V_a: element, V_b: element]: (below_each_other(V_a, V_b) => ~near(V_a, V_b))).
+tff(i2, axiom, (~near(argon, neon) => has_answer(question, no))).
+tff(i3, axiom, ![V_a: element, V_b: element]: (below(V_a, V_b) => below_each_other(V_a, V_b))).

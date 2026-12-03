@@ -1,0 +1,385 @@
+{
+  "question": "Question: Is Argon near Neon on the periodic table of elements?\nAnswer yes or no.",
+  "cot": "<paragraph_0>\nTo answer this question, I will follow these steps:\n</paragraph_0>\n\n<paragraph_1>\n1. **Identify the elements involved**: The question mentions Argon and Neon. I need to know the atomic numbers (Z) of both elements to determine if they are near each other on the periodic table.\n</paragraph_1>\n\n<paragraph_2>\n- Argon's atomic number is 18.\n</paragraph_2>\n\n<paragraph_3>\n- Neon's atomic number is 10.\n</paragraph_3>\n\n<paragraph_4>\n2. **Look up the positions**: I will look up the positions of Argon and Neon in the periodic table.\n</paragraph_4>\n\n<paragraph_5>\n3. **Compare the positions**:\n</paragraph_5>\n\n<paragraph_6>\n- Argon (Z=18) is below Neon (Z=10) in the periodic table.\n</paragraph_6>\n\n<paragraph_7>\n4. **Conclusion**: Since Argon and Neon are below each other in the periodic table, they are not near each other.\n</paragraph_7>\n\n<paragraph_8>\n**Final Answer**: No\n</paragraph_8>",
+  "sorts": {
+    "element": {
+      "description": "a chemical element"
+    },
+    "question": {
+      "description": "a question being answered"
+    },
+    "answer": {
+      "description": "an answer to a question"
+    }
+  },
+  "entities": {
+    "argon": {
+      "sort": "element",
+      "name": "Argon"
+    },
+    "neon": {
+      "sort": "element",
+      "name": "Neon"
+    },
+    "question": {
+      "sort": "question",
+      "name": "the question"
+    },
+    "no": {
+      "sort": "answer",
+      "name": "No"
+    }
+  },
+  "relations": {
+    "atomic_number": {
+      "slots": [
+        [
+          "element",
+          "element"
+        ],
+        [
+          "number",
+          "num"
+        ]
+      ],
+      "sentence": "{element} has atomic number {number}"
+    },
+    "below": {
+      "slots": [
+        [
+          "lower",
+          "element"
+        ],
+        [
+          "upper",
+          "element"
+        ]
+      ],
+      "sentence": "{lower} is below {upper} in the periodic table"
+    },
+    "below_each_other": {
+      "slots": [
+        [
+          "first",
+          "element"
+        ],
+        [
+          "second",
+          "element"
+        ]
+      ],
+      "sentence": "{first} and {second} are below each other in the periodic table"
+    },
+    "near": {
+      "slots": [
+        [
+          "first",
+          "element"
+        ],
+        [
+          "second",
+          "element"
+        ]
+      ],
+      "sentence": "{first} and {second} are near each other"
+    },
+    "has_answer": {
+      "slots": [
+        [
+          "question",
+          "question"
+        ],
+        [
+          "answer",
+          "answer"
+        ]
+      ],
+      "sentence": "{question} has the final answer {answer}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Argon's atomic number is 18.",
+      "cot_quote": "Argon's atomic number is 18.",
+      "content": {
+        "relation": "atomic_number",
+        "args": [
+          "argon",
+          18
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Argon has atomic number 18."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Neon's atomic number is 10.",
+      "cot_quote": "Neon's atomic number is 10.",
+      "content": {
+        "relation": "atomic_number",
+        "args": [
+          "neon",
+          10
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Neon has atomic number 10."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Argon (Z=18) is below Neon (Z=10) in the periodic table.",
+      "cot_quote": "Argon (Z=18) is below Neon (Z=10) in the periodic table.",
+      "content": {
+        "relation": "below",
+        "args": [
+          "argon",
+          "neon"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Argon is below Neon in the periodic table."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Argon and Neon are below each other in the periodic table.",
+      "cot_quote": "Since Argon and Neon are below each other in the periodic table",
+      "content": {
+        "relation": "below_each_other",
+        "args": [
+          "argon",
+          "neon"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "Argon and Neon are below each other in the periodic table."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Argon and Neon are not near each other.",
+      "cot_quote": "they are not near each other.",
+      "content": {
+        "relation": "near",
+        "args": [
+          "argon",
+          "neon"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C5",
+      "label": "derived",
+      "english": "It is not the case that Argon and Neon are near each other."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Final answer: No",
+      "cot_quote": "**Final Answer**: No",
+      "content": {
+        "relation": "has_answer",
+        "args": [
+          "question",
+          "no"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "The question has the final answer No."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "If two elements are in the same group (one below the other) of the periodic table, then they are not near each other.",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "a": "element",
+          "b": "element"
+        },
+        "if": [
+          {
+            "relation": "below_each_other",
+            "args": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "near",
+            "args": [
+              "a",
+              "b"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any elements a, b: if a and b are below each other in the periodic table, then it is not the case that a and b are near each other."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If Argon and Neon are not near each other, then the answer to the question is No.",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {},
+        "if": [
+          {
+            "relation": "near",
+            "args": [
+              "argon",
+              "neon"
+            ],
+            "negated": true
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "has_answer",
+            "args": [
+              "question",
+              "no"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "If it is not the case that Argon and Neon are near each other, then the question has the final answer No."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "If one element is below another in the periodic table, the two are below each other (stacked in the same column).",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "a": "element",
+          "b": "element"
+        },
+        "if": [
+          {
+            "relation": "below",
+            "args": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "below_each_other",
+            "args": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any elements a, b: if a is below b in the periodic table, then a and b are below each other in the periodic table."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "From the atomic numbers and positions, Argon is below Neon, so they are below each other.",
+      "premises": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "warrant": "I3",
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "Argon (Z=18) is below Neon (Z=10) in the periodic table.",
+      "id": "S1",
+      "english": "Because Argon has atomic number 18; and Neon has atomic number 10; and Argon is below Neon in the periodic table; and since for any elements a, b: if a is below b in the periodic table, then a and b are below each other in the periodic table: Argon and Neon are below each other in the periodic table.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "a": "argon",
+        "b": "neon"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Since they are below each other, they are not near each other.",
+      "premises": [
+        "C4"
+      ],
+      "warrant": "I1",
+      "conclusion": "C5",
+      "stated_computation": null,
+      "cot_quote": "Since Argon and Neon are below each other in the periodic table, they are not near each other.",
+      "id": "S2",
+      "english": "Because Argon and Neon are below each other in the periodic table; and since for any elements a, b: if a and b are below each other in the periodic table, then it is not the case that a and b are near each other: it is not the case that Argon and Neon are near each other.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "a": "argon",
+        "b": "neon"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Not near each other, so the answer is No.",
+      "premises": [
+        "C5"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "**Final Answer**: No",
+      "id": "S3",
+      "english": "Because it is not the case that Argon and Neon are near each other; and since if it is not the case that Argon and Neon are near each other, then the question has the final answer No: the question has the final answer No.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {},
+      "prover": "error",
+      "prover_detail": "User error: Failed to create predicate application for has_answer of type (question * answer) > $o"
+    }
+  },
+  "errors": []
+}

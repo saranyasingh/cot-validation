@@ -1,0 +1,36 @@
+% Declarations
+tff(action_type, type, action: $tType).
+tff(device_type, type, device: $tType).
+tff(option_type, type, option: $tType).
+tff(option_set_type, type, option_set: $tType).
+tff(tv_decl, type, tv: device).
+tff(option_d_decl, type, option_d: option).
+tff(plug_in_decl, type, plug_in: action).
+tff(answer_options_decl, type, answer_options: option_set).
+tff(question_asks_use_decl, type, question_asks_use: device > $o).
+tff(turned_on_decl, type, turned_on: device > $o).
+tff(functioning_ready_decl, type, functioning_ready: device > $o).
+tff(purpose_display_signals_decl, type, purpose_display_signals: device > $o).
+tff(to_view_decl, type, to_view: device > $o).
+tff(needs_receive_display_state_decl, type, needs_receive_display_state: device > $o).
+tff(plug_in_necessary_for_power_decl, type, plug_in_necessary_for_power: device > $o).
+tff(needs_plugging_decl, type, needs_plugging: device > $o).
+tff(only_aligning_option_decl, type, only_aligning_option: action > $o).
+tff(option_action_decl, type, option_action: (option * action) > $o).
+tff(correct_answer_decl, type, correct_answer: option > $o).
+tff(answer_option_decl, type, answer_option: (option_set * action) > $o).
+
+% Statements
+tff(c1, axiom, question_asks_use(tv)).
+tff(c2, axiom, turned_on(tv)).
+tff(c3, lemma, functioning_ready(tv)).
+tff(c4, axiom, purpose_display_signals(tv)).
+tff(c5, axiom, ![V_d: device]: (to_view(V_d) => needs_receive_display_state(V_d))).
+tff(c6, axiom, plug_in_necessary_for_power(tv)).
+tff(c7, lemma, only_aligning_option(plug_in)).
+tff(c8, lemma, correct_answer(option_d)).
+tff(i1, axiom, ![V_d: device]: (turned_on(V_d) => functioning_ready(V_d))).
+tff(i2, axiom, ![V_m: action]: (answer_option(answer_options, V_m) <=> (V_m = plug_in))).
+tff(i3, axiom, needs_plugging(tv)).
+tff(i4, axiom, ![V_o: option, V_a: action]: ((only_aligning_option(V_a) & option_action(V_o, V_a)) => correct_answer(V_o))).
+tff(i5, axiom, option_action(option_d, plug_in)).

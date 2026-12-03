@@ -1,0 +1,50 @@
+% Declarations
+tff(behavior_type, type, behavior: $tType).
+tff(condition_type, type, condition: $tType).
+tff(option_type, type, option: $tType).
+tff(question_type, type, question: $tType).
+tff(panting_decl, type, panting: behavior).
+tff(sunny_day_decl, type, sunny_day: condition).
+tff(rain_storm_decl, type, rain_storm: condition).
+tff(snowing_decl, type, snowing: condition).
+tff(night_time_decl, type, night_time: condition).
+tff(option_a_decl, type, option_a: option).
+tff(option_b_decl, type, option_b: option).
+tff(option_c_decl, type, option_c: option).
+tff(option_d_decl, type, option_d: option).
+tff(the_question_decl, type, the_question: question).
+tff(cooling_mechanism_decl, type, cooling_mechanism: behavior > $o).
+tff(regulates_temperature_decl, type, regulates_temperature: behavior > $o).
+tff(is_hot_decl, type, is_hot: condition > $o).
+tff(is_cool_decl, type, is_cool: condition > $o).
+tff(animals_pant_in_decl, type, animals_pant_in: condition > $o).
+tff(option_of_decl, type, option_of: (question * option) > $o).
+tff(correct_option_decl, type, correct_option: option > $o).
+tff(sunny_day_neq_rain_storm, axiom, sunny_day != rain_storm).
+tff(sunny_day_neq_snowing, axiom, sunny_day != snowing).
+tff(sunny_day_neq_night_time, axiom, sunny_day != night_time).
+tff(rain_storm_neq_snowing, axiom, rain_storm != snowing).
+tff(rain_storm_neq_night_time, axiom, rain_storm != night_time).
+tff(snowing_neq_night_time, axiom, snowing != night_time).
+tff(option_a_neq_option_b, axiom, option_a != option_b).
+tff(option_a_neq_option_c, axiom, option_a != option_c).
+tff(option_a_neq_option_d, axiom, option_a != option_d).
+tff(option_b_neq_option_c, axiom, option_b != option_c).
+tff(option_b_neq_option_d, axiom, option_b != option_d).
+tff(option_c_neq_option_d, axiom, option_c != option_d).
+
+% Statements
+tff(c1, axiom, cooling_mechanism(panting)).
+tff(c2, axiom, regulates_temperature(panting)).
+tff(c3, axiom, ![V_c: condition]: (is_hot(V_c) => animals_pant_in(V_c))).
+tff(c4, lemma, animals_pant_in(sunny_day)).
+tff(c5, axiom, is_cool(rain_storm)).
+tff(c6, lemma, ~animals_pant_in(rain_storm)).
+tff(c7, axiom, is_cool(snowing)).
+tff(c8, lemma, ~animals_pant_in(snowing)).
+tff(c9, axiom, is_cool(night_time)).
+tff(c10, lemma, ~animals_pant_in(night_time)).
+tff(c11, lemma, correct_option(option_a)).
+tff(i1, axiom, is_hot(sunny_day)).
+tff(i2, axiom, ![V_c: condition]: (is_cool(V_c) => ~animals_pant_in(V_c))).
+tff(i3, axiom, ![V_m: option]: (option_of(the_question, V_m) <=> (V_m = option_a | V_m = option_b | V_m = option_c | V_m = option_d))).

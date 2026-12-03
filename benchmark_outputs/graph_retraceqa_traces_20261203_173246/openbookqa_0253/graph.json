@@ -1,0 +1,509 @@
+{
+  "question": "Question: I'm an animal with a white fur and a large fluffy tail that lives in arctic regions; what am I?\nChoices:\nA. weasel\nB. snow fox\nC. wolf\nD. polar bear",
+  "cot": "<paragraph_0>\nTo answer this question, let's analyze the key characteristics provided:\n</paragraph_0>\n\n<paragraph_1>\n1. \"I'm an animal with a white fur\" - This narrows down our options to those that typically have white fur, such as polar bears and arctic foxes (which are sometimes referred to as \"snow foxes\").\n</paragraph_1>\n\n<paragraph_2>\n2. \"And a large fluffy tail\" - This further narrows our options, as not all animals with white fur have large fluffy tails. This characteristic is more specific and helps to distinguish between the remaining options.\n</paragraph_2>\n\n<paragraph_3>\n3. \"Lives in arctic regions\" - This is a crucial piece of information, as it eliminates weasels, wolves, and many other animals that don't live in arctic regions.\n</paragraph_3>\n\n<paragraph_4>\nConsidering these points:\n</paragraph_4>\n\n<paragraph_5>\n- Weasels and wolves are not typically found in arctic regions, and they do not have white fur.\n</paragraph_5>\n\n<paragraph_6>\n- Polar bears are native to arctic regions and have white fur, but they do not have large fluffy tails.\n</paragraph_6>\n\n<paragraph_7>\n- Arctic foxes (which can be referred to as \"snow foxes\") are found in arctic regions and have white fur, and they are known to have large fluffy tails.\n</paragraph_7>\n\n<paragraph_8>\nBased on this reasoning, the animal that matches all the given characteristics is an Arctic fox, also known as a snow fox.\n</paragraph_8>\n\n<paragraph_9>\nFinal answer: B. snow fox\n</paragraph_9>",
+  "sorts": {
+    "animal": {
+      "description": "an animal or a kind of animal"
+    },
+    "option": {
+      "description": "an answer option"
+    },
+    "candidate_set": {
+      "description": "a set of candidate animals"
+    }
+  },
+  "entities": {
+    "the_animal": {
+      "sort": "animal",
+      "name": "The animal"
+    },
+    "weasels_wolves": {
+      "sort": "animal",
+      "name": "Weasels and wolves"
+    },
+    "polar_bear": {
+      "sort": "animal",
+      "name": "Polar bears"
+    },
+    "arctic_fox": {
+      "sort": "animal",
+      "name": "Arctic fox"
+    },
+    "option_b": {
+      "sort": "option",
+      "name": "B. snow fox"
+    },
+    "candidates": {
+      "sort": "candidate_set",
+      "name": "Candidate animals"
+    }
+  },
+  "relations": {
+    "has_white_fur": {
+      "slots": [
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "{a} has white fur"
+    },
+    "has_fluffy_tail": {
+      "slots": [
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "{a} has a large fluffy tail"
+    },
+    "lives_in_arctic": {
+      "slots": [
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "{a} lives in arctic regions"
+    },
+    "eliminated": {
+      "slots": [
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "{a} is eliminated as the described animal"
+    },
+    "matches_description": {
+      "slots": [
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "{a} matches all the given characteristics"
+    },
+    "option_refers_to": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ],
+        [
+          "a",
+          "animal"
+        ]
+      ],
+      "sentence": "option {o} refers to {a}"
+    },
+    "answer_is": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ]
+      ],
+      "sentence": "the answer is {o}"
+    },
+    "candidate_of": {
+      "slots": [
+        [
+          "whole",
+          "candidate_set"
+        ],
+        [
+          "member",
+          "animal"
+        ]
+      ],
+      "sentence": "{member} is a candidate in {whole}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The animal has white fur",
+      "cot_quote": "I'm an animal with a white fur",
+      "content": {
+        "relation": "has_white_fur",
+        "args": [
+          "the_animal"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "I'm an animal with a white fur",
+      "label": "assumption",
+      "english": "The animal has white fur."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The animal has a large fluffy tail",
+      "cot_quote": "And a large fluffy tail",
+      "content": {
+        "relation": "has_fluffy_tail",
+        "args": [
+          "the_animal"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": "a large fluffy tail",
+      "label": "assumption",
+      "english": "The animal has a large fluffy tail."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "The animal lives in arctic regions",
+      "cot_quote": "Lives in arctic regions",
+      "content": {
+        "relation": "lives_in_arctic",
+        "args": [
+          "the_animal"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": "lives in arctic regions",
+      "label": "assumption",
+      "english": "The animal lives in arctic regions."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Weasels and wolves are not typically found in arctic regions, and they do not have white fur",
+      "cot_quote": "Weasels and wolves are not typically found in arctic regions, and they do not have white fur.",
+      "content": {
+        "relation": "lives_in_arctic",
+        "args": [
+          "weasels_wolves"
+        ],
+        "negated": true
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "It is not the case that Weasels and wolves lives in arctic regions."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Polar bears are native to arctic regions and have white fur, but they do not have large fluffy tails",
+      "cot_quote": "Polar bears are native to arctic regions and have white fur, but they do not have large fluffy tails.",
+      "content": {
+        "relation": "has_fluffy_tail",
+        "args": [
+          "polar_bear"
+        ],
+        "negated": true
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "It is not the case that Polar bears has a large fluffy tail."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Arctic foxes (snow foxes) are found in arctic regions, have white fur, and are known to have large fluffy tails",
+      "cot_quote": "Arctic foxes (which can be referred to as \"snow foxes\") are found in arctic regions and have white fur, and they are known to have large fluffy tails.",
+      "content": {
+        "relation": "has_fluffy_tail",
+        "args": [
+          "arctic_fox"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Arctic fox has a large fluffy tail."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Weasels, wolves, and many other animals are eliminated",
+      "cot_quote": "it eliminates weasels, wolves, and many other animals that don't live in arctic regions",
+      "content": {
+        "relation": "eliminated",
+        "args": [
+          "weasels_wolves"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "Weasels and wolves is eliminated as the described animal."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "Polar bears are not the animal described",
+      "cot_quote": "but they do not have large fluffy tails",
+      "content": {
+        "relation": "eliminated",
+        "args": [
+          "polar_bear"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "Polar bears is eliminated as the described animal."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "The animal that matches all the given characteristics is an Arctic fox, also known as a snow fox",
+      "cot_quote": "the animal that matches all the given characteristics is an Arctic fox, also known as a snow fox",
+      "content": {
+        "relation": "matches_description",
+        "args": [
+          "arctic_fox"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C9",
+      "label": "derived",
+      "english": "Arctic fox matches all the given characteristics."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "The answer is B. snow fox",
+      "cot_quote": "Final answer: B. snow fox",
+      "content": {
+        "relation": "answer_is",
+        "args": [
+          "option_b"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "The answer is B. snow fox."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "An animal that does not live in arctic regions does not match a description saying it lives in arctic regions, so it can be eliminated",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "animal",
+          "y": "animal"
+        },
+        "if": [
+          {
+            "relation": "lives_in_arctic",
+            "args": [
+              "x"
+            ]
+          },
+          {
+            "relation": "lives_in_arctic",
+            "args": [
+              "y"
+            ],
+            "negated": true
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "eliminated",
+            "args": [
+              "y"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any animals x, y: if x lives in arctic regions and it is not the case that y lives in arctic regions, then y is eliminated as the described animal."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "An animal lacking a required characteristic (a large fluffy tail) does not match the description and is eliminated",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "animal",
+          "y": "animal"
+        },
+        "if": [
+          {
+            "relation": "has_fluffy_tail",
+            "args": [
+              "x"
+            ]
+          },
+          {
+            "relation": "has_fluffy_tail",
+            "args": [
+              "y"
+            ],
+            "negated": true
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "eliminated",
+            "args": [
+              "y"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any animals x, y: if x has a large fluffy tail and it is not the case that y has a large fluffy tail, then y is eliminated as the described animal."
+    },
+    "I3": {
+      "shape": "closure",
+      "text": "The candidate animals are only weasels, wolves, polar bears and arctic foxes (the answer options considered)",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "candidates",
+        "relation": "candidate_of",
+        "members": [
+          "weasels_wolves",
+          "polar_bear",
+          "arctic_fox"
+        ]
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "The only X such that \"X is a candidate in Candidate animals\" are Weasels and wolves, Polar bears and Arctic fox; there are no others."
+    },
+    "I4": {
+      "shape": "fact",
+      "text": "The option 'snow fox' (B) refers to the Arctic fox",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "option_refers_to",
+        "args": [
+          "option_b",
+          "arctic_fox"
+        ],
+        "negated": false
+      },
+      "id": "I4",
+      "label": "assumption",
+      "english": "Option B. snow fox refers to Arctic fox."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Living in arctic regions eliminates weasels and wolves, which are not found in arctic regions",
+      "premises": [
+        "C3",
+        "C4"
+      ],
+      "warrant": "I1",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "it eliminates weasels, wolves, and many other animals that don't live in arctic regions",
+      "id": "S1",
+      "english": "Because The animal lives in arctic regions; and it is not the case that Weasels and wolves lives in arctic regions; and since for any animals x, y: if x lives in arctic regions and it is not the case that y lives in arctic regions, then y is eliminated as the described animal: Weasels and wolves is eliminated as the described animal.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "the_animal",
+        "y": "weasels_wolves"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Polar bears lack a large fluffy tail, so they do not match",
+      "premises": [
+        "C2",
+        "C5"
+      ],
+      "warrant": "I2",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Polar bears are native to arctic regions and have white fur, but they do not have large fluffy tails.",
+      "id": "S2",
+      "english": "Because The animal has a large fluffy tail; and it is not the case that Polar bears has a large fluffy tail; and since for any animals x, y: if x has a large fluffy tail and it is not the case that y has a large fluffy tail, then y is eliminated as the described animal: Polar bears is eliminated as the described animal.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "the_animal",
+        "y": "polar_bear"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "eliminate",
+      "text": "With weasels, wolves and polar bears eliminated, the arctic fox matches all characteristics",
+      "premises": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "I3"
+      ],
+      "warrant": null,
+      "conclusion": "C9",
+      "stated_computation": null,
+      "cot_quote": "Based on this reasoning, the animal that matches all the given characteristics is an Arctic fox",
+      "id": "S3",
+      "english": "Because The animal has white fur; and The animal has a large fluffy tail; and The animal lives in arctic regions; and Arctic fox has a large fluffy tail; and Weasels and wolves is eliminated as the described animal; and Polar bears is eliminated as the described animal; and the only X such that \"X is a candidate in Candidate animals\" are Weasels and wolves, Polar bears and Arctic fox; there are no others: Arctic fox matches all the given characteristics.",
+      "status": "gap",
+      "status_detail": "I3 must be a fact for move 'eliminate'",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S4": {
+      "move": "apply",
+      "text": "The arctic fox is the snow fox option, so the answer is B",
+      "premises": [
+        "C9"
+      ],
+      "warrant": "I4",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Final answer: B. snow fox",
+      "id": "S4",
+      "english": "Because Arctic fox matches all the given characteristics; and since option B. snow fox refers to Arctic fox: the answer is B. snow fox.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

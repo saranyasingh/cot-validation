@@ -1,0 +1,513 @@
+{
+  "question": "Question: An animal might pant\nChoices:\nA. on a sunny day\nB. during a rain storm\nC. when it is snowing\nD. during the night time",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\nTo determine when an animal might pant, we should consider the conditions under which panting is a common behavior. Panting is a cooling mechanism used by animals, especially those that don't have sweat glands like humans do. It allows them to regulate their body temperature by releasing water vapor through their mouths. Now, let's analyze the choices:\n</paragraph_1>\n\n<paragraph_2>\nA. On a sunny day - Panting is usually associated with excessive heat or overheating, so animals may pant on a sunny day to cool down.\n</paragraph_2>\n\n<paragraph_3>\nB. During a rain storm - Rain storms are generally associated with cooler temperatures, so animals would not likely need to pant during this time.\n</paragraph_3>\n\n<paragraph_4>\nC. When it is snowing - Snowing is also associated with cold temperatures, and panting would not be a suitable way for animals to regulate their body temperature.\n</paragraph_4>\n\n<paragraph_5>\nD. During the night time - Nighttime is typically cooler, and animals would not need to pant to cool down.\n</paragraph_5>\n\n<paragraph_6>\nFinal answer: A. on a sunny day\n</paragraph_6>",
+  "sorts": {
+    "condition": {
+      "description": "a weather or time-of-day condition"
+    },
+    "behavior": {
+      "description": "an animal behavior"
+    },
+    "option": {
+      "description": "an answer option"
+    },
+    "question": {
+      "description": "a question"
+    }
+  },
+  "entities": {
+    "panting": {
+      "sort": "behavior",
+      "name": "Panting"
+    },
+    "sunny_day": {
+      "sort": "condition",
+      "name": "Sunny day"
+    },
+    "rain_storm": {
+      "sort": "condition",
+      "name": "Rain storm"
+    },
+    "snowing": {
+      "sort": "condition",
+      "name": "Snowing"
+    },
+    "night_time": {
+      "sort": "condition",
+      "name": "Night time"
+    },
+    "option_a": {
+      "sort": "option",
+      "name": "A"
+    },
+    "option_b": {
+      "sort": "option",
+      "name": "B"
+    },
+    "option_c": {
+      "sort": "option",
+      "name": "C"
+    },
+    "option_d": {
+      "sort": "option",
+      "name": "D"
+    },
+    "the_question": {
+      "sort": "question",
+      "name": "Question"
+    }
+  },
+  "relations": {
+    "cooling_mechanism": {
+      "slots": [
+        [
+          "b",
+          "behavior"
+        ]
+      ],
+      "sentence": "{b} is a cooling mechanism used by animals"
+    },
+    "regulates_temperature": {
+      "slots": [
+        [
+          "b",
+          "behavior"
+        ]
+      ],
+      "sentence": "{b} allows animals to regulate body temperature by releasing water vapor through their mouths"
+    },
+    "is_hot": {
+      "slots": [
+        [
+          "c",
+          "condition"
+        ]
+      ],
+      "sentence": "{c} is hot or involves overheating"
+    },
+    "is_cool": {
+      "slots": [
+        [
+          "c",
+          "condition"
+        ]
+      ],
+      "sentence": "{c} is associated with cooler or cold temperatures"
+    },
+    "animals_pant_in": {
+      "slots": [
+        [
+          "c",
+          "condition"
+        ]
+      ],
+      "sentence": "animals pant in {c}"
+    },
+    "option_of": {
+      "slots": [
+        [
+          "q",
+          "question"
+        ],
+        [
+          "o",
+          "option"
+        ]
+      ],
+      "sentence": "{o} is an option of {q}"
+    },
+    "correct_option": {
+      "slots": [
+        [
+          "o",
+          "option"
+        ]
+      ],
+      "sentence": "{o} is the correct answer"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Panting is a cooling mechanism used by animals",
+      "cot_quote": "Panting is a cooling mechanism used by animals",
+      "content": {
+        "relation": "cooling_mechanism",
+        "args": [
+          "panting"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Panting is a cooling mechanism used by animals."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Panting allows animals to regulate body temperature by releasing water vapor through their mouths",
+      "cot_quote": "It allows them to regulate their body temperature by releasing water vapor through their mouths.",
+      "content": {
+        "relation": "regulates_temperature",
+        "args": [
+          "panting"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Panting allows animals to regulate body temperature by releasing water vapor through their mouths."
+    },
+    "C3": {
+      "shape": "rule",
+      "text": "Panting is usually associated with excessive heat or overheating",
+      "cot_quote": "Panting is usually associated with excessive heat or overheating",
+      "content": {
+        "vars": {
+          "c": "condition"
+        },
+        "if": [
+          {
+            "relation": "is_hot",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "animals_pant_in",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any condition c: if c is hot or involves overheating, then animals pant in c."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Animals may pant on a sunny day to cool down",
+      "cot_quote": "so animals may pant on a sunny day to cool down",
+      "content": {
+        "relation": "animals_pant_in",
+        "args": [
+          "sunny_day"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "Animals pant in Sunny day."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Rain storms are generally associated with cooler temperatures",
+      "cot_quote": "Rain storms are generally associated with cooler temperatures",
+      "content": {
+        "relation": "is_cool",
+        "args": [
+          "rain_storm"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Rain storm is associated with cooler or cold temperatures."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Animals would not likely need to pant during a rain storm",
+      "cot_quote": "so animals would not likely need to pant during this time",
+      "content": {
+        "relation": "animals_pant_in",
+        "args": [
+          "rain_storm"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "It is not the case that animals pant in Rain storm."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Snowing is associated with cold temperatures",
+      "cot_quote": "Snowing is also associated with cold temperatures",
+      "content": {
+        "relation": "is_cool",
+        "args": [
+          "snowing"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Snowing is associated with cooler or cold temperatures."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "Panting would not be a suitable way for animals to regulate body temperature when it is snowing",
+      "cot_quote": "panting would not be a suitable way for animals to regulate their body temperature",
+      "content": {
+        "relation": "animals_pant_in",
+        "args": [
+          "snowing"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "It is not the case that animals pant in Snowing."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "Nighttime is typically cooler",
+      "cot_quote": "Nighttime is typically cooler",
+      "content": {
+        "relation": "is_cool",
+        "args": [
+          "night_time"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C9",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Night time is associated with cooler or cold temperatures."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "Animals would not need to pant to cool down at night",
+      "cot_quote": "animals would not need to pant to cool down",
+      "content": {
+        "relation": "animals_pant_in",
+        "args": [
+          "night_time"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "It is not the case that animals pant in Night time."
+    },
+    "C11": {
+      "shape": "fact",
+      "text": "The answer is A, on a sunny day",
+      "cot_quote": "Final answer: A. on a sunny day",
+      "content": {
+        "relation": "correct_option",
+        "args": [
+          "option_a"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C11",
+      "label": "derived",
+      "english": "A is the correct answer."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "Sunny days are typically hot",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "is_hot",
+        "args": [
+          "sunny_day"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "Sunny day is hot or involves overheating."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "Animals pant only when they need to cool down from heat, so cool or cold conditions do not call for panting",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "c": "condition"
+        },
+        "if": [
+          {
+            "relation": "is_cool",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "animals_pant_in",
+            "args": [
+              "c"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any condition c: if c is associated with cooler or cold temperatures, then it is not the case that animals pant in c."
+    },
+    "I3": {
+      "shape": "closure",
+      "text": "A, B, C and D are the only options, and exactly one of them is correct",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "the_question",
+        "relation": "option_of",
+        "members": [
+          "option_a",
+          "option_b",
+          "option_c",
+          "option_d"
+        ]
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "The only X such that \"X is an option of Question\" are A, B, C and D; there are no others."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Panting is tied to overheating, and sunny days are hot, so animals may pant on a sunny day",
+      "premises": [
+        "C3",
+        "I1"
+      ],
+      "warrant": null,
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "Panting is usually associated with excessive heat or overheating, so animals may pant on a sunny day to cool down.",
+      "id": "S1",
+      "english": "Because for any condition c: if c is hot or involves overheating, then animals pant in c; and Sunny day is hot or involves overheating: animals pant in Sunny day.",
+      "status": "gap",
+      "status_detail": "C3 must be a fact for move 'apply'",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Rain storms are cooler, so animals would not likely need to pant",
+      "premises": [
+        "C5",
+        "C3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "Rain storms are generally associated with cooler temperatures, so animals would not likely need to pant during this time.",
+      "id": "S2",
+      "english": "Because Rain storm is associated with cooler or cold temperatures; and for any condition c: if c is hot or involves overheating, then animals pant in c; and since for any condition c: if c is associated with cooler or cold temperatures, then it is not the case that animals pant in c: it is not the case that animals pant in Rain storm.",
+      "status": "gap",
+      "status_detail": "C3 must be a fact for move 'apply'",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Snowing is cold, so panting would not be suitable",
+      "premises": [
+        "C7"
+      ],
+      "warrant": "I2",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Snowing is also associated with cold temperatures, and panting would not be a suitable way",
+      "id": "S3",
+      "english": "Because Snowing is associated with cooler or cold temperatures; and since for any condition c: if c is associated with cooler or cold temperatures, then it is not the case that animals pant in c: it is not the case that animals pant in Snowing.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "c": "snowing"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S4": {
+      "move": "apply",
+      "text": "Nighttime is cooler, so animals would not need to pant",
+      "premises": [
+        "C9"
+      ],
+      "warrant": "I2",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Nighttime is typically cooler, and animals would not need to pant to cool down.",
+      "id": "S4",
+      "english": "Because Night time is associated with cooler or cold temperatures; and since for any condition c: if c is associated with cooler or cold temperatures, then it is not the case that animals pant in c: it is not the case that animals pant in Night time.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "c": "night_time"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S5": {
+      "move": "eliminate",
+      "text": "Other options ruled out, so A",
+      "premises": [
+        "C4",
+        "C6",
+        "C8",
+        "C10"
+      ],
+      "warrant": "I3",
+      "conclusion": "C11",
+      "stated_computation": null,
+      "cot_quote": "Final answer: A. on a sunny day",
+      "id": "S5",
+      "english": "Because animals pant in Sunny day; and it is not the case that animals pant in Rain storm; and it is not the case that animals pant in Snowing; and it is not the case that animals pant in Night time; and since the only X such that \"X is an option of Question\" are A, B, C and D; there are no others: A is the correct answer.",
+      "status": "gap",
+      "status_detail": "warrant I3 must be a rule",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

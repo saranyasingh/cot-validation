@@ -1,0 +1,26 @@
+% Declarations
+tff(method_type, type, method: $tType).
+tff(option_type, type, option: $tType).
+tff(scale_type, type, scale: $tType).
+tff(mohs_scale_decl, type, mohs_scale: scale).
+tff(scratching_decl, type, scratching: method).
+tff(option_e_decl, type, option_e: option).
+tff(measures_relative_hardness_decl, type, measures_relative_hardness: scale > $o).
+tff(compares_material_hardness_decl, type, compares_material_hardness: scale > $o).
+tff(determines_hardness_by_decl, type, determines_hardness_by: (scale * method) > $o).
+tff(involves_tool_impression_decl, type, involves_tool_impression: method > $o).
+tff(answer_option_for_decl, type, answer_option_for: (method * scale) > $o).
+tff(correct_answer_decl, type, correct_answer: (scale * method) > $o).
+tff(option_is_decl, type, option_is: (option * method) > $o).
+tff(final_answer_decl, type, final_answer: (option * method) > $o).
+
+% Statements
+tff(c1, axiom, measures_relative_hardness(mohs_scale)).
+tff(c2, axiom, compares_material_hardness(mohs_scale)).
+tff(c3, axiom, determines_hardness_by(mohs_scale, scratching)).
+tff(c4, axiom, involves_tool_impression(scratching)).
+tff(c5, lemma, correct_answer(mohs_scale, scratching)).
+tff(c6, lemma, final_answer(option_e, scratching)).
+tff(i1, axiom, answer_option_for(scratching, mohs_scale)).
+tff(i2, axiom, ![V_s: scale, V_m: method]: ((determines_hardness_by(V_s, V_m) & answer_option_for(V_m, V_s)) => correct_answer(V_s, V_m))).
+tff(i3, axiom, option_is(option_e, scratching)).

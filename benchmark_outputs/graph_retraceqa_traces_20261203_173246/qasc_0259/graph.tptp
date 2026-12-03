@@ -1,0 +1,24 @@
+% Declarations
+tff(element_type, type, element: $tType).
+tff(table_type, type, table: $tType).
+tff(periodic_table_decl, type, periodic_table: table).
+tff(hydrogen_decl, type, hydrogen: element).
+tff(ordered_by_atomic_number_decl, type, ordered_by_atomic_number: table > $o).
+tff(ordered_increasing_decl, type, ordered_increasing: table > $o).
+tff(higher_at_top_decl, type, higher_at_top: table > $o).
+tff(lower_at_bottom_decl, type, lower_at_bottom: table > $o).
+tff(lowest_atomic_number_decl, type, lowest_atomic_number: (element * $rat) > $o).
+tff(least_likely_at_top_decl, type, least_likely_at_top: (element * table) > $o).
+tff(correct_answer_decl, type, correct_answer: element > $o).
+
+% Statements
+tff(c1, axiom, ordered_by_atomic_number(periodic_table)).
+tff(c2, axiom, ordered_increasing(periodic_table)).
+tff(c3, lemma, higher_at_top(periodic_table)).
+tff(c4, axiom, lower_at_bottom(periodic_table)).
+tff(c5, axiom, lowest_atomic_number(hydrogen, 1/1)).
+tff(c6, lemma, least_likely_at_top(hydrogen, periodic_table)).
+tff(c7, lemma, correct_answer(hydrogen)).
+tff(i1, axiom, ![V_t: table]: (ordered_increasing(V_t) => higher_at_top(V_t))).
+tff(i2, axiom, ![V_e: element, V_n: $rat, V_t: table]: ((lowest_atomic_number(V_e, V_n) & higher_at_top(V_t)) => least_likely_at_top(V_e, V_t))).
+tff(i3, axiom, ![V_e: element, V_t: table]: (least_likely_at_top(V_e, V_t) => correct_answer(V_e))).

@@ -1,0 +1,154 @@
+{
+  "question": "Question: Can you find Bugs Bunny at Space Mountain?\nAnswer yes or no.",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\nTo determine if Bugs Bunny can be found at Space Mountain, we need to consider:\n</paragraph_1>\n\n<paragraph_2>\n1. The name of the attraction: Space Mountain\n</paragraph_2>\n\n<paragraph_3>\n2. The name of Bugs Bunny: Bugs Bunny\n</paragraph_3>\n\n<paragraph_4>\n3. The typical features of an attraction: Usually, attractions have specific characters or mascots\n</paragraph_4>\n\n<paragraph_5>\nBased on this reasoning, the final answer is:\n</paragraph_5>",
+  "sorts": {
+    "attraction": {
+      "description": "an attraction"
+    },
+    "character": {
+      "description": "a character or mascot"
+    },
+    "name": {
+      "description": "a name"
+    }
+  },
+  "entities": {
+    "space_mountain": {
+      "sort": "attraction",
+      "name": "Space Mountain"
+    },
+    "bugs_bunny": {
+      "sort": "character",
+      "name": "Bugs Bunny"
+    },
+    "space_mountain_name": {
+      "sort": "name",
+      "name": "Space Mountain"
+    },
+    "bugs_bunny_name": {
+      "sort": "name",
+      "name": "Bugs Bunny"
+    }
+  },
+  "relations": {
+    "attraction_name": {
+      "slots": [
+        [
+          "attraction",
+          "attraction"
+        ],
+        [
+          "name",
+          "name"
+        ]
+      ],
+      "sentence": "the name of {attraction} is {name}"
+    },
+    "character_name": {
+      "slots": [
+        [
+          "character",
+          "character"
+        ],
+        [
+          "name",
+          "name"
+        ]
+      ],
+      "sentence": "the name of {character} is {name}"
+    },
+    "has_character": {
+      "slots": [
+        [
+          "attraction",
+          "attraction"
+        ],
+        [
+          "character",
+          "character"
+        ]
+      ],
+      "sentence": "{attraction} has {character} as a specific character or mascot"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The name of the attraction is Space Mountain",
+      "cot_quote": "The name of the attraction: Space Mountain",
+      "content": {
+        "relation": "attraction_name",
+        "args": [
+          "space_mountain",
+          "space_mountain_name"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "Space Mountain",
+      "label": "assumption",
+      "english": "The name of Space Mountain is Space Mountain."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The name of Bugs Bunny is Bugs Bunny",
+      "cot_quote": "The name of Bugs Bunny: Bugs Bunny",
+      "content": {
+        "relation": "character_name",
+        "args": [
+          "bugs_bunny",
+          "bugs_bunny_name"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": "Bugs Bunny",
+      "label": "assumption",
+      "english": "The name of Bugs Bunny is Bugs Bunny."
+    },
+    "C3": {
+      "shape": "rule",
+      "text": "Usually, attractions have specific characters or mascots",
+      "cot_quote": "Usually, attractions have specific characters or mascots",
+      "content": {
+        "vars": {
+          "a": "attraction",
+          "n": "name",
+          "c": "character"
+        },
+        "if": [
+          {
+            "relation": "attraction_name",
+            "args": [
+              "a",
+              "n"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "has_character",
+            "args": [
+              "a",
+              "c"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any attraction a, any name n, any character c: if the name of a is n, then a has c as a specific character or mascot."
+    }
+  },
+  "steps": {},
+  "errors": []
+}

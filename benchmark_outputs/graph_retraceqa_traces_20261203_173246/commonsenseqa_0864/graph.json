@@ -1,0 +1,635 @@
+{
+  "question": "Question: Danny found an old film in a sealed what?\nChoices:\nA. clingfilm\nB. disneyland\nC. cave\nD. cabinet\nE. movie",
+  "cot": "<paragraph_0>\nReasoning:\n</paragraph_0>\n\n<paragraph_1>\nTo answer this question, we need to determine the most likely location where an old film would be found in a sealed state. Let's analyze each option:\n</paragraph_1>\n\n<paragraph_2>\nA. Clingfilm: Clingfilm is a thin plastic film used to wrap food or other items. It is not a sealed container where a film could be found.\n</paragraph_2>\n\n<paragraph_3>\nB. Disneyland: Disneyland is a theme park attraction. It is not a storage location for film.\n</paragraph_3>\n\n<paragraph_4>\nC. Cave: A cave is a naturally occurring underground space. While caves can be sealed, they are not a common place to store old films.\n</paragraph_4>\n\n<paragraph_5>\nD. Cabinet: A cabinet is a piece of furniture used to store items. It is a sealed container that could potentially hold a film.\n</paragraph_5>\n\n<paragraph_6>\nE. Movie: The movie itself is not a place, but rather a medium for film storage.\n</paragraph_6>\n\n<paragraph_7>\nConclusion:\n</paragraph_7>\n\n<paragraph_8>\nBased on the analysis, the most likely answer is the cabinet, as it is a sealed container that could store an old film.\n</paragraph_8>\n\n<paragraph_9>\nFinal Answer: D. cabinet\n</paragraph_9>",
+  "sorts": {
+    "option": {
+      "description": "a candidate answer option"
+    },
+    "option_set": {
+      "description": "a set of candidate answer options"
+    }
+  },
+  "entities": {
+    "clingfilm": {
+      "sort": "option",
+      "name": "Clingfilm"
+    },
+    "disneyland": {
+      "sort": "option",
+      "name": "Disneyland"
+    },
+    "cave": {
+      "sort": "option",
+      "name": "Cave"
+    },
+    "cabinet": {
+      "sort": "option",
+      "name": "Cabinet"
+    },
+    "movie": {
+      "sort": "option",
+      "name": "Movie"
+    },
+    "options_a_e": {
+      "sort": "option_set",
+      "name": "Options A to E"
+    }
+  },
+  "relations": {
+    "is_thin_wrap": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a thin material used to wrap things"
+    },
+    "is_sealed_film_container": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a sealed container where a film could be found"
+    },
+    "is_theme_park_attraction": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a theme park attraction"
+    },
+    "is_film_storage_location": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a storage location for film"
+    },
+    "is_natural_underground_space": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a naturally occurring underground space"
+    },
+    "can_be_sealed": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} can be sealed"
+    },
+    "is_common_old_film_place": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a common place to store old films"
+    },
+    "is_storage_furniture": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is a piece of furniture used to store items"
+    },
+    "is_medium_not_place": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is not a place but a medium for film storage"
+    },
+    "is_most_likely_answer": {
+      "slots": [
+        [
+          "item",
+          "option"
+        ]
+      ],
+      "sentence": "{item} is the most likely answer"
+    },
+    "candidate_option": {
+      "slots": [
+        [
+          "whole",
+          "option_set"
+        ],
+        [
+          "member",
+          "option"
+        ]
+      ],
+      "sentence": "{whole} includes the candidate {member}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Clingfilm is a thin plastic film used to wrap food or other items.",
+      "cot_quote": "Clingfilm is a thin plastic film used to wrap food or other items.",
+      "content": {
+        "relation": "is_thin_wrap",
+        "args": [
+          "clingfilm"
+        ],
+        "negated": false
+      },
+      "kind": "definitional",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Clingfilm is a thin material used to wrap things."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Clingfilm is not a sealed container where a film could be found.",
+      "cot_quote": "It is not a sealed container where a film could be found.",
+      "content": {
+        "relation": "is_sealed_film_container",
+        "args": [
+          "clingfilm"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C2",
+      "label": "derived",
+      "english": "It is not the case that Clingfilm is a sealed container where a film could be found."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Disneyland is a theme park attraction.",
+      "cot_quote": "Disneyland is a theme park attraction.",
+      "content": {
+        "relation": "is_theme_park_attraction",
+        "args": [
+          "disneyland"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Disneyland is a theme park attraction."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Disneyland is not a storage location for film.",
+      "cot_quote": "It is not a storage location for film.",
+      "content": {
+        "relation": "is_film_storage_location",
+        "args": [
+          "disneyland"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "It is not the case that Disneyland is a storage location for film."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "A cave is a naturally occurring underground space.",
+      "cot_quote": "A cave is a naturally occurring underground space.",
+      "content": {
+        "relation": "is_natural_underground_space",
+        "args": [
+          "cave"
+        ],
+        "negated": false
+      },
+      "kind": "definitional",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cave is a naturally occurring underground space."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Caves can be sealed.",
+      "cot_quote": "While caves can be sealed",
+      "content": {
+        "relation": "can_be_sealed",
+        "args": [
+          "cave"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cave can be sealed."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Caves are not a common place to store old films.",
+      "cot_quote": "they are not a common place to store old films.",
+      "content": {
+        "relation": "is_common_old_film_place",
+        "args": [
+          "cave"
+        ],
+        "negated": true
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "It is not the case that Cave is a common place to store old films."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "A cabinet is a piece of furniture used to store items.",
+      "cot_quote": "A cabinet is a piece of furniture used to store items.",
+      "content": {
+        "relation": "is_storage_furniture",
+        "args": [
+          "cabinet"
+        ],
+        "negated": false
+      },
+      "kind": "definitional",
+      "stated_in_cot": true,
+      "id": "C8",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cabinet is a piece of furniture used to store items."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "A cabinet is a sealed container that could potentially hold a film.",
+      "cot_quote": "It is a sealed container that could potentially hold a film.",
+      "content": {
+        "relation": "is_sealed_film_container",
+        "args": [
+          "cabinet"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C9",
+      "label": "derived",
+      "english": "Cabinet is a sealed container where a film could be found."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "The movie itself is not a place, but a medium for film storage.",
+      "cot_quote": "The movie itself is not a place, but rather a medium for film storage.",
+      "content": {
+        "relation": "is_medium_not_place",
+        "args": [
+          "movie"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C10",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Movie is not a place but a medium for film storage."
+    },
+    "C11": {
+      "shape": "fact",
+      "text": "The most likely answer is the cabinet, as it is a sealed container that could store an old film.",
+      "cot_quote": "the most likely answer is the cabinet, as it is a sealed container that could store an old film.",
+      "content": {
+        "relation": "is_most_likely_answer",
+        "args": [
+          "cabinet"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C11",
+      "label": "derived",
+      "english": "Cabinet is the most likely answer."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "An item that is merely a thin wrapping material is not a sealed container in which a film would be found.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "option"
+        },
+        "if": [
+          {
+            "relation": "is_thin_wrap",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "is_sealed_film_container",
+            "args": [
+              "x"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any option x: if x is a thin material used to wrap things, then it is not the case that x is a sealed container where a film could be found."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "A theme park attraction is not a place where film is stored.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "option"
+        },
+        "if": [
+          {
+            "relation": "is_theme_park_attraction",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "is_film_storage_location",
+            "args": [
+              "x"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any option x: if x is a theme park attraction, then it is not the case that x is a storage location for film."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "A natural underground space, even if it can be sealed, is not a usual place for storing old films.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "option"
+        },
+        "if": [
+          {
+            "relation": "is_natural_underground_space",
+            "args": [
+              "x"
+            ]
+          },
+          {
+            "relation": "can_be_sealed",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "is_common_old_film_place",
+            "args": [
+              "x"
+            ],
+            "negated": true
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any option x: if x is a naturally occurring underground space and x can be sealed, then it is not the case that x is a common place to store old films."
+    },
+    "I4": {
+      "shape": "rule",
+      "text": "A piece of furniture used to store items is a closed container that can hold a film.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "option"
+        },
+        "if": [
+          {
+            "relation": "is_storage_furniture",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "is_sealed_film_container",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I4",
+      "label": "assumption",
+      "english": "For any option x: if x is a piece of furniture used to store items, then x is a sealed container where a film could be found."
+    },
+    "I5": {
+      "shape": "closure",
+      "text": "The options A through E are all the candidate answers, and exactly one of them is correct.",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "options_a_e",
+        "relation": "candidate_option",
+        "members": [
+          "clingfilm",
+          "disneyland",
+          "cave",
+          "cabinet",
+          "movie"
+        ]
+      },
+      "id": "I5",
+      "label": "assumption",
+      "english": "The only X such that \"Options A to E includes the candidate X\" are Clingfilm, Disneyland, Cave, Cabinet and Movie; there are no others."
+    },
+    "I6": {
+      "shape": "rule",
+      "text": "The best answer is the option that is a sealed container able to hold a film, since the other options are not suitable places.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "option"
+        },
+        "if": [
+          {
+            "relation": "is_sealed_film_container",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "is_most_likely_answer",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I6",
+      "label": "assumption",
+      "english": "For any option x: if x is a sealed container where a film could be found, then x is the most likely answer."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Clingfilm is a thin wrap, so it is not a sealed container for film.",
+      "premises": [
+        "C1"
+      ],
+      "warrant": "I1",
+      "conclusion": "C2",
+      "stated_computation": null,
+      "cot_quote": "Clingfilm is a thin plastic film used to wrap food or other items. It is not a sealed container where a film could be found.",
+      "id": "S1",
+      "english": "Because Clingfilm is a thin material used to wrap things; and since for any option x: if x is a thin material used to wrap things, then it is not the case that x is a sealed container where a film could be found: it is not the case that Clingfilm is a sealed container where a film could be found.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "clingfilm"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Disneyland is a theme park attraction, so it is not a storage location for film.",
+      "premises": [
+        "C3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "Disneyland is a theme park attraction. It is not a storage location for film.",
+      "id": "S2",
+      "english": "Because Disneyland is a theme park attraction; and since for any option x: if x is a theme park attraction, then it is not the case that x is a storage location for film: it is not the case that Disneyland is a storage location for film.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "disneyland"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "A cave is a natural underground space; although it can be sealed, it is not a common place to store old films.",
+      "premises": [
+        "C5",
+        "C6"
+      ],
+      "warrant": "I3",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "While caves can be sealed, they are not a common place to store old films.",
+      "id": "S3",
+      "english": "Because Cave is a naturally occurring underground space; and Cave can be sealed; and since for any option x: if x is a naturally occurring underground space and x can be sealed, then it is not the case that x is a common place to store old films: it is not the case that Cave is a common place to store old films.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "cave"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S4": {
+      "move": "apply",
+      "text": "A cabinet is furniture used to store items, so it is a sealed container that could hold a film.",
+      "premises": [
+        "C8"
+      ],
+      "warrant": "I4",
+      "conclusion": "C9",
+      "stated_computation": null,
+      "cot_quote": "A cabinet is a piece of furniture used to store items. It is a sealed container that could potentially hold a film.",
+      "id": "S4",
+      "english": "Because Cabinet is a piece of furniture used to store items; and since for any option x: if x is a piece of furniture used to store items, then x is a sealed container where a film could be found: Cabinet is a sealed container where a film could be found.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "cabinet"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S5": {
+      "move": "eliminate",
+      "text": "Based on the analysis of the options, the cabinet is the most likely answer.",
+      "premises": [
+        "C2",
+        "C4",
+        "C7",
+        "C9",
+        "C10",
+        "I5"
+      ],
+      "warrant": "I6",
+      "conclusion": "C11",
+      "stated_computation": null,
+      "cot_quote": "Based on the analysis, the most likely answer is the cabinet",
+      "id": "S5",
+      "english": "Because it is not the case that Clingfilm is a sealed container where a film could be found; and it is not the case that Disneyland is a storage location for film; and it is not the case that Cave is a common place to store old films; and Cabinet is a sealed container where a film could be found; and Movie is not a place but a medium for film storage; and the only X such that \"Options A to E includes the candidate X\" are Clingfilm, Disneyland, Cave, Cabinet and Movie; there are no others; and since for any option x: if x is a sealed container where a film could be found, then x is the most likely answer: Cabinet is the most likely answer.",
+      "status": "gap",
+      "status_detail": "I5 must be a fact for move 'eliminate'",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,321 @@
+{
+  "question": "Question: What does the respiratory system transfer to the circulatory system?\nChoices:\nA. food\nB. water\nC. nutrients\nD. O",
+  "cot": "<paragraph_0>\nThe reasoning process for answering this question involves understanding the basic functions of both the respiratory and circulatory systems in the human body.\n</paragraph_0>\n\n<paragraph_1>\n1. **Understanding the Respiratory System**: The respiratory system is responsible for bringing oxygen into the body and removing carbon dioxide. It consists of the nose, throat, trachea, bronchi, and lungs, where oxygen is inhaled, and carbon dioxide is exhaled. It is not involved in the transfer of nutrients to the circulatory system.\n</paragraph_1>\n\n<paragraph_2>\n2. **Understanding the Circulatory System**: The circulatory system, also known as the cardiovascular system, is responsible for transporting blood throughout the body, supplying oxygen and nutrients to cells, and removing waste products. It consists of the heart, arteries, veins, and capillaries.\n</paragraph_2>\n\n<paragraph_3>\n3. **Identifying the Function of Transfer**: The primary function of the respiratory system is to bring oxygen into the body and remove carbon dioxide. The circulatory system, on the other hand, is responsible for transporting oxygen and nutrients to the body's cells and removing waste products.\n</paragraph_3>\n\n<paragraph_4>\n4. **Determining the Direct Transfer**: Since the respiratory system brings oxygen into the body and the circulatory system removes waste products, it is clear that the respiratory system transfers oxygen to the circulatory system. The circulatory system does not directly transfer nutrients to the body's cells.\n</paragraph_4>\n\n<paragraph_5>\n5. **Conclusion**: The respiratory system transfers oxygen to the circulatory system.\n</paragraph_5>\n\n<paragraph_6>\nFinal Answer: B\n</paragraph_6>",
+  "sorts": {
+    "system": {
+      "description": "a body system"
+    },
+    "cells": {
+      "description": "the body's cells"
+    }
+  },
+  "entities": {
+    "respiratory": {
+      "sort": "system",
+      "name": "Respiratory system"
+    },
+    "circulatory": {
+      "sort": "system",
+      "name": "Circulatory system"
+    },
+    "body_cells": {
+      "sort": "cells",
+      "name": "Body's cells"
+    }
+  },
+  "relations": {
+    "brings_oxygen_in": {
+      "slots": [
+        [
+          "system",
+          "system"
+        ]
+      ],
+      "sentence": "{system} brings oxygen into the body"
+    },
+    "transports_oxygen_to_cells": {
+      "slots": [
+        [
+          "system",
+          "system"
+        ]
+      ],
+      "sentence": "{system} transports oxygen to the body's cells"
+    },
+    "same_oxygen": {
+      "slots": [
+        [
+          "intake",
+          "system"
+        ],
+        [
+          "transport",
+          "system"
+        ]
+      ],
+      "sentence": "the oxygen brought in by {intake} is the same oxygen transported by {transport}"
+    },
+    "transfers_oxygen_to": {
+      "slots": [
+        [
+          "from_system",
+          "system"
+        ],
+        [
+          "to_system",
+          "system"
+        ]
+      ],
+      "sentence": "{from_system} transfers oxygen to {to_system}"
+    },
+    "transfers_nutrients_to": {
+      "slots": [
+        [
+          "from_system",
+          "system"
+        ],
+        [
+          "to_system",
+          "system"
+        ]
+      ],
+      "sentence": "{from_system} transfers nutrients to {to_system}"
+    },
+    "transfers_nutrients_to_cells": {
+      "slots": [
+        [
+          "system",
+          "system"
+        ],
+        [
+          "target",
+          "cells"
+        ]
+      ],
+      "sentence": "{system} directly transfers nutrients to {target}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The respiratory system is responsible for bringing oxygen into the body and removing carbon dioxide.",
+      "cot_quote": "The respiratory system is responsible for bringing oxygen into the body and removing carbon dioxide.",
+      "content": {
+        "relation": "brings_oxygen_in",
+        "args": [
+          "respiratory"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Respiratory system brings oxygen into the body."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The respiratory system is not involved in the transfer of nutrients to the circulatory system.",
+      "cot_quote": "It is not involved in the transfer of nutrients to the circulatory system.",
+      "content": {
+        "relation": "transfers_nutrients_to",
+        "args": [
+          "respiratory",
+          "circulatory"
+        ],
+        "negated": true
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "It is not the case that Respiratory system transfers nutrients to Circulatory system."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "The circulatory system transports blood, supplies oxygen and nutrients to cells, and removes waste products.",
+      "cot_quote": "is responsible for transporting blood throughout the body, supplying oxygen and nutrients to cells, and removing waste products.",
+      "content": {
+        "relation": "transports_oxygen_to_cells",
+        "args": [
+          "circulatory"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Circulatory system transports oxygen to the body's cells."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "The circulatory system is responsible for transporting oxygen and nutrients to the body's cells and removing waste products.",
+      "cot_quote": "The circulatory system, on the other hand, is responsible for transporting oxygen and nutrients to the body's cells and removing waste products.",
+      "content": {
+        "relation": "transports_oxygen_to_cells",
+        "args": [
+          "circulatory"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Circulatory system transports oxygen to the body's cells."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "The respiratory system brings oxygen into the body and the circulatory system removes waste products.",
+      "cot_quote": "Since the respiratory system brings oxygen into the body and the circulatory system removes waste products",
+      "content": {
+        "relation": "brings_oxygen_in",
+        "args": [
+          "respiratory"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Respiratory system brings oxygen into the body."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "The respiratory system transfers oxygen to the circulatory system.",
+      "cot_quote": "the respiratory system transfers oxygen to the circulatory system",
+      "content": {
+        "relation": "transfers_oxygen_to",
+        "args": [
+          "respiratory",
+          "circulatory"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "Respiratory system transfers oxygen to Circulatory system."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "The circulatory system does not directly transfer nutrients to the body's cells.",
+      "cot_quote": "The circulatory system does not directly transfer nutrients to the body's cells.",
+      "content": {
+        "relation": "transfers_nutrients_to_cells",
+        "args": [
+          "circulatory",
+          "body_cells"
+        ],
+        "negated": true
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "It is not the case that Circulatory system directly transfers nutrients to Body's cells."
+    },
+    "I1": {
+      "shape": "fact",
+      "text": "The oxygen brought into the body by the respiratory system is the same oxygen that the circulatory system transports to the body's cells.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "same_oxygen",
+        "args": [
+          "respiratory",
+          "circulatory"
+        ],
+        "negated": false
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "The oxygen brought in by Respiratory system is the same oxygen transported by Circulatory system."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If one body system brings oxygen into the body and another system transports that oxygen to the cells, then the first system transfers oxygen to the second.",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "a": "system",
+          "b": "system"
+        },
+        "if": [
+          {
+            "relation": "brings_oxygen_in",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "relation": "transports_oxygen_to_cells",
+            "args": [
+              "b"
+            ]
+          },
+          {
+            "relation": "same_oxygen",
+            "args": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "transfers_oxygen_to",
+            "args": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any systems a, b: if a brings oxygen into the body and b transports oxygen to the body's cells and the oxygen brought in by a is the same oxygen transported by b, then a transfers oxygen to b."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Since the respiratory system brings oxygen in and the circulatory system removes waste, the respiratory system transfers oxygen to the circulatory system.",
+      "premises": [
+        "C1",
+        "C4",
+        "C5",
+        "I1"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "it is clear that the respiratory system transfers oxygen to the circulatory system",
+      "id": "S1",
+      "english": "Because Respiratory system brings oxygen into the body; and Circulatory system transports oxygen to the body's cells; and Respiratory system brings oxygen into the body; and the oxygen brought in by Respiratory system is the same oxygen transported by Circulatory system; and since for any systems a, b: if a brings oxygen into the body and b transports oxygen to the body's cells and the oxygen brought in by a is the same oxygen transported by b, then a transfers oxygen to b: Respiratory system transfers oxygen to Circulatory system.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "a": "respiratory",
+        "b": "circulatory"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

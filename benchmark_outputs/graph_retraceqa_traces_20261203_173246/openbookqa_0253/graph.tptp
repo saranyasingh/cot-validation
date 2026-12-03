@@ -1,0 +1,40 @@
+% Declarations
+tff(animal_type, type, animal: $tType).
+tff(candidate_set_type, type, candidate_set: $tType).
+tff(option_type, type, option: $tType).
+tff(the_animal_decl, type, the_animal: animal).
+tff(weasels_wolves_decl, type, weasels_wolves: animal).
+tff(polar_bear_decl, type, polar_bear: animal).
+tff(arctic_fox_decl, type, arctic_fox: animal).
+tff(option_b_decl, type, option_b: option).
+tff(candidates_decl, type, candidates: candidate_set).
+tff(has_white_fur_decl, type, has_white_fur: animal > $o).
+tff(has_fluffy_tail_decl, type, has_fluffy_tail: animal > $o).
+tff(lives_in_arctic_decl, type, lives_in_arctic: animal > $o).
+tff(eliminated_decl, type, eliminated: animal > $o).
+tff(matches_description_decl, type, matches_description: animal > $o).
+tff(option_refers_to_decl, type, option_refers_to: (option * animal) > $o).
+tff(answer_is_decl, type, answer_is: option > $o).
+tff(candidate_of_decl, type, candidate_of: (candidate_set * animal) > $o).
+tff(the_animal_neq_weasels_wolves, axiom, the_animal != weasels_wolves).
+tff(the_animal_neq_polar_bear, axiom, the_animal != polar_bear).
+tff(the_animal_neq_arctic_fox, axiom, the_animal != arctic_fox).
+tff(weasels_wolves_neq_polar_bear, axiom, weasels_wolves != polar_bear).
+tff(weasels_wolves_neq_arctic_fox, axiom, weasels_wolves != arctic_fox).
+tff(polar_bear_neq_arctic_fox, axiom, polar_bear != arctic_fox).
+
+% Statements
+tff(c1, axiom, has_white_fur(the_animal)).
+tff(c2, axiom, has_fluffy_tail(the_animal)).
+tff(c3, axiom, lives_in_arctic(the_animal)).
+tff(c4, axiom, ~lives_in_arctic(weasels_wolves)).
+tff(c5, axiom, ~has_fluffy_tail(polar_bear)).
+tff(c6, axiom, has_fluffy_tail(arctic_fox)).
+tff(c7, lemma, eliminated(weasels_wolves)).
+tff(c8, lemma, eliminated(polar_bear)).
+tff(c9, lemma, matches_description(arctic_fox)).
+tff(c10, lemma, answer_is(option_b)).
+tff(i1, axiom, ![V_x: animal, V_y: animal]: ((lives_in_arctic(V_x) & ~lives_in_arctic(V_y)) => eliminated(V_y))).
+tff(i2, axiom, ![V_x: animal, V_y: animal]: ((has_fluffy_tail(V_x) & ~has_fluffy_tail(V_y)) => eliminated(V_y))).
+tff(i3, axiom, ![V_m: animal]: (candidate_of(candidates, V_m) <=> (V_m = weasels_wolves | V_m = polar_bear | V_m = arctic_fox))).
+tff(i4, axiom, option_refers_to(option_b, arctic_fox)).

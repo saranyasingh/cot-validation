@@ -1,0 +1,400 @@
+{
+  "question": "Question: Where, on the periodic table, is the element type that is less common?\nChoices:\nA. third page\nB. hydrogen\nC. weater\nD. Elemental\nE. top level of pyramid\nF. not included\nG. right corner\nH. mineral",
+  "cot": "<paragraph_0>\nReasoning Process:\n</paragraph_0>\n\n<paragraph_1>\nTo answer this question, we need to identify the element that is less common on the periodic table.\n</paragraph_1>\n\n<paragraph_2>\n1. We know that the periodic table is arranged in a specific order based on the atomic number of elements.\n</paragraph_2>\n\n<paragraph_3>\n2. The atomic number is a unique identifier for each element, and it represents the number of protons present in the nucleus of an atom.\n</paragraph_3>\n\n<paragraph_4>\n3. The periodic table is arranged in order of increasing atomic number, so elements with higher atomic numbers appear at the top.\n</paragraph_4>\n\n<paragraph_5>\n4. The elements with lower atomic numbers are found at the bottom of the periodic table.\n</paragraph_5>\n\n<paragraph_6>\nGiven the choices, the element that is least likely to be found at the top of the periodic table is \"B. hydrogen\" because it has an atomic number of 1, which is the lowest on the periodic table.\n</paragraph_6>\n\n<paragraph_7>\nTherefore, the correct answer is B. hydrogen.\n</paragraph_7>",
+  "sorts": {
+    "element": {
+      "description": "a chemical element"
+    },
+    "table": {
+      "description": "a table of elements"
+    }
+  },
+  "entities": {
+    "periodic_table": {
+      "sort": "table",
+      "name": "periodic table"
+    },
+    "hydrogen": {
+      "sort": "element",
+      "name": "hydrogen"
+    }
+  },
+  "relations": {
+    "ordered_by_atomic_number": {
+      "slots": [
+        [
+          "table",
+          "table"
+        ]
+      ],
+      "sentence": "{table} is arranged in a specific order based on the atomic number of elements"
+    },
+    "ordered_increasing": {
+      "slots": [
+        [
+          "table",
+          "table"
+        ]
+      ],
+      "sentence": "{table} is arranged in order of increasing atomic number"
+    },
+    "higher_at_top": {
+      "slots": [
+        [
+          "table",
+          "table"
+        ]
+      ],
+      "sentence": "in {table}, elements with higher atomic numbers appear at the top"
+    },
+    "lower_at_bottom": {
+      "slots": [
+        [
+          "table",
+          "table"
+        ]
+      ],
+      "sentence": "in {table}, elements with lower atomic numbers are found at the bottom"
+    },
+    "lowest_atomic_number": {
+      "slots": [
+        [
+          "element",
+          "element"
+        ],
+        [
+          "number",
+          "num"
+        ]
+      ],
+      "sentence": "{element} has an atomic number of {number}, which is the lowest on the periodic table"
+    },
+    "least_likely_at_top": {
+      "slots": [
+        [
+          "element",
+          "element"
+        ],
+        [
+          "table",
+          "table"
+        ]
+      ],
+      "sentence": "{element} is the element least likely to be found at the top of {table}"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "element",
+          "element"
+        ]
+      ],
+      "sentence": "the correct answer is {element}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "The periodic table is arranged in a specific order based on the atomic number of elements.",
+      "cot_quote": "the periodic table is arranged in a specific order based on the atomic number of elements",
+      "content": {
+        "relation": "ordered_by_atomic_number",
+        "args": [
+          "periodic_table"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Periodic table is arranged in a specific order based on the atomic number of elements."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "The periodic table is arranged in order of increasing atomic number.",
+      "cot_quote": "The periodic table is arranged in order of increasing atomic number",
+      "content": {
+        "relation": "ordered_increasing",
+        "args": [
+          "periodic_table"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Periodic table is arranged in order of increasing atomic number."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Elements with higher atomic numbers appear at the top.",
+      "cot_quote": "so elements with higher atomic numbers appear at the top",
+      "content": {
+        "relation": "higher_at_top",
+        "args": [
+          "periodic_table"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C3",
+      "label": "derived",
+      "english": "In periodic table, elements with higher atomic numbers appear at the top."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "The elements with lower atomic numbers are found at the bottom of the periodic table.",
+      "cot_quote": "The elements with lower atomic numbers are found at the bottom of the periodic table.",
+      "content": {
+        "relation": "lower_at_bottom",
+        "args": [
+          "periodic_table"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "In periodic table, elements with lower atomic numbers are found at the bottom."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Hydrogen has an atomic number of 1, which is the lowest on the periodic table.",
+      "cot_quote": "it has an atomic number of 1, which is the lowest on the periodic table",
+      "content": {
+        "relation": "lowest_atomic_number",
+        "args": [
+          "hydrogen",
+          1
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Hydrogen has an atomic number of 1, which is the lowest on the periodic table."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Hydrogen is the element least likely to be found at the top of the periodic table.",
+      "cot_quote": "the element that is least likely to be found at the top of the periodic table is \"B. hydrogen\"",
+      "content": {
+        "relation": "least_likely_at_top",
+        "args": [
+          "hydrogen",
+          "periodic_table"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C6",
+      "label": "derived",
+      "english": "Hydrogen is the element least likely to be found at the top of periodic table."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "The correct answer is B. hydrogen.",
+      "cot_quote": "the correct answer is B. hydrogen",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "hydrogen"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "The correct answer is hydrogen."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "In a table ordered by increasing atomic number, elements with higher atomic numbers are placed toward the top.",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "t": "table"
+        },
+        "if": [
+          {
+            "relation": "ordered_increasing",
+            "args": [
+              "t"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "higher_at_top",
+            "args": [
+              "t"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any table t: if t is arranged in order of increasing atomic number, then in t, elements with higher atomic numbers appear at the top."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "If higher atomic numbers appear at the top, the element with the lowest atomic number is the least likely to be found at the top.",
+      "kind": "math_principle",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "e": "element",
+          "n": "num",
+          "t": "table"
+        },
+        "if": [
+          {
+            "relation": "lowest_atomic_number",
+            "args": [
+              "e",
+              "n"
+            ]
+          },
+          {
+            "relation": "higher_at_top",
+            "args": [
+              "t"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "least_likely_at_top",
+            "args": [
+              "e",
+              "t"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any element e, any number n, any table t: if e has an atomic number of n, which is the lowest on the periodic table and in t, elements with higher atomic numbers appear at the top, then e is the element least likely to be found at the top of t."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "The question asking for the 'less common' element is answered by the option least likely to be found at the top of the periodic table.",
+      "kind": "stipulative",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "e": "element",
+          "t": "table"
+        },
+        "if": [
+          {
+            "relation": "least_likely_at_top",
+            "args": [
+              "e",
+              "t"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "e"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any element e, any table t: if e is the element least likely to be found at the top of t, then the correct answer is e."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Since the table is ordered by increasing atomic number, higher atomic numbers appear at the top.",
+      "premises": [
+        "C2"
+      ],
+      "warrant": "I1",
+      "conclusion": "C3",
+      "stated_computation": null,
+      "cot_quote": "so elements with higher atomic numbers appear at the top",
+      "id": "S1",
+      "english": "Because periodic table is arranged in order of increasing atomic number; and since for any table t: if t is arranged in order of increasing atomic number, then in t, elements with higher atomic numbers appear at the top: in periodic table, elements with higher atomic numbers appear at the top.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "t": "periodic_table"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Hydrogen has the lowest atomic number and so is least likely to be at the top.",
+      "premises": [
+        "C5",
+        "C3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C6",
+      "stated_computation": null,
+      "cot_quote": "least likely to be found at the top of the periodic table is \"B. hydrogen\" because it has an atomic number of 1",
+      "id": "S2",
+      "english": "Because hydrogen has an atomic number of 1, which is the lowest on the periodic table; and in periodic table, elements with higher atomic numbers appear at the top; and since for any element e, any number n, any table t: if e has an atomic number of n, which is the lowest on the periodic table and in t, elements with higher atomic numbers appear at the top, then e is the element least likely to be found at the top of t: hydrogen is the element least likely to be found at the top of periodic table.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "e": "hydrogen",
+        "n": "1",
+        "t": "periodic_table"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Therefore the correct answer is B. hydrogen.",
+      "premises": [
+        "C6"
+      ],
+      "warrant": "I3",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "Therefore, the correct answer is B. hydrogen.",
+      "id": "S3",
+      "english": "Because hydrogen is the element least likely to be found at the top of periodic table; and since for any element e, any table t: if e is the element least likely to be found at the top of t, then the correct answer is e: the correct answer is hydrogen.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "e": "hydrogen",
+        "t": "periodic_table"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

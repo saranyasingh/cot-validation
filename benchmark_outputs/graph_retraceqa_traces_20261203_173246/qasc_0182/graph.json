@@ -1,0 +1,554 @@
+{
+  "question": "Question: What can measure hurricanes?\nChoices:\nA. Cladistics\nB. how they move\nC. lamphreys\nD. tornadoes\nE. rainfall\nF. animals\nG. anemometers\nH. marine",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\n1. Eliminate irrelevant choices (A, C, E, F, H): Cladistics is a method used in evolutionary biology, lamphreys are a type of insect, animals can be affected by hurricanes but can't measure them, and marine creatures are not used to measure hurricanes.\n</paragraph_1>\n\n<paragraph_2>\n2. Consider the remaining choices (B, D, G): Hurricanes can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement. Tornadoes and hurricanes are both types of storms, but tornadoes are typically smaller and localized.\n</paragraph_2>\n\n<paragraph_3>\n3. Identify the correct choice: An anemometer is a device used to measure wind speed, which is a crucial factor in hurricanes.\n</paragraph_3>\n\n<paragraph_4>\nFinal answer: G. anemometers\n</paragraph_4>",
+  "sorts": {
+    "item": {
+      "description": "a thing, method, device, or phenomenon mentioned in the reasoning"
+    },
+    "choice": {
+      "description": "an answer choice"
+    },
+    "choice_set": {
+      "description": "a group of answer choices"
+    }
+  },
+  "entities": {
+    "cladistics": {
+      "sort": "item",
+      "name": "Cladistics"
+    },
+    "lamphreys": {
+      "sort": "item",
+      "name": "Lamphreys"
+    },
+    "animals": {
+      "sort": "item",
+      "name": "Animals"
+    },
+    "marine_creatures": {
+      "sort": "item",
+      "name": "Marine creatures"
+    },
+    "hurricanes": {
+      "sort": "item",
+      "name": "Hurricanes"
+    },
+    "tornadoes": {
+      "sort": "item",
+      "name": "Tornadoes"
+    },
+    "anemometer": {
+      "sort": "item",
+      "name": "Anemometer"
+    },
+    "wind_speed": {
+      "sort": "item",
+      "name": "Wind speed"
+    },
+    "eliminated_choices": {
+      "sort": "choice_set",
+      "name": "Choices A, C, E, F, H"
+    },
+    "remaining_choices": {
+      "sort": "choice_set",
+      "name": "Remaining choices"
+    },
+    "choice_b": {
+      "sort": "choice",
+      "name": "B"
+    },
+    "choice_d": {
+      "sort": "choice",
+      "name": "D"
+    },
+    "choice_g": {
+      "sort": "choice",
+      "name": "G"
+    }
+  },
+  "relations": {
+    "evolutionary_biology_method": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} is a method used in evolutionary biology"
+    },
+    "is_insect_type": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} are a type of insect"
+    },
+    "affected_not_measure_hurricanes": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} can be affected by hurricanes but can't measure them"
+    },
+    "not_used_to_measure_hurricanes": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} are not used to measure hurricanes"
+    },
+    "irrelevant_eliminated": {
+      "slots": [
+        [
+          "choices",
+          "choice_set"
+        ]
+      ],
+      "sentence": "{choices} are irrelevant and eliminated"
+    },
+    "measured_by_movement_no_tool": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement"
+    },
+    "storm_smaller_localized": {
+      "slots": [
+        [
+          "subject",
+          "item"
+        ]
+      ],
+      "sentence": "{subject} and hurricanes are both types of storms, but {subject} are typically smaller and localized"
+    },
+    "device_measures": {
+      "slots": [
+        [
+          "device",
+          "item"
+        ],
+        [
+          "quantity",
+          "item"
+        ]
+      ],
+      "sentence": "{device} is a device used to measure {quantity}"
+    },
+    "crucial_factor_in": {
+      "slots": [
+        [
+          "factor",
+          "item"
+        ],
+        [
+          "phenomenon",
+          "item"
+        ]
+      ],
+      "sentence": "{factor} is a crucial factor in {phenomenon}"
+    },
+    "correct_answer": {
+      "slots": [
+        [
+          "answer",
+          "item"
+        ]
+      ],
+      "sentence": "The correct answer is {answer}"
+    },
+    "remaining_choice": {
+      "slots": [
+        [
+          "whole",
+          "choice_set"
+        ],
+        [
+          "member",
+          "choice"
+        ]
+      ],
+      "sentence": "{member} is one of the {whole}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Cladistics is a method used in evolutionary biology",
+      "cot_quote": "Cladistics is a method used in evolutionary biology",
+      "content": {
+        "relation": "evolutionary_biology_method",
+        "args": [
+          "cladistics"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Cladistics is a method used in evolutionary biology."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Lamphreys are a type of insect",
+      "cot_quote": "lamphreys are a type of insect",
+      "content": {
+        "relation": "is_insect_type",
+        "args": [
+          "lamphreys"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Lamphreys are a type of insect."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Animals can be affected by hurricanes but can't measure them",
+      "cot_quote": "animals can be affected by hurricanes but can't measure them",
+      "content": {
+        "relation": "affected_not_measure_hurricanes",
+        "args": [
+          "animals"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Animals can be affected by hurricanes but can't measure them."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Marine creatures are not used to measure hurricanes",
+      "cot_quote": "marine creatures are not used to measure hurricanes",
+      "content": {
+        "relation": "not_used_to_measure_hurricanes",
+        "args": [
+          "marine_creatures"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Marine creatures are not used to measure hurricanes."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Choices A, C, E, F, H are irrelevant and eliminated",
+      "cot_quote": "Eliminate irrelevant choices (A, C, E, F, H)",
+      "content": {
+        "relation": "irrelevant_eliminated",
+        "args": [
+          "eliminated_choices"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C5",
+      "label": "derived",
+      "english": "Choices A, C, E, F, H are irrelevant and eliminated."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Hurricanes can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement",
+      "cot_quote": "Hurricanes can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement.",
+      "content": {
+        "relation": "measured_by_movement_no_tool",
+        "args": [
+          "hurricanes"
+        ],
+        "negated": false
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Hurricanes can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Tornadoes and hurricanes are both types of storms, but tornadoes are typically smaller and localized",
+      "cot_quote": "Tornadoes and hurricanes are both types of storms, but tornadoes are typically smaller and localized.",
+      "content": {
+        "relation": "storm_smaller_localized",
+        "args": [
+          "tornadoes"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C7",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Tornadoes and hurricanes are both types of storms, but Tornadoes are typically smaller and localized."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "An anemometer is a device used to measure wind speed",
+      "cot_quote": "An anemometer is a device used to measure wind speed",
+      "content": {
+        "relation": "device_measures",
+        "args": [
+          "anemometer",
+          "wind_speed"
+        ],
+        "negated": false
+      },
+      "kind": "definitional",
+      "stated_in_cot": true,
+      "id": "C8",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Anemometer is a device used to measure Wind speed."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "Wind speed is a crucial factor in hurricanes",
+      "cot_quote": "which is a crucial factor in hurricanes",
+      "content": {
+        "relation": "crucial_factor_in",
+        "args": [
+          "wind_speed",
+          "hurricanes"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C9",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Wind speed is a crucial factor in Hurricanes."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "The correct answer is G, anemometers",
+      "cot_quote": "Final answer: G. anemometers",
+      "content": {
+        "relation": "correct_answer",
+        "args": [
+          "anemometer"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "The correct answer is Anemometer."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "A choice that is not a tool or instrument for measuring hurricanes is irrelevant and can be eliminated",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "a": "item",
+          "b": "item",
+          "c": "item",
+          "d": "item",
+          "g": "choice_set"
+        },
+        "if": [
+          {
+            "relation": "evolutionary_biology_method",
+            "args": [
+              "a"
+            ]
+          },
+          {
+            "relation": "is_insect_type",
+            "args": [
+              "b"
+            ]
+          },
+          {
+            "relation": "affected_not_measure_hurricanes",
+            "args": [
+              "c"
+            ]
+          },
+          {
+            "relation": "not_used_to_measure_hurricanes",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "irrelevant_eliminated",
+            "args": [
+              "g"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any items a, b, c, d, any choice_set g: if a is a method used in evolutionary biology and b are a type of insect and c can be affected by hurricanes but can't measure them and d are not used to measure hurricanes, then g are irrelevant and eliminated."
+    },
+    "I2": {
+      "shape": "rule",
+      "text": "A device that measures a crucial factor of hurricanes is an appropriate instrument for measuring hurricanes",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "d": "item",
+          "f": "item",
+          "h": "item",
+          "t": "item",
+          "g": "choice_set"
+        },
+        "if": [
+          {
+            "relation": "device_measures",
+            "args": [
+              "d",
+              "f"
+            ]
+          },
+          {
+            "relation": "crucial_factor_in",
+            "args": [
+              "f",
+              "h"
+            ]
+          },
+          {
+            "relation": "measured_by_movement_no_tool",
+            "args": [
+              "h"
+            ]
+          },
+          {
+            "relation": "storm_smaller_localized",
+            "args": [
+              "t"
+            ]
+          },
+          {
+            "relation": "irrelevant_eliminated",
+            "args": [
+              "g"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "correct_answer",
+            "args": [
+              "d"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "For any items d, f, h, t, any choice_set g: if d is a device used to measure f and f is a crucial factor in h and h can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement and t and hurricanes are both types of storms, but t are typically smaller and localized and g are irrelevant and eliminated, then The correct answer is d."
+    },
+    "I3": {
+      "shape": "closure",
+      "text": "The correct answer is exactly one of the remaining choices B, D, G, since all other choices were eliminated",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "remaining_choices",
+        "relation": "remaining_choice",
+        "members": [
+          "choice_b",
+          "choice_d",
+          "choice_g"
+        ]
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "The only X such that \"X is one of the Remaining choices\" are B, D and G; there are no others."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Because the options are unrelated to measuring hurricanes, A, C, E, F, H are eliminated",
+      "premises": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "warrant": "I1",
+      "conclusion": "C5",
+      "stated_computation": null,
+      "cot_quote": "Eliminate irrelevant choices (A, C, E, F, H): Cladistics is a method used in evolutionary biology",
+      "id": "S1",
+      "english": "Because Cladistics is a method used in evolutionary biology; and Lamphreys are a type of insect; and Animals can be affected by hurricanes but can't measure them; and Marine creatures are not used to measure hurricanes; and since for any items a, b, c, d, any choice_set g: if a is a method used in evolutionary biology and b are a type of insect and c can be affected by hurricanes but can't measure them and d are not used to measure hurricanes, then g are irrelevant and eliminated: Choices A, C, E, F, H are irrelevant and eliminated.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "a": "cladistics",
+        "b": "lamphreys",
+        "c": "animals",
+        "d": "marine_creatures",
+        "g": "eliminated_choices"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "An anemometer measures wind speed, crucial in hurricanes, so G is correct",
+      "premises": [
+        "C8",
+        "C9",
+        "C6",
+        "C7",
+        "C5",
+        "I3"
+      ],
+      "warrant": "I2",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Identify the correct choice: An anemometer is a device used to measure wind speed",
+      "id": "S2",
+      "english": "Because Anemometer is a device used to measure Wind speed; and Wind speed is a crucial factor in Hurricanes; and Hurricanes can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement; and Tornadoes and hurricanes are both types of storms, but Tornadoes are typically smaller and localized; and Choices A, C, E, F, H are irrelevant and eliminated; and the only X such that \"X is one of the Remaining choices\" are B, D and G; there are no others; and since for any items d, f, h, t, any choice_set g: if d is a device used to measure f and f is a crucial factor in h and h can be measured by their movement, but this doesn't provide a specific tool or instrument for measurement and t and hurricanes are both types of storms, but t are typically smaller and localized and g are irrelevant and eliminated, then The correct answer is d: The correct answer is Anemometer.",
+      "status": "gap",
+      "status_detail": "I3 must be a fact for move 'apply'",
+      "binding": {},
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

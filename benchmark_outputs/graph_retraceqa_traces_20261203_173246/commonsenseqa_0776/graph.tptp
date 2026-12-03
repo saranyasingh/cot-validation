@@ -1,0 +1,53 @@
+% Declarations
+tff(function_type, type, function: $tType).
+tff(option_type, type, option: $tType).
+tff(option_a_decl, type, option_a: option).
+tff(option_b_decl, type, option_b: option).
+tff(option_c_decl, type, option_c: option).
+tff(option_d_decl, type, option_d: option).
+tff(option_e_decl, type, option_e: option).
+tff(cost_money_decl, type, cost_money: function).
+tff(slow_down_decl, type, slow_down: function).
+tff(move_people_decl, type, move_people: function).
+tff(turn_right_decl, type, turn_right: function).
+tff(get_girls_decl, type, get_girls: function).
+tff(option_states_decl, type, option_states: (option * function) > $o).
+tff(is_secondary_decl, type, is_secondary: function > $o).
+tff(is_primary_decl, type, is_primary: function > $o).
+tff(correct_answer_decl, type, correct_answer: option > $o).
+tff(option_a_neq_option_b, axiom, option_a != option_b).
+tff(option_a_neq_option_c, axiom, option_a != option_c).
+tff(option_a_neq_option_d, axiom, option_a != option_d).
+tff(option_a_neq_option_e, axiom, option_a != option_e).
+tff(option_b_neq_option_c, axiom, option_b != option_c).
+tff(option_b_neq_option_d, axiom, option_b != option_d).
+tff(option_b_neq_option_e, axiom, option_b != option_e).
+tff(option_c_neq_option_d, axiom, option_c != option_d).
+tff(option_c_neq_option_e, axiom, option_c != option_e).
+tff(option_d_neq_option_e, axiom, option_d != option_e).
+tff(cost_money_neq_slow_down, axiom, cost_money != slow_down).
+tff(cost_money_neq_move_people, axiom, cost_money != move_people).
+tff(cost_money_neq_turn_right, axiom, cost_money != turn_right).
+tff(cost_money_neq_get_girls, axiom, cost_money != get_girls).
+tff(slow_down_neq_move_people, axiom, slow_down != move_people).
+tff(slow_down_neq_turn_right, axiom, slow_down != turn_right).
+tff(slow_down_neq_get_girls, axiom, slow_down != get_girls).
+tff(move_people_neq_turn_right, axiom, move_people != turn_right).
+tff(move_people_neq_get_girls, axiom, move_people != get_girls).
+tff(turn_right_neq_get_girls, axiom, turn_right != get_girls).
+
+% Statements
+tff(c1, axiom, option_states(option_a, cost_money)).
+tff(c2, lemma, is_secondary(cost_money)).
+tff(c3, axiom, option_states(option_b, slow_down)).
+tff(c4, lemma, is_secondary(slow_down)).
+tff(c5, axiom, option_states(option_c, move_people)).
+tff(c6, lemma, is_primary(move_people)).
+tff(c7, axiom, option_states(option_d, turn_right)).
+tff(c8, lemma, is_secondary(turn_right)).
+tff(c9, axiom, option_states(option_e, get_girls)).
+tff(c10, lemma, is_secondary(get_girls)).
+tff(c11, lemma, correct_answer(option_c)).
+tff(i1, axiom, is_primary(move_people)).
+tff(i2, axiom, is_secondary(cost_money)).
+% I3: could not compile ('relation')

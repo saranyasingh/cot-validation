@@ -1,0 +1,49 @@
+% Declarations
+tff(option_type, type, option: $tType).
+tff(option_set_type, type, option_set: $tType).
+tff(clingfilm_decl, type, clingfilm: option).
+tff(disneyland_decl, type, disneyland: option).
+tff(cave_decl, type, cave: option).
+tff(cabinet_decl, type, cabinet: option).
+tff(movie_decl, type, movie: option).
+tff(options_a_e_decl, type, options_a_e: option_set).
+tff(is_thin_wrap_decl, type, is_thin_wrap: option > $o).
+tff(is_sealed_film_container_decl, type, is_sealed_film_container: option > $o).
+tff(is_theme_park_attraction_decl, type, is_theme_park_attraction: option > $o).
+tff(is_film_storage_location_decl, type, is_film_storage_location: option > $o).
+tff(is_natural_underground_space_decl, type, is_natural_underground_space: option > $o).
+tff(can_be_sealed_decl, type, can_be_sealed: option > $o).
+tff(is_common_old_film_place_decl, type, is_common_old_film_place: option > $o).
+tff(is_storage_furniture_decl, type, is_storage_furniture: option > $o).
+tff(is_medium_not_place_decl, type, is_medium_not_place: option > $o).
+tff(is_most_likely_answer_decl, type, is_most_likely_answer: option > $o).
+tff(candidate_option_decl, type, candidate_option: (option_set * option) > $o).
+tff(clingfilm_neq_disneyland, axiom, clingfilm != disneyland).
+tff(clingfilm_neq_cave, axiom, clingfilm != cave).
+tff(clingfilm_neq_cabinet, axiom, clingfilm != cabinet).
+tff(clingfilm_neq_movie, axiom, clingfilm != movie).
+tff(disneyland_neq_cave, axiom, disneyland != cave).
+tff(disneyland_neq_cabinet, axiom, disneyland != cabinet).
+tff(disneyland_neq_movie, axiom, disneyland != movie).
+tff(cave_neq_cabinet, axiom, cave != cabinet).
+tff(cave_neq_movie, axiom, cave != movie).
+tff(cabinet_neq_movie, axiom, cabinet != movie).
+
+% Statements
+tff(c1, axiom, is_thin_wrap(clingfilm)).
+tff(c2, lemma, ~is_sealed_film_container(clingfilm)).
+tff(c3, axiom, is_theme_park_attraction(disneyland)).
+tff(c4, lemma, ~is_film_storage_location(disneyland)).
+tff(c5, axiom, is_natural_underground_space(cave)).
+tff(c6, axiom, can_be_sealed(cave)).
+tff(c7, lemma, ~is_common_old_film_place(cave)).
+tff(c8, axiom, is_storage_furniture(cabinet)).
+tff(c9, lemma, is_sealed_film_container(cabinet)).
+tff(c10, axiom, is_medium_not_place(movie)).
+tff(c11, lemma, is_most_likely_answer(cabinet)).
+tff(i1, axiom, ![V_x: option]: (is_thin_wrap(V_x) => ~is_sealed_film_container(V_x))).
+tff(i2, axiom, ![V_x: option]: (is_theme_park_attraction(V_x) => ~is_film_storage_location(V_x))).
+tff(i3, axiom, ![V_x: option]: ((is_natural_underground_space(V_x) & can_be_sealed(V_x)) => ~is_common_old_film_place(V_x))).
+tff(i4, axiom, ![V_x: option]: (is_storage_furniture(V_x) => is_sealed_film_container(V_x))).
+tff(i5, axiom, ![V_m: option]: (candidate_option(options_a_e, V_m) <=> (V_m = clingfilm | V_m = disneyland | V_m = cave | V_m = cabinet | V_m = movie))).
+tff(i6, axiom, ![V_x: option]: (is_sealed_film_container(V_x) => is_most_likely_answer(V_x))).

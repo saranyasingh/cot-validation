@@ -1,0 +1,387 @@
+{
+  "question": "Question: John wanted to clean all of the dust out of his place before settling down to watch his favorite shows.  What might he hardest do dust?\nChoices:\nA. closet\nB. under the bed\nC. television\nD. attic\nE. most buildings",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\n1. The question mentions that John wants to clean all of the dust out of his place, indicating that he wants to clean every possible area within his living space.\n</paragraph_1>\n\n<paragraph_2>\n2. We can eliminate choices that are not directly related to his living space or where he would typically watch his favorite shows. In this case, we can eliminate choices A (closet), B (under the bed), D (attic), and E (most buildings).\n</paragraph_2>\n\n<paragraph_3>\n3. This leaves us with choice C (television) as the most likely place for John to clean dust from within his living space.\n</paragraph_3>\n\n<paragraph_4>\nFinal answer: C. television\n</paragraph_4>",
+  "sorts": {
+    "person": {
+      "description": "a person"
+    },
+    "choice": {
+      "description": "a single answer choice"
+    },
+    "choice_set": {
+      "description": "a set or group of answer choices"
+    }
+  },
+  "entities": {
+    "john": {
+      "sort": "person",
+      "name": "John"
+    },
+    "closet": {
+      "sort": "choice",
+      "name": "closet"
+    },
+    "under_bed": {
+      "sort": "choice",
+      "name": "under the bed"
+    },
+    "television": {
+      "sort": "choice",
+      "name": "television"
+    },
+    "attic": {
+      "sort": "choice",
+      "name": "attic"
+    },
+    "most_buildings": {
+      "sort": "choice",
+      "name": "most buildings"
+    },
+    "answer_choices": {
+      "sort": "choice_set",
+      "name": "answer choices"
+    },
+    "choices_abde": {
+      "sort": "choice_set",
+      "name": "choices A, B, D, E"
+    }
+  },
+  "relations": {
+    "wants_clean_all_dust": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ]
+      ],
+      "sentence": "{person} wants to clean all of the dust out of his place"
+    },
+    "wants_clean_every_area": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ]
+      ],
+      "sentence": "{person} wants to clean every possible area within his living space"
+    },
+    "unrelated_to_living_space": {
+      "slots": [
+        [
+          "choices",
+          "choice_set"
+        ]
+      ],
+      "sentence": "{choices} are not directly related to his living space or to where he watches his favorite shows"
+    },
+    "eliminated": {
+      "slots": [
+        [
+          "choices",
+          "choice_set"
+        ]
+      ],
+      "sentence": "{choices} can be eliminated"
+    },
+    "most_likely_place": {
+      "slots": [
+        [
+          "place",
+          "choice"
+        ],
+        [
+          "person",
+          "person"
+        ]
+      ],
+      "sentence": "{place} is the most likely place for {person} to clean dust from within his living space"
+    },
+    "choice_of": {
+      "slots": [
+        [
+          "whole",
+          "choice_set"
+        ],
+        [
+          "member",
+          "choice"
+        ]
+      ],
+      "sentence": "{member} is one of the {whole}"
+    },
+    "exactly_one_correct": {
+      "slots": [
+        [
+          "choices",
+          "choice_set"
+        ]
+      ],
+      "sentence": "Exactly one of the {choices} is correct"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "John wants to clean all of the dust out of his place",
+      "cot_quote": "John wants to clean all of the dust out of his place",
+      "content": {
+        "relation": "wants_clean_all_dust",
+        "args": [
+          "john"
+        ],
+        "negated": false
+      },
+      "kind": "from_problem",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": "John wanted to clean all of the dust out of his place",
+      "label": "assumption",
+      "english": "John wants to clean all of the dust out of his place."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "John wants to clean every possible area within his living space",
+      "cot_quote": "indicating that he wants to clean every possible area within his living space",
+      "content": {
+        "relation": "wants_clean_every_area",
+        "args": [
+          "john"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C2",
+      "label": "derived",
+      "english": "John wants to clean every possible area within his living space."
+    },
+    "C3": {
+      "shape": "rule",
+      "text": "Choices not directly related to his living space or where he would typically watch his favorite shows can be eliminated",
+      "cot_quote": "We can eliminate choices that are not directly related to his living space or where he would typically watch his favorite shows.",
+      "content": {
+        "vars": {
+          "x": "person",
+          "c": "choice_set"
+        },
+        "if": [
+          {
+            "relation": "wants_clean_every_area",
+            "args": [
+              "x"
+            ]
+          },
+          {
+            "relation": "unrelated_to_living_space",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "eliminated",
+            "args": [
+              "c"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "kind": "unjustified",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "For any person x, any choice_set c: if x wants to clean every possible area within his living space and c are not directly related to his living space or to where he watches his favorite shows, then c can be eliminated."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Choices A (closet), B (under the bed), D (attic), and E (most buildings) can be eliminated",
+      "cot_quote": "we can eliminate choices A (closet), B (under the bed), D (attic), and E (most buildings)",
+      "content": {
+        "relation": "eliminated",
+        "args": [
+          "choices_abde"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C4",
+      "label": "derived",
+      "english": "Choices A, B, D, E can be eliminated."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Choice C (television) is the most likely place for John to clean dust from within his living space",
+      "cot_quote": "This leaves us with choice C (television) as the most likely place for John to clean dust from within his living space.",
+      "content": {
+        "relation": "most_likely_place",
+        "args": [
+          "television",
+          "john"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C5",
+      "label": "derived",
+      "english": "Television is the most likely place for John to clean dust from within his living space."
+    },
+    "I1": {
+      "shape": "closure",
+      "text": "The answer choices are only A (closet), B (under the bed), C (television), D (attic), and E (most buildings)",
+      "kind": "closure",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "whole": "answer_choices",
+        "relation": "choice_of",
+        "members": [
+          "closet",
+          "under_bed",
+          "television",
+          "attic",
+          "most_buildings"
+        ]
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "The only X such that \"X is one of the answer choices\" are closet, under the bed, television, attic and most buildings; there are no others."
+    },
+    "I2": {
+      "shape": "fact",
+      "text": "Exactly one of the answer choices is correct",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "exactly_one_correct",
+        "args": [
+          "answer_choices"
+        ],
+        "negated": false
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "Exactly one of the answer choices is correct."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "Dust can be anywhere in a living space, so cleaning all the dust requires cleaning every area of it",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "person"
+        },
+        "if": [
+          {
+            "relation": "wants_clean_all_dust",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "wants_clean_every_area",
+            "args": [
+              "x"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any person x: if x wants to clean all of the dust out of his place, then x wants to clean every possible area within his living space."
+    },
+    "I4": {
+      "shape": "fact",
+      "text": "Choices A, B, D, and E are not directly related to his living space or to where he watches his favorite shows",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "unrelated_to_living_space",
+        "args": [
+          "choices_abde"
+        ],
+        "negated": false
+      },
+      "id": "I4",
+      "label": "assumption",
+      "english": "Choices A, B, D, E are not directly related to his living space or to where he watches his favorite shows."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "define",
+      "text": "John wanting to clean all the dust indicates he wants to clean every possible area within his living space",
+      "premises": [
+        "C1"
+      ],
+      "warrant": "I3",
+      "conclusion": "C2",
+      "stated_computation": null,
+      "cot_quote": "The question mentions that John wants to clean all of the dust out of his place, indicating that he wants to clean every possible area within his living space.",
+      "id": "S1",
+      "english": "Because John wants to clean all of the dust out of his place; and since for any person x: if x wants to clean all of the dust out of his place, then x wants to clean every possible area within his living space: John wants to clean every possible area within his living space.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "john"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Applying the elimination criterion, choices A, B, D, and E are eliminated",
+      "premises": [
+        "C2",
+        "I4"
+      ],
+      "warrant": "C3",
+      "conclusion": "C4",
+      "stated_computation": null,
+      "cot_quote": "In this case, we can eliminate choices A (closet), B (under the bed), D (attic), and E (most buildings).",
+      "id": "S2",
+      "english": "Because John wants to clean every possible area within his living space; and choices A, B, D, E are not directly related to his living space or to where he watches his favorite shows; and since for any person x, any choice_set c: if x wants to clean every possible area within his living space and c are not directly related to his living space or to where he watches his favorite shows, then c can be eliminated: choices A, B, D, E can be eliminated.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "john",
+        "c": "choices_abde"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S3": {
+      "move": "eliminate",
+      "text": "With A, B, D, E eliminated, choice C (television) remains",
+      "premises": [
+        "C4",
+        "I2"
+      ],
+      "warrant": "I1",
+      "conclusion": "C5",
+      "stated_computation": null,
+      "cot_quote": "This leaves us with choice C (television) as the most likely place",
+      "id": "S3",
+      "english": "Because choices A, B, D, E can be eliminated; and Exactly one of the answer choices is correct; and since the only X such that \"X is one of the answer choices\" are closet, under the bed, television, attic and most buildings; there are no others: television is the most likely place for John to clean dust from within his living space.",
+      "status": "gap",
+      "status_detail": "warrant I1 must be a rule",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    }
+  },
+  "errors": []
+}

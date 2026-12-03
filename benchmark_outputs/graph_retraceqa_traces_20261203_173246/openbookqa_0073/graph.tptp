@@ -1,0 +1,24 @@
+% Declarations
+tff(cells_type, type, cells: $tType).
+tff(system_type, type, system: $tType).
+tff(respiratory_decl, type, respiratory: system).
+tff(circulatory_decl, type, circulatory: system).
+tff(body_cells_decl, type, body_cells: cells).
+tff(brings_oxygen_in_decl, type, brings_oxygen_in: system > $o).
+tff(transports_oxygen_to_cells_decl, type, transports_oxygen_to_cells: system > $o).
+tff(same_oxygen_decl, type, same_oxygen: (system * system) > $o).
+tff(transfers_oxygen_to_decl, type, transfers_oxygen_to: (system * system) > $o).
+tff(transfers_nutrients_to_decl, type, transfers_nutrients_to: (system * system) > $o).
+tff(transfers_nutrients_to_cells_decl, type, transfers_nutrients_to_cells: (system * cells) > $o).
+tff(respiratory_neq_circulatory, axiom, respiratory != circulatory).
+
+% Statements
+tff(c1, axiom, brings_oxygen_in(respiratory)).
+tff(c2, axiom, ~transfers_nutrients_to(respiratory, circulatory)).
+tff(c3, axiom, transports_oxygen_to_cells(circulatory)).
+tff(c4, axiom, transports_oxygen_to_cells(circulatory)).
+tff(c5, axiom, brings_oxygen_in(respiratory)).
+tff(c6, lemma, transfers_oxygen_to(respiratory, circulatory)).
+tff(c7, axiom, ~transfers_nutrients_to_cells(circulatory, body_cells)).
+tff(i1, axiom, same_oxygen(respiratory, circulatory)).
+tff(i2, axiom, ![V_a: system, V_b: system]: ((brings_oxygen_in(V_a) & transports_oxygen_to_cells(V_b) & same_oxygen(V_a, V_b)) => transfers_oxygen_to(V_a, V_b))).

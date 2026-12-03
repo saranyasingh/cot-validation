@@ -1,0 +1,585 @@
+{
+  "question": "Question: Would Temujin hypothetically be jealous of Charlemagne's conquests?\nAnswer yes or no.",
+  "cot": "<paragraph_0>\nReasoning process:\n</paragraph_0>\n\n<paragraph_1>\n1. Identify the historical figures: Temujin is known as Genghis Khan, the founder of the Mongol Empire, while Charlemagne is the King of the Franks and the Emperor of the Carolingian Empire.\n</paragraph_1>\n\n<paragraph_2>\n2. Compare their accomplishments: Genghis Khan is known for creating the largest contiguous land empire in history, while Charlemagne is recognized for unifying much of Western Europe.\n</paragraph_2>\n\n<paragraph_3>\n3. Consider the time period and context: Genghis Khan and Charlemagne lived in different centuries (Genghis Khan in the 12th and 13th centuries, Charlemagne in the 8th and 9th centuries).\n</paragraph_3>\n\n<paragraph_4>\n4. Hypothetical jealousy: Given that they lived in different time periods and achieved different accomplishments, it's unlikely that Temujin would be jealous of Charlemagne's conquests.\n</paragraph_4>\n\n<paragraph_5>\nFinal answer: No.\n</paragraph_5>",
+  "sorts": {
+    "person": {
+      "description": "a historical figure"
+    },
+    "accomplishment": {
+      "description": "a historical accomplishment"
+    },
+    "answer": {
+      "description": "an answer to the question"
+    }
+  },
+  "entities": {
+    "temujin": {
+      "sort": "person",
+      "name": "Temujin"
+    },
+    "genghis_khan": {
+      "sort": "person",
+      "name": "Genghis Khan"
+    },
+    "charlemagne": {
+      "sort": "person",
+      "name": "Charlemagne"
+    },
+    "largest_empire": {
+      "sort": "accomplishment",
+      "name": "creating the largest contiguous land empire in history"
+    },
+    "unifying_europe": {
+      "sort": "accomplishment",
+      "name": "unifying much of Western Europe"
+    },
+    "no": {
+      "sort": "answer",
+      "name": "No"
+    }
+  },
+  "relations": {
+    "known_as": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ],
+        [
+          "alias",
+          "person"
+        ]
+      ],
+      "sentence": "{person} is known as {alias}, the founder of the Mongol Empire"
+    },
+    "king_and_emperor": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ]
+      ],
+      "sentence": "{person} is the King of the Franks and the Emperor of the Carolingian Empire"
+    },
+    "known_for": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ],
+        [
+          "accomplishment",
+          "accomplishment"
+        ]
+      ],
+      "sentence": "{person} is known for {accomplishment}"
+    },
+    "lived_in_centuries": {
+      "slots": [
+        [
+          "person",
+          "person"
+        ],
+        [
+          "first",
+          "num"
+        ],
+        [
+          "second",
+          "num"
+        ]
+      ],
+      "sentence": "{person} lived in the {first}th and {second}th centuries"
+    },
+    "different_time_periods": {
+      "slots": [
+        [
+          "first",
+          "person"
+        ],
+        [
+          "second",
+          "person"
+        ]
+      ],
+      "sentence": "{first} and {second} lived in different time periods"
+    },
+    "different_accomplishments": {
+      "slots": [
+        [
+          "first",
+          "person"
+        ],
+        [
+          "second",
+          "person"
+        ]
+      ],
+      "sentence": "{first} and {second} achieved different accomplishments"
+    },
+    "accomplishments_differ": {
+      "slots": [
+        [
+          "first",
+          "accomplishment"
+        ],
+        [
+          "second",
+          "accomplishment"
+        ]
+      ],
+      "sentence": "{first} and {second} are different accomplishments"
+    },
+    "unlikely_jealous": {
+      "slots": [
+        [
+          "envier",
+          "person"
+        ],
+        [
+          "target",
+          "person"
+        ]
+      ],
+      "sentence": "It is unlikely that {envier} would be jealous of {target}'s conquests"
+    },
+    "final_answer": {
+      "slots": [
+        [
+          "answer",
+          "answer"
+        ]
+      ],
+      "sentence": "The final answer is {answer}"
+    }
+  },
+  "statements": {
+    "C1": {
+      "shape": "fact",
+      "text": "Temujin is known as Genghis Khan, the founder of the Mongol Empire",
+      "cot_quote": "Temujin is known as Genghis Khan, the founder of the Mongol Empire",
+      "content": {
+        "relation": "known_as",
+        "args": [
+          "temujin",
+          "genghis_khan"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C1",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Temujin is known as Genghis Khan, the founder of the Mongol Empire."
+    },
+    "C2": {
+      "shape": "fact",
+      "text": "Charlemagne is the King of the Franks and the Emperor of the Carolingian Empire",
+      "cot_quote": "Charlemagne is the King of the Franks and the Emperor of the Carolingian Empire",
+      "content": {
+        "relation": "king_and_emperor",
+        "args": [
+          "charlemagne"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C2",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Charlemagne is the King of the Franks and the Emperor of the Carolingian Empire."
+    },
+    "C3": {
+      "shape": "fact",
+      "text": "Genghis Khan is known for creating the largest contiguous land empire in history",
+      "cot_quote": "Genghis Khan is known for creating the largest contiguous land empire in history",
+      "content": {
+        "relation": "known_for",
+        "args": [
+          "genghis_khan",
+          "largest_empire"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C3",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Genghis Khan is known for creating the largest contiguous land empire in history."
+    },
+    "C4": {
+      "shape": "fact",
+      "text": "Charlemagne is recognized for unifying much of Western Europe",
+      "cot_quote": "Charlemagne is recognized for unifying much of Western Europe",
+      "content": {
+        "relation": "known_for",
+        "args": [
+          "charlemagne",
+          "unifying_europe"
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C4",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Charlemagne is known for unifying much of Western Europe."
+    },
+    "C5": {
+      "shape": "fact",
+      "text": "Genghis Khan lived in the 12th and 13th centuries",
+      "cot_quote": "Genghis Khan in the 12th and 13th centuries",
+      "content": {
+        "relation": "lived_in_centuries",
+        "args": [
+          "genghis_khan",
+          12,
+          13
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C5",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Genghis Khan lived in the 12th and 13th centuries."
+    },
+    "C6": {
+      "shape": "fact",
+      "text": "Charlemagne lived in the 8th and 9th centuries",
+      "cot_quote": "Charlemagne in the 8th and 9th centuries",
+      "content": {
+        "relation": "lived_in_centuries",
+        "args": [
+          "charlemagne",
+          8,
+          9
+        ],
+        "negated": false
+      },
+      "kind": "commonsense",
+      "stated_in_cot": true,
+      "id": "C6",
+      "question_quote": null,
+      "label": "assumption",
+      "english": "Charlemagne lived in the 8th and 9th centuries."
+    },
+    "C7": {
+      "shape": "fact",
+      "text": "Genghis Khan and Charlemagne lived in different time periods",
+      "cot_quote": "Genghis Khan and Charlemagne lived in different centuries",
+      "content": {
+        "relation": "different_time_periods",
+        "args": [
+          "genghis_khan",
+          "charlemagne"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C7",
+      "label": "derived",
+      "english": "Genghis Khan and Charlemagne lived in different time periods."
+    },
+    "C8": {
+      "shape": "fact",
+      "text": "They achieved different accomplishments",
+      "cot_quote": "achieved different accomplishments",
+      "content": {
+        "relation": "different_accomplishments",
+        "args": [
+          "genghis_khan",
+          "charlemagne"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C8",
+      "label": "derived",
+      "english": "Genghis Khan and Charlemagne achieved different accomplishments."
+    },
+    "C9": {
+      "shape": "fact",
+      "text": "It's unlikely that Temujin would be jealous of Charlemagne's conquests",
+      "cot_quote": "it's unlikely that Temujin would be jealous of Charlemagne's conquests",
+      "content": {
+        "relation": "unlikely_jealous",
+        "args": [
+          "temujin",
+          "charlemagne"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C9",
+      "label": "derived",
+      "english": "It is unlikely that Temujin would be jealous of Charlemagne's conquests."
+    },
+    "C10": {
+      "shape": "fact",
+      "text": "Final answer: No",
+      "cot_quote": "Final answer: No.",
+      "content": {
+        "relation": "final_answer",
+        "args": [
+          "no"
+        ],
+        "negated": false
+      },
+      "kind": null,
+      "stated_in_cot": true,
+      "id": "C10",
+      "label": "derived",
+      "english": "The final answer is No."
+    },
+    "I1": {
+      "shape": "rule",
+      "text": "If two people lived in non-overlapping sets of centuries, they lived in different time periods",
+      "kind": "definitional",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "person",
+          "y": "person",
+          "a": "num",
+          "b": "num",
+          "c": "num",
+          "d": "num"
+        },
+        "if": [
+          {
+            "relation": "lived_in_centuries",
+            "args": [
+              "x",
+              "a",
+              "b"
+            ]
+          },
+          {
+            "relation": "lived_in_centuries",
+            "args": [
+              "y",
+              "c",
+              "d"
+            ]
+          }
+        ],
+        "calc": [
+          {
+            "op": "gt",
+            "args": [
+              "a",
+              "d"
+            ]
+          }
+        ],
+        "then": [
+          {
+            "relation": "different_time_periods",
+            "args": [
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I1",
+      "label": "assumption",
+      "english": "For any persons x, y, any numbers a, b, c, d: if x lived in the ath and bth centuries and y lived in the cth and dth centuries and a is greater than d, then x and y lived in different time periods."
+    },
+    "I2": {
+      "shape": "fact",
+      "text": "Creating the largest contiguous land empire in history and unifying much of Western Europe are different accomplishments",
+      "kind": "commonsense",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "relation": "accomplishments_differ",
+        "args": [
+          "largest_empire",
+          "unifying_europe"
+        ],
+        "negated": false
+      },
+      "id": "I2",
+      "label": "assumption",
+      "english": "Creating the largest contiguous land empire in history and unifying much of Western Europe are different accomplishments."
+    },
+    "I3": {
+      "shape": "rule",
+      "text": "If two historical figures lived in different time periods and had different accomplishments, it is unlikely that one would be jealous of the other's conquests",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "person",
+          "y": "person"
+        },
+        "if": [
+          {
+            "relation": "different_time_periods",
+            "args": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "relation": "different_accomplishments",
+            "args": [
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "unlikely_jealous",
+            "args": [
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I3",
+      "label": "assumption",
+      "english": "For any persons x, y: if x and y lived in different time periods and x and y achieved different accomplishments, then It is unlikely that x would be jealous of y's conquests."
+    },
+    "I4": {
+      "shape": "rule",
+      "text": "If it is unlikely that Temujin would be jealous of Charlemagne's conquests, the answer to the question is No",
+      "kind": "unjustified",
+      "stated_in_cot": false,
+      "cot_quote": null,
+      "content": {
+        "vars": {
+          "x": "person",
+          "y": "person"
+        },
+        "if": [
+          {
+            "relation": "unlikely_jealous",
+            "args": [
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "calc": [],
+        "then": [
+          {
+            "relation": "final_answer",
+            "args": [
+              "no"
+            ]
+          }
+        ],
+        "form": "implies"
+      },
+      "id": "I4",
+      "label": "assumption",
+      "english": "For any persons x, y: if It is unlikely that x would be jealous of y's conquests, then The final answer is No."
+    }
+  },
+  "steps": {
+    "S1": {
+      "move": "apply",
+      "text": "Genghis Khan in the 12th-13th centuries and Charlemagne in the 8th-9th centuries, so they lived in different centuries",
+      "premises": [
+        "C5",
+        "C6"
+      ],
+      "warrant": "I1",
+      "conclusion": "C7",
+      "stated_computation": null,
+      "cot_quote": "Genghis Khan and Charlemagne lived in different centuries",
+      "id": "S1",
+      "english": "Because Genghis Khan lived in the 12th and 13th centuries; and Charlemagne lived in the 8th and 9th centuries; and since for any persons x, y, any numbers a, b, c, d: if x lived in the ath and bth centuries and y lived in the cth and dth centuries and a is greater than d, then x and y lived in different time periods: Genghis Khan and Charlemagne lived in different time periods.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "genghis_khan",
+        "a": "12",
+        "b": "13",
+        "y": "charlemagne",
+        "c": "8",
+        "d": "9"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    },
+    "S2": {
+      "move": "apply",
+      "text": "Their accomplishments differ",
+      "premises": [
+        "C3",
+        "C4"
+      ],
+      "warrant": "I2",
+      "conclusion": "C8",
+      "stated_computation": null,
+      "cot_quote": "Compare their accomplishments",
+      "id": "S2",
+      "english": "Because Genghis Khan is known for creating the largest contiguous land empire in history; and Charlemagne is known for unifying much of Western Europe; and since creating the largest contiguous land empire in history and unifying much of Western Europe are different accomplishments: Genghis Khan and Charlemagne achieved different accomplishments.",
+      "status": "gap",
+      "status_detail": "the premises and warrant do not give the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S3": {
+      "move": "apply",
+      "text": "Given different time periods and accomplishments, unlikely Temujin would be jealous",
+      "premises": [
+        "C7",
+        "C8"
+      ],
+      "warrant": "I3",
+      "conclusion": "C9",
+      "stated_computation": null,
+      "cot_quote": "Given that they lived in different time periods and achieved different accomplishments, it's unlikely that Temujin would be jealous of Charlemagne's conquests.",
+      "id": "S3",
+      "english": "Because Genghis Khan and Charlemagne lived in different time periods; and Genghis Khan and Charlemagne achieved different accomplishments; and since for any persons x, y: if x and y lived in different time periods and x and y achieved different accomplishments, then It is unlikely that x would be jealous of y's conquests: It is unlikely that Temujin would be jealous of Charlemagne's conquests.",
+      "status": "gap",
+      "status_detail": "rule I3 does not connect the premises to the conclusion",
+      "binding": {},
+      "prover": "not_proved",
+      "prover_detail": "the premises and warrant do not entail the conclusion (countermodel found)"
+    },
+    "S4": {
+      "move": "apply",
+      "text": "Unlikely jealousy gives the answer No",
+      "premises": [
+        "C9"
+      ],
+      "warrant": "I4",
+      "conclusion": "C10",
+      "stated_computation": null,
+      "cot_quote": "Final answer: No.",
+      "id": "S4",
+      "english": "Because It is unlikely that Temujin would be jealous of Charlemagne's conquests; and since for any persons x, y: if It is unlikely that x would be jealous of y's conquests, then The final answer is No: The final answer is No.",
+      "status": "matched",
+      "status_detail": "",
+      "binding": {
+        "x": "temujin",
+        "y": "charlemagne"
+      },
+      "prover": "proved",
+      "prover_detail": "the premises and warrant entail the conclusion"
+    }
+  },
+  "errors": []
+}

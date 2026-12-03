@@ -1,0 +1,50 @@
+% Declarations
+tff(drawback_type, type, drawback: $tType).
+tff(food_type, type, food: $tType).
+tff(option_type, type, option: $tType).
+tff(option_set_type, type, option_set: $tType).
+tff(pasta_decl, type, pasta: food).
+tff(cook_in_water_decl, type, cook_in_water: option).
+tff(stove_decl, type, stove: option).
+tff(boiling_decl, type, boiling: option).
+tff(freshness_decl, type, freshness: option).
+tff(option_a_decl, type, option_a: option).
+tff(all_options_decl, type, all_options: option_set).
+tff(mushy_texture_decl, type, mushy_texture: drawback).
+tff(overcooking_decl, type, overcooking: drawback).
+tff(made_from_flour_and_water_decl, type, made_from_flour_and_water: food > $o).
+tff(uniform_texture_when_cooked_decl, type, uniform_texture_when_cooked: food > $o).
+tff(has_drawback_decl, type, has_drawback: (option * drawback) > $o).
+tff(common_cooking_method_decl, type, common_cooking_method: option > $o).
+tff(affects_only_cooking_time_decl, type, affects_only_cooking_time: option > $o).
+tff(yields_good_texture_decl, type, yields_good_texture: option > $o).
+tff(best_option_decl, type, best_option: option > $o).
+tff(same_option_decl, type, same_option: (option * option) > $o).
+tff(best_answer_decl, type, best_answer: option > $o).
+tff(option_in_set_decl, type, option_in_set: (option_set * option) > $o).
+tff(cook_in_water_neq_stove, axiom, cook_in_water != stove).
+tff(cook_in_water_neq_boiling, axiom, cook_in_water != boiling).
+tff(cook_in_water_neq_freshness, axiom, cook_in_water != freshness).
+tff(cook_in_water_neq_option_a, axiom, cook_in_water != option_a).
+tff(stove_neq_boiling, axiom, stove != boiling).
+tff(stove_neq_freshness, axiom, stove != freshness).
+tff(stove_neq_option_a, axiom, stove != option_a).
+tff(boiling_neq_freshness, axiom, boiling != freshness).
+tff(boiling_neq_option_a, axiom, boiling != option_a).
+tff(freshness_neq_option_a, axiom, freshness != option_a).
+tff(mushy_texture_neq_overcooking, axiom, mushy_texture != overcooking).
+
+% Statements
+tff(c1, axiom, made_from_flour_and_water(pasta)).
+tff(c2, axiom, uniform_texture_when_cooked(pasta)).
+tff(c3, axiom, has_drawback(cook_in_water, mushy_texture)).
+tff(c4, axiom, has_drawback(stove, overcooking)).
+tff(c5, axiom, common_cooking_method(boiling)).
+tff(c6, axiom, has_drawback(boiling, overcooking)).
+tff(c7, axiom, affects_only_cooking_time(freshness)).
+tff(c8, axiom, yields_good_texture(cook_in_water)).
+tff(c9, lemma, best_option(cook_in_water)).
+tff(c10, lemma, best_answer(option_a)).
+tff(i1, axiom, same_option(option_a, cook_in_water)).
+tff(i2, axiom, ![V_m: option]: (option_in_set(all_options, V_m) <=> (V_m = cook_in_water | V_m = stove | V_m = boiling | V_m = freshness))).
+tff(i3, axiom, ![V_o: option]: (yields_good_texture(V_o) => best_option(V_o))).

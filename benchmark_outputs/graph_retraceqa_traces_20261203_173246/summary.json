@@ -1,0 +1,103 @@
+{
+  "dataset": "retraceqa-traces (commonsenseqa, openbookqa, qasc, strategyqa)",
+  "run_id": "graph_retraceqa_traces_20261203_173246",
+  "total": 20,
+  "reasoning_client": "openai",
+  "verifier_client": "bedrock",
+  "reasoning_model": "gpt-5-nano",
+  "verifier_model": "us.anthropic.claude-sonnet-5-5",
+  "prover_timeout_s": 20,
+  "cot": {
+    "correct": 12,
+    "incorrect": 8,
+    "accuracy": 0.6
+  },
+  "verification": {
+    "verified": 1,
+    "not_verified": 19,
+    "pipeline_errors": 0,
+    "not_all_steps_proved": 12,
+    "has_unjustified_assumptions": 16,
+    "does_not_reach_answer": 3,
+    "step_prover_statuses": {
+      "proved": 43,
+      "not_proved": 15,
+      "error": 2
+    }
+  },
+  "judgment": {
+    "incorrect_not_verified": 8,
+    "correct_verified": 1,
+    "incorrect_verified": 0,
+    "correct_not_verified": 11,
+    "accuracy": 0.45
+  },
+  "error_detection": {
+    "true_positives": 8,
+    "false_positives": 11,
+    "false_negatives": 0,
+    "true_negatives": 1,
+    "precision": 0.4211,
+    "recall": 1.0,
+    "f1": 0.5926
+  },
+  "cost": {
+    "calls": 95,
+    "input_tokens": 188286,
+    "output_tokens": 100447,
+    "total_cost_usd": 2.071563,
+    "unpriced_calls": 0,
+    "by_model": {
+      "us.anthropic.claude-sonnet-5-5": {
+        "client": "bedrock",
+        "calls": 95,
+        "input_tokens": 188286,
+        "output_tokens": 100447,
+        "cost_usd": 2.071563
+      }
+    }
+  },
+  "retraceqa_detection": {
+    "flawed": 15,
+    "correct_traces": 5,
+    "true_positives": 15,
+    "false_positives": 4,
+    "false_negatives": 0,
+    "true_negatives": 1,
+    "precision": 0.7895,
+    "recall": 1.0,
+    "f1": 0.8824,
+    "correct_trace_kept": 0.2,
+    "by_error_class": {
+      "misinterpretation": {
+        "n": 3,
+        "caught": 3,
+        "recall": 1.0
+      },
+      "hallucination": {
+        "n": 8,
+        "caught": 8,
+        "recall": 1.0
+      },
+      "reasoning": {
+        "n": 4,
+        "caught": 4,
+        "recall": 1.0
+      }
+    }
+  },
+  "retraceqa": {
+    "mode": "traces",
+    "subsets": [
+      "commonsenseqa",
+      "openbookqa",
+      "qasc",
+      "strategyqa"
+    ],
+    "seed": 0,
+    "balanced": true,
+    "flawed_only": false,
+    "client": "openai",
+    "verifier": "bedrock"
+  }
+}

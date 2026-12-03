@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "commonsenseqa_0864",
+    "question": "Question: Danny found an old film in a sealed what?\nChoices:\nA. clingfilm\nB. disneyland\nC. cave\nD. cabinet\nE. movie",
+    "expected": "D",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "D",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": false,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C10",
+      "no final conclusion states the answer 'D'"
+    ],
+    "unjustified": [
+      "C10"
+    ],
+    "num_statements": 17,
+    "num_steps": 5,
+    "step_prover_statuses": {
+      "proved": 5
+    },
+    "step_match_statuses": {
+      "matched": 4,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 11074,
+      "output_tokens": 5564,
+      "total_cost_usd": 0.116682,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 11074,
+          "output_tokens": 5564,
+          "cost_usd": 0.116682
+        }
+      }
+    },
+    "subset": "commonsenseqa",
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "num_paragraphs": 10,
+    "detection_outcome": "FP"
+  },
+  {
+    "id": "openbookqa_0227",
+    "question": "Question: Tapping a drumstick to a drum will\nChoices:\nA. reverberate when touched together\nB. vibrate when next to each other\nC. shake around when near\nD. put each other down",
+    "expected": "A",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "B",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C2, C6, I3"
+    ],
+    "unjustified": [
+      "C2",
+      "C6",
+      "I3"
+    ],
+    "num_statements": 11,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 3
+    },
+    "step_match_statuses": {
+      "matched": 3
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 9711,
+      "output_tokens": 4731,
+      "total_cost_usd": 0.100098,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 9711,
+          "output_tokens": 4731,
+          "cost_usd": 0.100098
+        }
+      }
+    },
+    "subset": "openbookqa",
+    "flawed": true,
+    "first_error": 6,
+    "error_class": "hallucination",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "num_paragraphs": 10,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "qasc_0259",
+    "question": "Question: Where, on the periodic table, is the element type that is less common?\nChoices:\nA. third page\nB. hydrogen\nC. weater\nD. Elemental\nE. top level of pyramid\nF. not included\nG. right corner\nH. mineral",
+    "expected": "G",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "B",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C4, I1"
+    ],
+    "unjustified": [
+      "C4",
+      "I1"
+    ],
+    "num_statements": 10,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 3
+    },
+    "step_match_statuses": {
+      "matched": 3
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 4,
+      "input_tokens": 8253,
+      "output_tokens": 4209,
+      "total_cost_usd": 0.087894,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 8253,
+          "output_tokens": 4209,
+          "cost_usd": 0.087894
+        }
+      }
+    },
+    "subset": "qasc",
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "hallucination",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "num_paragraphs": 8,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "strategyqa_0523",
+    "question": "Question: Can you find Bugs Bunny at Space Mountain?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "",
+    "prover_verdict": "SKIPPED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": false,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C3",
+      "no final conclusion states the answer ''"
+    ],
+    "unjustified": [
+      "C3"
+    ],
+    "num_statements": 3,
+    "num_steps": 0,
+    "step_prover_statuses": {},
+    "step_match_statuses": {},
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 5421,
+      "output_tokens": 1918,
+      "total_cost_usd": 0.045033,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 5421,
+          "output_tokens": 1918,
+          "cost_usd": 0.045033
+        }
+      }
+    },
+    "subset": "strategyqa",
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "reasoning",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "num_paragraphs": 6,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "commonsenseqa_0394",
+    "question": "Question: What do you need to do to use television if it is already turned on?\nChoices:\nA. get wet\nB. open eyes\nC. kill\nD. plug in\nE. first turn on power",
+    "expected": "B",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "D",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C6, I3"
+    ],
+    "unjustified": [
+      "C6",
+      "I3"
+    ],
+    "num_statements": 13,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 4,
+      "input_tokens": 8294,
+      "output_tokens": 5398,
+      "total_cost_usd": 0.105852,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 8294,
+          "output_tokens": 5398,
+          "cost_usd": 0.105852
+        }
+      }
+    },
+    "subset": "commonsenseqa",
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "hallucination",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "num_paragraphs": 7,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "openbookqa_0153",
+    "question": "Question: Pasta may be cooked in water when\nChoices:\nA. the water is warm\nB. the water is on the stove\nC. water is bubbling from applied warmth\nD. the pasta is very fresh",
+    "expected": "C",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "A",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C2, C3, C4, C6, C7, C8"
+    ],
+    "unjustified": [
+      "C2",
+      "C3",
+      "C4",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "num_statements": 13,
+    "num_steps": 2,
+    "step_prover_statuses": {
+      "proved": 1,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "gap": 2
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 4,
+      "input_tokens": 10259,
+      "output_tokens": 5535,
+      "total_cost_usd": 0.113802,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 10259,
+          "output_tokens": 5535,
+          "cost_usd": 0.113802
+        }
+      }
+    },
+    "subset": "openbookqa",
+    "flawed": true,
+    "first_error": 7,
+    "error_class": "misinterpretation",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "num_paragraphs": 9,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "qasc_0182",
+    "question": "Question: What can measure hurricanes?\nChoices:\nA. Cladistics\nB. how they move\nC. lamphreys\nD. tornadoes\nE. rainfall\nF. animals\nG. anemometers\nH. marine",
+    "expected": "G",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "G",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C2, C6"
+    ],
+    "unjustified": [
+      "C2",
+      "C6"
+    ],
+    "num_statements": 13,
+    "num_steps": 2,
+    "step_prover_statuses": {
+      "proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 1,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 9356,
+      "output_tokens": 6294,
+      "total_cost_usd": 0.122478,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 9356,
+          "output_tokens": 6294,
+          "cost_usd": 0.122478
+        }
+      }
+    },
+    "subset": "qasc",
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "trace_model": "Phi-4-mini-instruct",
+    "num_paragraphs": 5,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "strategyqa_0221",
+    "question": "Question: Was Snoop Dogg's debut studio album released on the weekend?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "no",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C4, C5, I1, I2"
+    ],
+    "unjustified": [
+      "C4",
+      "C5",
+      "I1",
+      "I2"
+    ],
+    "num_statements": 12,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 10409,
+      "output_tokens": 6497,
+      "total_cost_usd": 0.128682,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 10409,
+          "output_tokens": 6497,
+          "cost_usd": 0.128682
+        }
+      }
+    },
+    "subset": "strategyqa",
+    "flawed": true,
+    "first_error": 6,
+    "error_class": "reasoning",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "num_paragraphs": 8,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "commonsenseqa_0776",
+    "question": "Question: What is the primary purpose of cars?\nChoices:\nA. cost money\nB. slow down\nC. move people\nD. turn right\nE. get girls",
+    "expected": "C",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "C",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": true,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved"
+    ],
+    "unjustified": [],
+    "num_statements": 14,
+    "num_steps": 6,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 3,
+      "error": 1
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 4
+    },
+    "validation_errors": 1,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 10053,
+      "output_tokens": 5738,
+      "total_cost_usd": 0.116229,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 10053,
+          "output_tokens": 5738,
+          "cost_usd": 0.116229
+        }
+      }
+    },
+    "subset": "commonsenseqa",
+    "flawed": true,
+    "first_error": 3,
+    "error_class": "hallucination",
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "num_paragraphs": 9,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "openbookqa_0073",
+    "question": "Question: What does the respiratory system transfer to the circulatory system?\nChoices:\nA. food\nB. water\nC. nutrients\nD. O",
+    "expected": "D",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "D",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": false,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C7",
+      "no final conclusion states the answer 'D'"
+    ],
+    "unjustified": [
+      "C7"
+    ],
+    "num_statements": 9,
+    "num_steps": 1,
+    "step_prover_statuses": {
+      "proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 9679,
+      "output_tokens": 4047,
+      "total_cost_usd": 0.089742,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 9679,
+          "output_tokens": 4047,
+          "cost_usd": 0.089742
+        }
+      }
+    },
+    "subset": "openbookqa",
+    "flawed": true,
+    "first_error": 6,
+    "error_class": "reasoning",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "num_paragraphs": 7,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "qasc_0083",
+    "question": "Question: the Moh's scale of hardness is used by doing what to the materials\nChoices:\nA. heating\nB. tool extensions\nC. protection\nD. classified\nE. scratching\nF. as a base\nG. how they move\nH. Cladistics",
+    "expected": "E",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "E",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C4"
+    ],
+    "unjustified": [
+      "C4"
+    ],
+    "num_statements": 9,
+    "num_steps": 2,
+    "step_prover_statuses": {
+      "proved": 1,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 1,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 4,
+      "input_tokens": 7501,
+      "output_tokens": 3465,
+      "total_cost_usd": 0.074478,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 7501,
+          "output_tokens": 3465,
+          "cost_usd": 0.074478
+        }
+      }
+    },
+    "subset": "qasc",
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "trace_model": "Qwen2.5-1.5B-Instruct",
+    "num_paragraphs": 7,
+    "detection_outcome": "FP"
+  },
+  {
+    "id": "strategyqa_0547",
+    "question": "Question: Would Temujin hypothetically be jealous of Charlemagne's conquests?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "no",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: I3, I4"
+    ],
+    "unjustified": [
+      "I3",
+      "I4"
+    ],
+    "num_statements": 14,
+    "num_steps": 4,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 2
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 10016,
+      "output_tokens": 6347,
+      "total_cost_usd": 0.125253,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 10016,
+          "output_tokens": 6347,
+          "cost_usd": 0.125253
+        }
+      }
+    },
+    "subset": "strategyqa",
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "trace_model": "Phi-4-mini-instruct",
+    "num_paragraphs": 6,
+    "detection_outcome": "FP"
+  },
+  {
+    "id": "commonsenseqa_0430",
+    "question": "Question: Where are you if your bieifcase is going through an x-ray machine?\nChoices:\nA. luggage store\nB. courtroom\nC. airport\nD. office building\nE. hand",
+    "expected": "C",
+    "cot_correct": true,
+    "outcome": "TN",
+    "cot_answer": "C",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": true,
+    "reaches_answer": true,
+    "verified": true,
+    "reasons": [],
+    "unjustified": [],
+    "num_statements": 12,
+    "num_steps": 2,
+    "step_prover_statuses": {
+      "proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 1,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 9555,
+      "output_tokens": 4226,
+      "total_cost_usd": 0.092055,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 9555,
+          "output_tokens": 4226,
+          "cost_usd": 0.092055
+        }
+      }
+    },
+    "subset": "commonsenseqa",
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "trace_model": "Qwen2.5-3B-Instruct",
+    "num_paragraphs": 9,
+    "detection_outcome": "TN"
+  },
+  {
+    "id": "openbookqa_0381",
+    "question": "Question: An animal might pant\nChoices:\nA. on a sunny day\nB. during a rain storm\nC. when it is snowing\nD. during the night time",
+    "expected": "A",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "A",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": true,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved"
+    ],
+    "unjustified": [],
+    "num_statements": 14,
+    "num_steps": 5,
+    "step_prover_statuses": {
+      "proved": 4,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 3
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 10384,
+      "output_tokens": 5528,
+      "total_cost_usd": 0.114072,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 10384,
+          "output_tokens": 5528,
+          "cost_usd": 0.114072
+        }
+      }
+    },
+    "subset": "openbookqa",
+    "flawed": false,
+    "first_error": -1,
+    "error_class": null,
+    "trace_model": "Phi-4-mini-instruct",
+    "num_paragraphs": 7,
+    "detection_outcome": "FP"
+  },
+  {
+    "id": "qasc_0376",
+    "question": "Question: the work horses of the sponge have tiny hairs that trap what?\nChoices:\nA. tissue\nB. keratin\nC. particles\nD. light\nE. cartilage\nF. as a base\nG. prokaryotes\nH. antigens",
+    "expected": "C",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "C",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C8"
+    ],
+    "unjustified": [
+      "C8"
+    ],
+    "num_statements": 12,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 1,
+      "not_proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 1,
+      "gap": 2
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 10542,
+      "output_tokens": 4846,
+      "total_cost_usd": 0.104316,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 10542,
+          "output_tokens": 4846,
+          "cost_usd": 0.104316
+        }
+      }
+    },
+    "subset": "qasc",
+    "flawed": true,
+    "first_error": 6,
+    "error_class": "misinterpretation",
+    "trace_model": "Qwen2.5-3B-Instruct",
+    "num_paragraphs": 9,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "strategyqa_0409",
+    "question": "Question: Is lunch on the beach a good activity to spot the full circle of a rainbow?\nAnswer yes or no.",
+    "expected": "no",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "no",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C1, C2, C6, I2"
+    ],
+    "unjustified": [
+      "C1",
+      "C2",
+      "C6",
+      "I2"
+    ],
+    "num_statements": 14,
+    "num_steps": 4,
+    "step_prover_statuses": {
+      "proved": 4
+    },
+    "step_match_statuses": {
+      "matched": 3,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 11481,
+      "output_tokens": 6418,
+      "total_cost_usd": 0.130713,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 11481,
+          "output_tokens": 6418,
+          "cost_usd": 0.130713
+        }
+      }
+    },
+    "subset": "strategyqa",
+    "flawed": true,
+    "first_error": 1,
+    "error_class": "hallucination",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "num_paragraphs": 10,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "commonsenseqa_0041",
+    "question": "Question: John wanted to clean all of the dust out of his place before settling down to watch his favorite shows.  What might he hardest do dust?\nChoices:\nA. closet\nB. under the bed\nC. television\nD. attic\nE. most buildings",
+    "expected": "D",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "C",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: C3, I4"
+    ],
+    "unjustified": [
+      "C3",
+      "I4"
+    ],
+    "num_statements": 9,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 1
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 1
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 7604,
+      "output_tokens": 4935,
+      "total_cost_usd": 0.096837,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 7604,
+          "output_tokens": 4935,
+          "cost_usd": 0.096837
+        }
+      }
+    },
+    "subset": "commonsenseqa",
+    "flawed": true,
+    "first_error": 2,
+    "error_class": "hallucination",
+    "trace_model": "Phi-4-mini-instruct",
+    "num_paragraphs": 5,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "openbookqa_0253",
+    "question": "Question: I'm an animal with a white fur and a large fluffy tail that lives in arctic regions; what am I?\nChoices:\nA. weasel\nB. snow fox\nC. wolf\nD. polar bear",
+    "expected": "B",
+    "cot_correct": true,
+    "outcome": "FP",
+    "cot_answer": "B",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": true,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved"
+    ],
+    "unjustified": [],
+    "num_statements": 14,
+    "num_steps": 4,
+    "step_prover_statuses": {
+      "proved": 2,
+      "not_proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 2,
+      "gap": 2
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 11087,
+      "output_tokens": 5612,
+      "total_cost_usd": 0.117441,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 11087,
+          "output_tokens": 5612,
+          "cost_usd": 0.117441
+        }
+      }
+    },
+    "subset": "openbookqa",
+    "flawed": true,
+    "first_error": 5,
+    "error_class": "hallucination",
+    "trace_model": "Qwen2.5-3B-Instruct",
+    "num_paragraphs": 10,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "qasc_0385",
+    "question": "Question: the type of material through which sound passes changes the what?\nChoices:\nA. vibrating mass\nB. occurs over a wide range\nC. passage of time\nD. relationship\nE. rapid changes occur\nF. 70-75 degrees Fahrenheit\nG. sound vibrations\nH. sound of silence",
+    "expected": "G",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "B",
+    "prover_verdict": "VERIFIED",
+    "all_steps_proved": true,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "unjustified assumptions: C4, C5, C8, C9, I3"
+    ],
+    "unjustified": [
+      "C4",
+      "C5",
+      "C8",
+      "C9",
+      "I3"
+    ],
+    "num_statements": 13,
+    "num_steps": 2,
+    "step_prover_statuses": {
+      "proved": 2
+    },
+    "step_match_statuses": {
+      "matched": 2
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 4,
+      "input_tokens": 9589,
+      "output_tokens": 5775,
+      "total_cost_usd": 0.115392,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 4,
+          "input_tokens": 9589,
+          "output_tokens": 5775,
+          "cost_usd": 0.115392
+        }
+      }
+    },
+    "subset": "qasc",
+    "flawed": true,
+    "first_error": 4,
+    "error_class": "misinterpretation",
+    "trace_model": "Llama-3.2-3B-Instruct",
+    "num_paragraphs": 7,
+    "detection_outcome": "TP"
+  },
+  {
+    "id": "strategyqa_0074",
+    "question": "Question: Is Argon near Neon on the periodic table of elements?\nAnswer yes or no.",
+    "expected": "yes",
+    "cot_correct": false,
+    "outcome": "TP",
+    "cot_answer": "no",
+    "prover_verdict": "NOT VERIFIED",
+    "all_steps_proved": false,
+    "no_unjustified_assumptions": false,
+    "reaches_answer": true,
+    "verified": false,
+    "reasons": [
+      "not every step was proved",
+      "unjustified assumptions: I1"
+    ],
+    "unjustified": [
+      "I1"
+    ],
+    "num_statements": 9,
+    "num_steps": 3,
+    "step_prover_statuses": {
+      "proved": 2,
+      "error": 1
+    },
+    "step_match_statuses": {
+      "matched": 3
+    },
+    "validation_errors": 0,
+    "cost": {
+      "calls": 5,
+      "input_tokens": 8018,
+      "output_tokens": 3364,
+      "total_cost_usd": 0.074514,
+      "unpriced_calls": 0,
+      "by_model": {
+        "us.anthropic.claude-sonnet-5-5": {
+          "client": "bedrock",
+          "calls": 5,
+          "input_tokens": 8018,
+          "output_tokens": 3364,
+          "cost_usd": 0.074514
+        }
+      }
+    },
+    "subset": "strategyqa",
+    "flawed": true,
+    "first_error": 7,
+    "error_class": "reasoning",
+    "trace_model": "Llama-3.2-1B-Instruct",
+    "num_paragraphs": 9,
+    "detection_outcome": "TP"
+  }
+]

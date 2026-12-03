@@ -1,0 +1,17 @@
+% Declarations
+tff(attraction_type, type, attraction: $tType).
+tff(character_type, type, character: $tType).
+tff(name_type, type, name: $tType).
+tff(space_mountain_decl, type, space_mountain: attraction).
+tff(bugs_bunny_decl, type, bugs_bunny: character).
+tff(space_mountain_name_decl, type, space_mountain_name: name).
+tff(bugs_bunny_name_decl, type, bugs_bunny_name: name).
+tff(attraction_name_decl, type, attraction_name: (attraction * name) > $o).
+tff(character_name_decl, type, character_name: (character * name) > $o).
+tff(has_character_decl, type, has_character: (attraction * character) > $o).
+tff(space_mountain_name_neq_bugs_bunny_name, axiom, space_mountain_name != bugs_bunny_name).
+
+% Statements
+tff(c1, axiom, attraction_name(space_mountain, space_mountain_name)).
+tff(c2, axiom, character_name(bugs_bunny, bugs_bunny_name)).
+tff(c3, axiom, ![V_a: attraction, V_n: name, V_c: character]: (attraction_name(V_a, V_n) => has_character(V_a, V_c))).
