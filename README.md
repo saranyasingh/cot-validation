@@ -376,6 +376,23 @@ the verify-only benchmark. Output goes to `benchmark_outputs/graph_run_<timestam
 `summary.json`, `results.json` (rewritten after every item), `index.html` (one row per
 item linking to its `graph.html`), and one folder per item with the usual graph outputs.
 
+#### Graph pipeline on ReTraceQA
+
+```bash
+# Annotated SLM traces → graph verify; detection = flawed vs. not verified
+PYTHONPATH=. python -m graph_pipeline.retraceqa_benchmark -n 20 --verifier bedrock
+PYTHONPATH=. python -m graph_pipeline.retraceqa_benchmark --mode traces --flawed-only -n 50
+
+# New CoTs on ReTraceQA questions → verified vs. answer-correct confusion matrix
+PYTHONPATH=. python -m graph_pipeline.retraceqa_benchmark --mode questions -n 40 \
+    --client openai --verifier bedrock --subsets strategyqa
+```
+
+Same verified definition as the math graph benchmark (steps proved, no unjustified
+assumptions, final conclusion states the answer), with choice-letter / yes-no matching
+for reaches-answer. Trace mode also reports ReTraceQA detection precision/recall by
+error class. Output: `benchmark_outputs/graph_retraceqa_<mode>_<timestamp>/`.
+
 The longer-term design (assumption tiers and costs, an agent
 orchestrator) is described in `inference_graph_plan.txt`.
 

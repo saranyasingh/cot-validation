@@ -17,6 +17,7 @@ import argparse
 import html
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import datetime
@@ -54,18 +55,74 @@ def final_conclusions(graph: Graph) -> list[str]:
     return [sid for sid in graph.derived_ids() if sid in graph.statements and sid not in used]
 
 
+def _symbolic_answer_variants(answer: str) -> set[str]:
+    """Normalized tokens that may appear as the graph's stated answer (letters, yes/no, free text)."""
+    a = (answer or "").strip()
+    if not a:
+        return set()
+    out = {normalize(a)}
+    if re.fullmatch(r"[A-Ha-h]", a):
+        letter = a.lower()
+        out.update({letter, f"choice_{letter}", f"option_{letter}", f"answer_{letter}"})
+    elif a.lower() in ("yes", "no", "true", "false"):
+        out.add(a.lower())
+    return {t for t in out if t}
+
+
+def _conclusion_blob(st: dict) -> str:
+    parts = [st.get("text") or "", st.get("cot_quote") or ""]
+    content = st.get("content")
+    if content:
+        parts.append(json.dumps(content))
+    return " ".join(parts).lower()
+
+
 def reaches_answer(graph: Graph, answer: str) -> bool:
-    try:
-        target = to_fraction(normalize(answer))
-    except (ValueError, ZeroDivisionError):
+    """True if a final derived fact states `answer` (numeric args, or choice/yes-no/symbolic)."""
+    answer = (answer or "").strip()
+    if not answer:
         return False
+
+    norm = normalize(answer)
+    numeric_target = None
+    try:
+        if re.fullmatch(r"-?\d+(\.\d+)?", norm):
+            numeric_target = to_fraction(norm)
+    except (ValueError, ZeroDivisionError):
+        numeric_target = None
+
+    variants = _symbolic_answer_variants(answer)
+    letter = answer.upper() if re.fullmatch(r"[A-Ha-h]", answer) else None
+
     for sid in final_conclusions(graph):
         st = graph.statements[sid]
-        if st.get("shape") != "fact" or not st.get("content"):
-            continue
-        for lit in literals(st["content"]):
-            if any(is_number(a) and to_fraction(a) == target for a in lit.get("args", [])):
+        if st.get("shape") == "fact" and st.get("content"):
+            for lit in literals(st["content"]):
+                args = lit.get("args", [])
+                if numeric_target is not None and any(
+                        is_number(a) and to_fraction(a) == numeric_target for a in args):
+                    return True
+                rel = str(lit.get("relation") or "").lower()
+                arg_norms = {normalize(str(a)) for a in args}
+                if variants & arg_norms:
+                    return True
+                if rel in ("answer", "correct", "correct_answer", "is_answer", "final_answer"):
+                    if variants & arg_norms or (letter and letter.lower() in arg_norms):
+                        return True
+
+        blob = _conclusion_blob(st)
+        if letter:
+            if re.search(rf"\bchoice[_\s-]*{letter.lower()}\b", blob):
                 return True
+            if re.search(rf"\b(?:answer|option|choice)\b[^.]{{0,40}}\b{letter.lower()}\b", blob):
+                return True
+            if re.search(rf"\b{letter.lower()}\b[^.]{{0,40}}\b(?:answer|option|choice)\b", blob):
+                return True
+        elif answer.lower() in ("yes", "no"):
+            if re.search(rf"\b{re.escape(answer.lower())}\b", blob):
+                return True
+        elif norm and norm in normalize(blob):
+            return True
     return False
 
 
@@ -108,10 +165,15 @@ def check_graph(graph: Graph, answer: str) -> dict:
 
 # ─── Single item ──────────────────────────────────────────────────────────────
 
-def run_item(item: dict, item_dir: str, reasoning_client, verifier_client, prover_timeout: int) -> dict:
+def run_item(item: dict, item_dir: str, reasoning_client, verifier_client, prover_timeout: int,
+             cot_prompt: str = COT_PROMPT, extract_fn=extract_answer, cot_text: str | None = None) -> dict:
+    """Build+prove a graph for one item. Pass cot_text to skip CoT generation (e.g. ReTraceQA traces)."""
     question = item["question"]
-    cot = reasoning_client.complete(COT_PROMPT.format(question=question))
-    answer = extract_answer(cot)
+    cot = cot_text if cot_text is not None else reasoning_client.complete(cot_prompt.format(question=question))
+    try:
+        answer = extract_fn(cot, question=question)
+    except TypeError:
+        answer = extract_fn(cot)
     _write(os.path.join(item_dir, "question.txt"), question)
     _write(os.path.join(item_dir, "cot.txt"), cot)
 
@@ -244,6 +306,78 @@ def print_summary(summary: dict, results: list[dict]):
 
 # ─── Runner ───────────────────────────────────────────────────────────────────
 
+def run_graph_benchmark(
+    items: list[dict],
+    output_dir: str,
+    reasoning_client,
+    verifier_client,
+    prover_timeout: int,
+    dataset_name: str,
+    client_name: str,
+    verifier_name: str,
+    cot_prompt: str = COT_PROMPT,
+    extract_fn=extract_answer,
+    use_existing_cot: bool = False,
+) -> tuple[list[dict], dict]:
+    """Run the graph verify loop over items. If use_existing_cot, each item must have `trace`."""
+    vampire = find_vampire()
+    if vampire is None:
+        sys.exit("Vampire not found. Set VAMPIRE_PATH, put it on PATH, or place it in tools/.")
+
+    os.makedirs(output_dir, exist_ok=True)
+    start_cost_log(os.path.join(output_dir, "api_calls.jsonl"))
+    run_mark = call_log_mark()
+
+    print(f"=== Graph Benchmark: {dataset_name} ===")
+    print(f"Items: {len(items)} | Reasoning: {client_name} ({reasoning_client.model}) | "
+          f"Checking: {verifier_name} ({verifier_client.model})")
+    print(f"Vampire: {vampire} | {prover_timeout}s per step"
+          + (" | using provided traces" if use_existing_cot else ""))
+    print(f"Outputs: {output_dir}\n")
+
+    results = []
+    for n, item in enumerate(items, 1):
+        item_id = item["id"]
+        print(f"\n[{n}/{len(items)}] {item_id}")
+        set_cost_context(item_id=item_id)
+        item_mark = call_log_mark()
+        cot_text = item.get("trace") if use_existing_cot else None
+        try:
+            out = run_item(item, os.path.join(output_dir, item_id), reasoning_client,
+                           verifier_client, prover_timeout,
+                           cot_prompt=cot_prompt, extract_fn=extract_fn, cot_text=cot_text)
+        except Exception as e:  # e.g. the reasoning model's server went away
+            traceback.print_exc()
+            out = {"cot_answer": "", "verified": False, "error": repr(e),
+                   "reasons": [f"CoT generation failed: {e!r}"]}
+        cot_ok = answers_match(out["cot_answer"], str(item["answer"]))
+        outcome = {(False, False): "TP", (True, False): "FP",
+                   (False, True): "FN", (True, True): "TN"}[(cot_ok, out["verified"])]
+        entry = {"id": item_id, "question": item["question"], "expected": item["answer"],
+                 "cot_correct": cot_ok, "outcome": outcome, **out,
+                 "cost": summarize_costs(item_mark)}
+        if "subset" in item:
+            entry["subset"] = item["subset"]
+        results.append(entry)
+        _write(os.path.join(output_dir, "results.json"), json.dumps(results, indent=2, default=str))
+        print(f"  expected {item['answer']!r} | CoT {out['cot_answer']!r} "
+              f"({'correct' if cot_ok else 'incorrect'}) | "
+              f"{'VERIFIED' if out['verified'] else 'NOT VERIFIED'}"
+              + (f" ({'; '.join(out['reasons'])})" if out["reasons"] else "")
+              + f" | ${entry['cost']['total_cost_usd']:.4f}")
+
+    set_cost_context()
+    args_ns = argparse.Namespace(
+        client=client_name, verifier=verifier_name, prover_timeout=prover_timeout)
+    summary = summarize(results, dataset_name, output_dir, reasoning_client, verifier_client, args_ns)
+    summary["cost"] = summarize_costs(run_mark)
+    print_summary(summary, results)
+    _write(os.path.join(output_dir, "summary.json"), json.dumps(summary, indent=2))
+    write_index(results, summary, os.path.join(output_dir, "index.html"))
+    print(f"\nWrote {output_dir}/summary.json, results.json and index.html")
+    return results, summary
+
+
 def main():
     parser = argparse.ArgumentParser(description="Graph pipeline benchmark: verified vs. correct.")
     parser.add_argument("--dataset", "-d", default=os.path.join(REPO_ROOT, "data", "dataset.json"))
@@ -259,10 +393,6 @@ def main():
                         help="root output directory; a timestamped run folder is created inside")
     args = parser.parse_args()
 
-    vampire = find_vampire()
-    if vampire is None:
-        sys.exit("Vampire not found. Set VAMPIRE_PATH, put it on PATH, or place it in tools/.")
-
     with open(args.dataset) as f:
         dataset = json.load(f)
     items = dataset["items"][args.start:]
@@ -275,50 +405,16 @@ def main():
 
     run_id = datetime.now().strftime("graph_run_%Y%m%d_%H%M%S")
     output_dir = os.path.join(args.output_dir or os.path.join(REPO_ROOT, "benchmark_outputs"), run_id)
-    os.makedirs(output_dir, exist_ok=True)
-    start_cost_log(os.path.join(output_dir, "api_calls.jsonl"))
-    run_mark = call_log_mark()
-
-    print(f"=== Graph Benchmark: {dataset_name} ===")
-    print(f"Items: {len(items)} | Reasoning: {args.client} ({reasoning_client.model}) | "
-          f"Checking: {args.verifier} ({verifier_client.model})")
-    print(f"Vampire: {vampire} | {args.prover_timeout}s per step")
-    print(f"Outputs: {output_dir}\n")
-
-    results = []
-    for n, item in enumerate(items, 1):
-        item_id = item["id"]
-        print(f"\n[{n}/{len(items)}] {item_id}")
-        set_cost_context(item_id=item_id)
-        item_mark = call_log_mark()
-        try:
-            out = run_item(item, os.path.join(output_dir, item_id), reasoning_client,
-                           verifier_client, args.prover_timeout)
-        except Exception as e:  # e.g. the reasoning model's server went away
-            traceback.print_exc()
-            out = {"cot_answer": "", "verified": False, "error": repr(e),
-                   "reasons": [f"CoT generation failed: {e!r}"]}
-        cot_ok = answers_match(out["cot_answer"], str(item["answer"]))
-        outcome = {(False, False): "TP", (True, False): "FP",
-                   (False, True): "FN", (True, True): "TN"}[(cot_ok, out["verified"])]
-        entry = {"id": item_id, "question": item["question"], "expected": item["answer"],
-                 "cot_correct": cot_ok, "outcome": outcome, **out,
-                 "cost": summarize_costs(item_mark)}
-        results.append(entry)
-        _write(os.path.join(output_dir, "results.json"), json.dumps(results, indent=2, default=str))
-        print(f"  expected {item['answer']!r} | CoT {out['cot_answer']!r} "
-              f"({'correct' if cot_ok else 'incorrect'}) | "
-              f"{'VERIFIED' if out['verified'] else 'NOT VERIFIED'}"
-              + (f" ({'; '.join(out['reasons'])})" if out["reasons"] else "")
-              + f" | ${entry['cost']['total_cost_usd']:.4f}")
-
-    set_cost_context()
-    summary = summarize(results, dataset_name, output_dir, reasoning_client, verifier_client, args)
-    summary["cost"] = summarize_costs(run_mark)
-    print_summary(summary, results)
-    _write(os.path.join(output_dir, "summary.json"), json.dumps(summary, indent=2))
-    write_index(results, summary, os.path.join(output_dir, "index.html"))
-    print(f"\nWrote {output_dir}/summary.json, results.json and index.html")
+    run_graph_benchmark(
+        items=items,
+        output_dir=output_dir,
+        reasoning_client=reasoning_client,
+        verifier_client=verifier_client,
+        prover_timeout=args.prover_timeout,
+        dataset_name=dataset_name,
+        client_name=args.client,
+        verifier_name=args.verifier,
+    )
 
 
 if __name__ == "__main__":
